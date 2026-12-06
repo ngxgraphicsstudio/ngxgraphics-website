@@ -54,11 +54,9 @@ function renderShop() {
 const addButton = document.createElement('button');
 addButton.className = 'btn';
 addButton.textContent = 'Add to Cart';
-
 addButton.addEventListener('click', function() {
   addToCart(index);
 });
-
 card.appendChild(addButton);
 
     if (item.category === 'product') {
