@@ -18,62 +18,23 @@
   <h2>Our Shop</h2>
   <p class="muted">Creative products and professional design services for everyone.</p>
 
+  <label for="currency">Select Currency</label>
+  <select id="currency" onchange="renderShop()">
+    <option value="PKR">PKR - Pakistani Rupee</option>
+    <option value="USD">USD - US Dollar</option>
+  </select>
+
   <h2>Digital Products</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
-
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>Canva Templates</h3>
-      <p class="muted">Ready-to-use creative Canva templates.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20want%20to%20order%20Canva%20Templates">Order Now</a>
-    </div>
-
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>CV Templates</h3>
-      <p class="muted">Professional CV and resume templates.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20want%20to%20order%20CV%20Templates">Order Now</a>
-    </div>
-
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>Social Media Kits</h3>
-      <p class="muted">Creative social media design bundles.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20want%20Social%20Media%20Kits">Order Now</a>
-    </div>
-
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>E-books</h3>
-      <p class="muted">Useful digital guides and resources.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20want%20to%20order%20an%20Ebook">Order Now</a>
-    </div>
-
-  </div>
+  <div id="shop-products" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;"></div>
 
   <h2 style="margin-top:40px;">Graphic Design Services</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+  <div id="shop-services" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;"></div>
 
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>Logo Design</h3>
-      <p class="muted">Unique and professional brand logos.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20need%20a%20Logo%20Design">Order Now</a>
-    </div>
-
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>YouTube Thumbnails</h3>
-      <p class="muted">Eye-catching thumbnails for your videos.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20need%20a%20YouTube%20Thumbnail">Order Now</a>
-    </div>
-
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>Social Media Designs</h3>
-      <p class="muted">Creative posts for your social platforms.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20need%20Social%20Media%20Designs">Order Now</a>
-    </div>
-
-    <div class="dark" style="padding:20px;border-radius:12px;">
-      <h3>Posters & Flyers</h3>
-      <p class="muted">Professional promotional graphics.</p>
-      <a class="btn" href="https://wa.me/923055001501?text=I%20need%20Poster%20or%20Flyer%20Design">Order Now</a>
-    </div>
-
+  <div class="dark" style="padding:22px;border-radius:14px;margin-top:35px;">
+    <h2>My Shopping Cart</h2>
+    <div id="cart-items">Your cart is empty.</div>
+    <h3 id="cart-total">Total: PKR 0</h3>
+    <button class="btn" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
   </div>
 </section>
 
