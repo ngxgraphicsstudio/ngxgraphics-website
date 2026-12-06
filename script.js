@@ -122,3 +122,4 @@ function checkoutWhatsApp() {
 }
 
 renderShop();
+alert('JavaScript is working!');
