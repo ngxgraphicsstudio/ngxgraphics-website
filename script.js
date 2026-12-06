@@ -47,10 +47,19 @@ function renderShop() {
     card.className = 'dark';
     card.style.cssText = 'padding:20px;border-radius:12px;';
     card.innerHTML = `
-      <h3>${item.name}</h3>
-      <p class="muted">${formatPrice(item.price)}</p>
-      <button class="btn" onclick="addToCart(${index})">Add to Cart</button>
-    `;
+  <h3>${item.name}</h3>
+  <p class="muted">${formatPrice(item.price)}</p>
+`;
+
+const addButton = document.createElement('button');
+addButton.className = 'btn';
+addButton.textContent = 'Add to Cart';
+
+addButton.addEventListener('click', function() {
+  addToCart(index);
+});
+
+card.appendChild(addButton);
 
     if (item.category === 'product') {
       productBox.appendChild(card);
