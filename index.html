@@ -11,7 +11,242 @@
 <main>
 <section class="hero" id="home"><div><p class="eyebrow">NEXT GENERATION CREATIVE STUDIO</p><h1>Design that makes <span>your brand stand out.</span></h1><p class="muted">Creative graphics, memorable visuals, and useful digital products for creators and businesses.</p><a class="btn" href="#contact">Work with us</a> <a class="btn outline" href="#portfolio">Explore our work</a></div><div class="art"><div class="circle">NGX</div><p>CREATE BEYOND LIMITS</p></div></section>
 <section id="services"><p class="eyebrow">WHAT WE DO</p><h2>Creative services</h2><div class="grid"><article><h3>Logo & Branding</h3><p>Distinctive visual identities for growing businesses.</p></article><article><h3>Social Media Design</h3><p>Posts, stories, banners, and promotional graphics.</p></article><article><h3>YouTube Thumbnails</h3><p>Engaging thumbnail concepts for video creators.</p></article><article><h3>Posters & Flyers</h3><p>Promotional designs for shops, events, and campaigns.</p></article></div></section>
-<section class="dark" id="portfolio"><p class="eyebrow">SELECTED WORK</p><h2>Our portfolio</h2><p class="muted">Your completed projects will be showcased here as your portfolio grows.</p><div class="tiles"><div>BRAND IDENTITY</div><div>SOCIAL MEDIA</div><div>THUMBNAIL DESIGN</div></div></section>
+
+<section id="portfolio" class="ngx-portfolio">
+
+  <p class="eyebrow">NGXGRAPHICS CREATIVE STUDIO</p>
+  <h2>Our Creative Portfolio</h2>
+  <p class="muted">
+    Explore our creative concepts and design showcase.
+  </p>
+
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-art logo-art">
+        <span>NGX</span>
+        <small>CREATIVE BRANDING</small>
+      </div>
+      <div class="portfolio-info">
+        <h3>Logo Design</h3>
+        <p>Modern branding and logo concepts.</p>
+        <span>DEMO CONCEPT</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-art card-art">
+        <div class="business-card">
+          <b>NGXGRAPHICS</b>
+          <small>CREATIVE STUDIO</small>
+          <small>DESIGN • BRAND • CREATE</small>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <h3>Business Cards</h3>
+        <p>Elegant and professional business card concepts.</p>
+        <span>DEMO CONCEPT</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-art social-art">
+        <small>YOUR BRAND</small>
+        <strong>CREATE<br/>SOMETHING<br/>AMAZING.</strong>
+        <span>STAND OUT ONLINE</span>
+      </div>
+      <div class="portfolio-info">
+        <h3>Social Media Posts</h3>
+        <p>Creative social media design concepts.</p>
+        <span>DEMO CONCEPT</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-art youtube-art">
+        <span>YOUTUBE</span>
+        <strong>GROW YOUR<br/>CHANNEL!</strong>
+        <small>THUMBNAIL DESIGN</small>
+      </div>
+      <div class="portfolio-info">
+        <h3>YouTube Thumbnails</h3>
+        <p>Bold and attractive thumbnail concepts.</p>
+        <span>DEMO CONCEPT</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="portfolio-contact">
+    <h2>Like Our Creative Work?</h2>
+    <p>Let's create something amazing for your brand.</p>
+    <a class="btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20a%20custom%20design." target="_blank">
+      Hire Us Now →
+    </a>
+  </div>
+
+</section>
+
+<style>
+.ngx-portfolio {
+  padding: 45px 0;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.portfolio-card {
+  background: #101722;
+  border: 1px solid #263b50;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  border-color: #00a8ff;
+}
+
+.portfolio-art {
+  min-height: 190px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  color: white;
+}
+
+.logo-art {
+  background: linear-gradient(135deg,#030b17,#075a91);
+}
+
+.logo-art span {
+  font-size: 55px;
+  font-weight: 900;
+  letter-spacing: 7px;
+  text-shadow: 0 0 20px #00a8ff;
+}
+
+.logo-art small {
+  letter-spacing: 4px;
+  margin-top: 12px;
+}
+
+.card-art {
+  background: linear-gradient(135deg,#152b43,#030a13);
+}
+
+.business-card {
+  background: linear-gradient(135deg,#101d2d,#03070d);
+  border: 1px solid #5c9dc9;
+  padding: 22px 16px;
+  width: 85%;
+  box-shadow: 0 8px 25px #000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.business-card b {
+  color: #36b5ff;
+  font-size: 19px;
+}
+
+.business-card small {
+  color: #dceeff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.social-art {
+  background: linear-gradient(135deg,#06152b,#086eae);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.social-art strong {
+  font-size: 29px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.social-art span,
+.social-art small {
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.youtube-art {
+  background: linear-gradient(135deg,#07101d,#123d67);
+}
+
+.youtube-art span {
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: #55c2ff;
+}
+
+.youtube-art strong {
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.youtube-art small {
+  letter-spacing: 3px;
+}
+
+.portfolio-info {
+  padding: 18px;
+}
+
+.portfolio-info h3 {
+  color: white;
+  margin: 0 0 10px;
+}
+
+.portfolio-info p {
+  color: #aab8c7;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.portfolio-info span {
+  display: inline-block;
+  color: #35baff;
+  border: 1px solid #087fc1;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.portfolio-contact {
+  margin-top: 40px;
+  padding: 28px 18px;
+  text-align: center;
+  background: linear-gradient(135deg,#101d2d,#063d66);
+  border: 1px solid #087fc1;
+  border-radius: 16px;
+}
+
+.portfolio-contact p {
+  color: #c0d3e4;
+}
+
+@media(max-width:520px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 
 <section id="products" class="ngx-shop">
   <p class="eyebrow">NGXGRAPHICS EXCLUSIVE STORE</p>
