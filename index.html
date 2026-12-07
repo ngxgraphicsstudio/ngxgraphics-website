@@ -12,49 +12,189 @@
 <section class="hero" id="home"><div><p class="eyebrow">NEXT GENERATION CREATIVE STUDIO</p><h1>Design that makes <span>your brand stand out.</span></h1><p class="muted">Creative graphics, memorable visuals, and useful digital products for creators and businesses.</p><a class="btn" href="#contact">Work with us</a> <a class="btn outline" href="#portfolio">Explore our work</a></div><div class="art"><div class="circle">NGX</div><p>CREATE BEYOND LIMITS</p></div></section>
 <section id="services"><p class="eyebrow">WHAT WE DO</p><h2>Creative services</h2><div class="grid"><article><h3>Logo & Branding</h3><p>Distinctive visual identities for growing businesses.</p></article><article><h3>Social Media Design</h3><p>Posts, stories, banners, and promotional graphics.</p></article><article><h3>YouTube Thumbnails</h3><p>Engaging thumbnail concepts for video creators.</p></article><article><h3>Posters & Flyers</h3><p>Promotional designs for shops, events, and campaigns.</p></article></div></section>
 <section class="dark" id="portfolio"><p class="eyebrow">SELECTED WORK</p><h2>Our portfolio</h2><p class="muted">Your completed projects will be showcased here as your portfolio grows.</p><div class="tiles"><div>BRAND IDENTITY</div><div>SOCIAL MEDIA</div><div>THUMBNAIL DESIGN</div></div></section>
-<section id="products">
-  <p class="eyebrow">NGXGRAPHICS ONLINE STORE</p>
-  <h2>Our Shop</h2>
-  <p class="muted">Creative products and professional design services for everyone.</p>
 
-  <label for="currency">Select Currency</label>
-  <select id="currency" onchange="renderShop()">
-    <option value="PKR">PKR - Pakistani Rupee</option>
-    <option value="USD">USD - US Dollar</option>
-  </select>
+<section id="products" class="ngx-shop">
+  <p class="eyebrow">NGXGRAPHICS EXCLUSIVE STORE</p>
+  <h2>Our Creative Store</h2>
+  <p class="muted">Professional designs to grow your brand.</p>
 
-  <h2>Digital Products</h2>
-  <div id="shop-products" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;"></div>
+  <h2 class="shop-heading">Digital Products</h2>
 
-  <h2 style="margin-top:40px;">Graphic Design Services</h2>
-  <div id="shop-services" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;"></div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-visual">🎨<span>CANVA TEMPLATES</span></div>
+      <div class="shop-info">
+        <h3>Canva Templates</h3>
+        <p>Creative ready-to-use templates for your projects.</p>
+        <strong>PKR 500</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20Canva%20Templates." target="_blank">Order Now →</a>
+      </div>
+    </div>
 
-  <div class="dark" style="padding:22px;border-radius:14px;margin-top:35px;">
-    <h2>My Shopping Cart</h2>
-    <div id="cart-items">Your cart is empty.</div>
-    <h3 id="cart-total">Total: PKR 0</h3>
-    <button class="btn" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+    <div class="shop-card">
+      <div class="shop-visual visual-2">📄<span>CV TEMPLATES</span></div>
+      <div class="shop-info">
+        <h3>CV Templates</h3>
+        <p>Modern and professional CV designs.</p>
+        <strong>PKR 400</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20CV%20Templates." target="_blank">Order Now →</a>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <div class="shop-visual visual-3">📱<span>SOCIAL MEDIA</span></div>
+      <div class="shop-info">
+        <h3>Social Media Kits</h3>
+        <p>Creative design kits for your social platforms.</p>
+        <strong>PKR 1,000</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20Social%20Media%20Kits." target="_blank">Order Now →</a>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <div class="shop-visual visual-4">📚<span>DIGITAL BOOKS</span></div>
+      <div class="shop-info">
+        <h3>E-books</h3>
+        <p>Useful digital guides and learning resources.</p>
+        <strong>PKR 500</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20E-books." target="_blank">Order Now →</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="shop-heading">Graphic Design Services</h2>
+
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-visual visual-5">✦<span>BRANDING</span></div>
+      <div class="shop-info">
+        <h3>Logo Design</h3>
+        <p>Unique logos for your business identity.</p>
+        <strong>PKR 1,500</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20Logo%20Design." target="_blank">Order Now →</a>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <div class="shop-visual visual-6">▶<span>YOUTUBE</span></div>
+      <div class="shop-info">
+        <h3>YouTube Thumbnails</h3>
+        <p>Eye-catching thumbnails for your videos.</p>
+        <strong>PKR 800</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20YouTube%20Thumbnails." target="_blank">Order Now →</a>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <div class="shop-visual visual-7">◎<span>CREATIVE POSTS</span></div>
+      <div class="shop-info">
+        <h3>Social Media Designs</h3>
+        <p>Professional posts for your social media.</p>
+        <strong>PKR 800</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20Social%20Media%20Designs." target="_blank">Order Now →</a>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <div class="shop-visual visual-8">✧<span>POSTER STUDIO</span></div>
+      <div class="shop-info">
+        <h3>Posters & Flyers</h3>
+        <p>Attractive promotional designs for businesses.</p>
+        <strong>PKR 1,000</strong>
+        <a class="btn shop-btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20Posters%20and%20Flyers." target="_blank">Order Now →</a>
+      </div>
+    </div>
   </div>
 </section>
-  <section id="products">
-  <p class="eyebrow">NGXGRAPHICS ONLINE STORE</p>
-  <h2>Our Shop</h2>
-  <p class="muted">Creative products and professional design services for everyone.</p>
 
-  <h2>Digital Products</h2>
+<style>
+.ngx-shop { padding: 45px 0; }
 
-  <div class="dark" style="padding:20px;border-radius:14px;margin-bottom:18px;">
-    <h3>Canva Templates</h3>
-    <p class="muted">PKR 500</p>
-    <a class="btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20to%20order%20Canva%20Templates." target="_blank">Order Now</a>
-  </div>
+.shop-heading {
+  margin-top: 42px;
+  margin-bottom: 20px;
+}
 
-  <div class="dark" style="padding:20px;border-radius:14px;margin-bottom:18px;">
-    <h3>CV Templates</h3>
-    <p class="muted">PKR 400</p>
-    <a class="btn" href="https://wa.me/923244683307?text=Hello%20NGXGraphics%2C%20I%20want%20to%20order%20CV%20Templates." target="_blank">Order Now</a>
-  </div>
-  <div class="dark" style="padding:20px;border-radius:14px;margin-bottom:18px;">
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.shop-card {
+  background: #101722;
+  border: 1px solid #263b50;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.shop-card:hover {
+  transform: translateY(-5px);
+  border-color: #00A8FF;
+}
+
+.shop-visual {
+  min-height: 155px;
+  background: linear-gradient(135deg,#06182c,#087fc1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 52px;
+  font-weight: bold;
+}
+
+.shop-visual span {
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.visual-2,.visual-4,.visual-8 {
+  background: linear-gradient(135deg,#171d2b,#465b75);
+}
+
+.visual-3,.visual-6 {
+  background: linear-gradient(135deg,#071e31,#005b87);
+}
+
+.visual-5,.visual-7 {
+  background: linear-gradient(135deg,#111827,#174b70);
+}
+
+.shop-info { padding: 18px; }
+
+.shop-info h3 { color: white; }
+
+.shop-info p {
+  color: #aab8c7;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.shop-info strong {
+  display: block;
+  color: #00A8FF;
+  font-size: 19px;
+  margin: 15px 0;
+}
+
+.shop-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media(max-width:520px) {
+  .shop-grid { grid-template-columns: 1fr; }
+}
+</style>
+
 <section class="dark" id="about"><p class="eyebrow">ABOUT NGXGRAPHICS</p><h2>Ideas into visuals.</h2><p class="muted">NGXGraphics is a growing creative design brand helping individuals, creators, and businesses communicate through clear and attractive design.</p></section>
 <section id="contact"><p class="eyebrow">LET'S CREATE</p><h2>Have a project in mind?</h2><p class="muted">Contact us to discuss a design or collaboration.</p><a class="btn" href="mailto:hello@ngxgraphics.store">Email NGXGraphics</a><p class="note">Replace this email address with your own before publishing.</p></section>
 </main><footer><a class="logo" href="#home">NGX<span>Graphics</span></a><p>© <span id="year"></span> NGXGraphics. Create Beyond Limits.</p></footer>
