@@ -68,12 +68,10 @@ card.appendChild(addButton);
 
   renderCart();
 }
-
 function addToCart(index) {
   cart.push(products[index]);
   renderCart();
 }
-
 function removeFromCart(index) {
   cart.splice(index, 1);
   renderCart();
