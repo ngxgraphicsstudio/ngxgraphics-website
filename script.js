@@ -664,6 +664,47 @@ function renderProductDetails() {
   `;
 }
 
+/* NGX CART CHECKOUT */
+
+const checkoutButton = document.getElementById('checkoutButton');
+
+if (checkoutButton) {
+  checkoutButton.addEventListener('click', function () {
+
+    const cart = JSON.parse(localStorage.getItem('ngxCart')) || [];
+
+    if (cart.length === 0) {
+      alert('Your cart is empty!');
+      return;
+    }
+
+    let message = 'Hello NGX Graphics! I want to place an order:\n\n';
+    let total = 0;
+
+    cart.forEach(item => {
+      const product = products.find(p => p.id === item.id);
+
+      if (product) {
+        const quantity = Number(item.quantity) || 1;
+        const subtotal = product.price * quantity;
+
+        message += product.name + ' x ' + quantity +
+          ' = ' + money(subtotal) + '\n';
+
+        total += subtotal;
+      }
+    });
+
+    message += '\nTotal: ' + money(total);
+    message += '\n\nPlease guide me to complete my order.';
+
+    const whatsappURL =
+      'https://wa.me/923244683307?text=' +
+      encodeURIComponent(message);
+
+    window.open(whatsappURL, '_blank');
+  });
+}
 /* CART PAGE INITIALIZATION */
 
 renderCart();
