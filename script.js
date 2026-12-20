@@ -20,13 +20,6 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-/* NGX SHOPPING CART */
-
-.cart-section {
-  background: #080e1a;
-  border-top: 1px solid #24344d;
-}
-
 .cart-heading {
   display: flex;
   justify-content: space-between;
