@@ -28,7 +28,6 @@
   f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-5WVWGJG7');
   </script>
-  <!-- End Google Tag Manager -->
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ41KMJ5F0"></script>
@@ -48,7 +47,7 @@
   </noscript>
 
   <header class="site-header">
-    <a href="#" class="logo">NGX<span>GRAPHICS</span></a>
+    <a href="#home" class="logo">NGX<span>GRAPHICS</span></a>
 
     <button id="menuButton" aria-label="Open navigation">☰</button>
 
@@ -56,15 +55,17 @@
       <a href="#home">Home</a>
       <a href="#shop">Shop</a>
       <a href="#categories">Categories</a>
+      <a href="#cart">Cart</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <a href="#shop" class="header-cart">Explore Store</a>
+    <a href="#cart" class="header-cart">Cart (<span id="cartCount">0</span>)</a>
   </header>
 
   <main>
 
+    <!-- HERO -->
     <section class="hero" id="home">
       <div class="hero-content">
         <div class="eyebrow">WELCOME TO NGX GRAPHICS STORE</div>
@@ -99,6 +100,7 @@
       </div>
     </section>
 
+    <!-- SEARCH -->
     <section class="search-section">
       <div>
         <span class="eyebrow">FIND YOUR NEXT FAVORITE</span>
@@ -109,10 +111,11 @@
         <span>⌕</span>
         <input id="productSearch" type="search"
           placeholder="Search ebooks, templates, coloring books...">
-        <button id="searchButton">Search</button>
+        <button id="searchButton" type="button">Search</button>
       </div>
     </section>
 
+    <!-- CATEGORIES -->
     <section id="categories" class="categories-section">
       <div class="section-heading">
         <div>
@@ -123,31 +126,31 @@
       </div>
 
       <div class="category-grid">
-        <a href="#shop" class="category-card" data-category="ebooks">
+        <a href="#shop" class="category-card" data-filter="ebooks">
           <span class="category-icon">📚</span>
           <h3>E-books & Novels</h3>
           <p>Explore digital reading collections.</p>
         </a>
 
-        <a href="#shop" class="category-card" data-category="kids">
+        <a href="#shop" class="category-card" data-filter="kids">
           <span class="category-icon">🎨</span>
           <h3>Kids Books & Coloring</h3>
           <p>Creative learning for young minds.</p>
         </a>
 
-        <a href="#shop" class="category-card" data-category="cv">
+        <a href="#shop" class="category-card" data-filter="cv">
           <span class="category-icon">📄</span>
           <h3>CV Templates</h3>
           <p>Professional resume designs.</p>
         </a>
 
-        <a href="#shop" class="category-card" data-category="canva">
+        <a href="#shop" class="category-card" data-filter="canva">
           <span class="category-icon">✨</span>
           <h3>Canva Templates</h3>
           <p>Ready-to-customize creative designs.</p>
         </a>
 
-        <a href="#shop" class="category-card" data-category="social">
+        <a href="#shop" class="category-card" data-filter="social">
           <span class="category-icon">📱</span>
           <h3>Social Media Kits</h3>
           <p>Resources for your online presence.</p>
@@ -155,6 +158,7 @@
       </div>
     </section>
 
+    <!-- SHOP -->
     <section id="shop" class="shop-section">
       <div class="section-heading">
         <div>
@@ -181,9 +185,9 @@
         </select>
       </div>
 
-      <div id="productGrid" class="product-grid">
+      <div id="productGrid" class="product-grid products-grid">
 
-        <article class="product-card" data-category="canva" data-price="500">
+        <article class="product-card" data-category="canva" data-price="19">
           <div class="product-visual visual-blue">
             <span class="product-tag">DIGITAL TEMPLATE</span>
             <span class="product-symbol">✦</span>
@@ -194,13 +198,13 @@
             <h3>Canva Templates</h3>
             <p>Creative templates for your next project.</p>
             <div class="product-bottom">
-              <strong>PKR 500</strong>
-              <button class="add-cart" data-product="canva">Add to Cart +</button>
+              <strong>$19.00</strong>
+              <button class="add-to-cart" data-id="canva">Add to Cart +</button>
             </div>
           </div>
         </article>
 
-        <article class="product-card" data-category="cv" data-price="400">
+        <article class="product-card" data-category="cv" data-price="15">
           <div class="product-visual visual-purple">
             <span class="product-tag">CAREER COLLECTION</span>
             <span class="product-symbol">▤</span>
@@ -211,13 +215,13 @@
             <h3>CV Templates</h3>
             <p>Professional resume templates.</p>
             <div class="product-bottom">
-              <strong>PKR 400</strong>
-              <button class="add-cart" data-product="cv">Add to Cart +</button>
+              <strong>$15.00</strong>
+              <button class="add-to-cart" data-id="cv">Add to Cart +</button>
             </div>
           </div>
         </article>
 
-        <article class="product-card" data-category="social" data-price="1000">
+        <article class="product-card" data-category="social" data-price="29">
           <div class="product-visual visual-green">
             <span class="product-tag">SOCIAL COLLECTION</span>
             <span class="product-symbol">◎</span>
@@ -228,13 +232,13 @@
             <h3>Social Media Kits</h3>
             <p>Creative resources for social platforms.</p>
             <div class="product-bottom">
-              <strong>PKR 1,000</strong>
-              <button class="add-cart" data-product="social">Add to Cart +</button>
+              <strong>$29.00</strong>
+              <button class="add-to-cart" data-id="social">Add to Cart +</button>
             </div>
           </div>
         </article>
 
-        <article class="product-card" data-category="ebooks" data-price="500">
+        <article class="product-card" data-category="ebooks" data-price="12">
           <div class="product-visual visual-orange">
             <span class="product-tag">DIGITAL READING</span>
             <span class="product-symbol">▥</span>
@@ -245,13 +249,13 @@
             <h3>E-books & Novels</h3>
             <p>Discover digital reading collections.</p>
             <div class="product-bottom">
-              <strong>PKR 500</strong>
-              <button class="add-cart" data-product="ebooks">Add to Cart +</button>
+              <strong>$12.00</strong>
+              <button class="add-to-cart" data-id="ebooks">Add to Cart +</button>
             </div>
           </div>
         </article>
 
-        <article class="product-card" data-category="kids" data-price="0">
+        <article class="product-card" data-category="kids" data-price="9">
           <div class="product-visual visual-pink">
             <span class="product-tag">KIDS COLLECTION</span>
             <span class="product-symbol">✿</span>
@@ -260,19 +264,47 @@
           <div class="product-info">
             <span class="product-category">KIDS BOOKS</span>
             <h3>Kids Books & Coloring</h3>
-            <p>Creative books for kids. Price to be announced.</p>
+            <p>Creative books for kids.</p>
             <div class="product-bottom">
-              <strong>Coming Soon</strong>
-              <button class="add-cart" disabled>Coming Soon</button>
+              <strong>$9.00</strong>
+              <button class="add-to-cart" data-id="kids">Add to Cart +</button>
             </div>
           </div>
         </article>
 
       </div>
 
-      <p id="noProducts" class="no-products" hidden>No products found. Try another search.</p>
+      <p id="noProducts" class="no-products" hidden>
+        No products found. Try another search.
+      </p>
     </section>
 
+    <!-- SHOPPING CART -->
+    <section id="cart" class="cart-section">
+      <div class="section-heading cart-heading">
+        <div>
+          <span class="eyebrow">YOUR NGX SELECTION</span>
+          <h2>Shopping Cart</h2>
+          <p>Review your selected digital products.</p>
+        </div>
+        <span class="cart-count">Items: <span id="cartCount">0</span></span>
+      </div>
+
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">Your cart is empty.</p>
+      </div>
+
+      <div class="cart-summary">
+        <span>Order Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+
+      <button id="checkoutButton" class="checkout-button" disabled>
+        Continue to WhatsApp Checkout ↗
+      </button>
+    </section>
+
+    <!-- FEATURE -->
     <section class="feature-section">
       <div class="feature-content">
         <span class="eyebrow">THE NGX EXPERIENCE</span>
@@ -286,6 +318,7 @@
       <div class="feature-mark">NGX<span>®</span></div>
     </section>
 
+    <!-- ABOUT -->
     <section id="about" class="about-section">
       <span class="eyebrow">ABOUT NGX GRAPHICS</span>
       <h2>Create Beyond Limits.</h2>
@@ -297,6 +330,7 @@
       </p>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact" class="contact-section">
       <div>
         <span class="eyebrow">WE ARE HERE TO HELP</span>
@@ -313,7 +347,9 @@
   <footer>
     <a href="#home" class="logo">NGX<span>GRAPHICS</span></a>
     <p>© <span id="year"></span> NGX Graphics. Create Beyond Limits.</p>
-    <a href="https://wa.me/923244683307" target="_blank" rel="noopener">Customer Support</a>
+    <a href="https://wa.me/923244683307" target="_blank" rel="noopener">
+      Customer Support
+    </a>
   </footer>
 
   <script src="script.js" defer></script>
