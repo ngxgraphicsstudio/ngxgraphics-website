@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore premium digital products at NGX Graphics Store.">
+  <title>Shop Digital Products | NGX Graphics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">NGX<span>GRAPHICS</span></a>
+
+  <button id="menuButton" aria-label="Open menu">☰</button>
+
+  <nav id="nav" class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="page-hero">
+    <p>NGX GRAPHICS STORE</p>
+    <h1>Explore Our Digital Store</h1>
+    <p>Premium digital products. Creative resources. Unlimited possibilities.</p>
+  </section>
+
+  <section class="shop-section">
+    <div class="section-heading">
+      <h2>All Digital Products</h2>
+      <p>Choose your favourite digital product.</p>
+    </div>
+
+    <div class="category-filters">
+      <button type="button" data-filter="all">All</button>
+      <button type="button" data-filter="ebooks">E-books & Novels</button>
+      <button type="button" data-filter="kids">Kids Books</button>
+      <button type="button" data-filter="cv">CV Templates</button>
+      <button type="button" data-filter="canva">Canva Templates</button>
+      <button type="button" data-filter="social">Social Media Kits</button>
+    </div>
+
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 NGX Graphics. All Rights Reserved.</p>
+  <p>Create Beyond Limits.</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
