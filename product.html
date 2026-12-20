@@ -78,7 +78,7 @@
 const products = {
   canva: {
     name: "Premium Canva Templates",
-    price: 19,
+    price: 18,
     category: "Canva Templates",
     visual: "visual-blue",
     art: "CANVA<br>TEMPLATES",
@@ -94,7 +94,7 @@ const products = {
   },
   social: {
     name: "Social Media Kits",
-    price: 29,
+    price: 25,
     category: "Social Media Designs",
     visual: "visual-green",
     art: "SOCIAL MEDIA<br>KITS",
@@ -110,7 +110,7 @@ const products = {
   },
   kids: {
     name: "Kids Coloring Books",
-    price: 9,
+    price: 8,
     category: "Kids Books",
     visual: "visual-pink",
     art: "KIDS<br>COLORING BOOKS",
@@ -139,9 +139,9 @@ if (product) {
         <p class="detail-description">${product.description}</p>
 
         <div class="detail-buttons">
-          <button class="detail-add add-to-cart" data-id="${productId}">
-            Add to Cart
-          </button>
+          <button class="btn btn-primary add-to-cart" data-id="${productId}">
+  Add to Cart
+</button>
 
           <a href="cart.html" class="detail-back">
             View Cart
