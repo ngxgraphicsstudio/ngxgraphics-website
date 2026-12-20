@@ -1,4 +1,6 @@
 
+/* NGX GRAPHICS - PREMIUM STORE */
+
 const menuButton = document.getElementById('menuButton');
 const nav = document.getElementById('nav');
 
@@ -15,135 +17,195 @@ if (menuButton && nav) {
 }
 
 const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
 
-if (year) {
-  year.textContent = new Date().getFullYear();
+/* PREMIUM PRODUCTS - USD */
+
+const products = {
+  canva: { name: 'Premium Canva Templates', price: 19 },
+  cv: { name: 'Professional CV Templates', price: 15 },
+  social: { name: 'Social Media Kits', price: 29 },
+  ebooks: { name: 'E-books & Novels', price: 12 },
+  kids: { name: 'Kids Coloring Books', price: 9 }
+};
+
+let cart = [];
+
+const money = amount => '$' + amount.toFixed(2);
+
+function getCart() {
+  return document.getElementById('cartItems');
 }
 
-.cart-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-}
+function renderCart() {
+  const container = getCart();
+  if (!container) return;
 
-.cart-count {
-  color: #8fc3ff;
-  background: #398cff18;
-  border: 1px solid #398cff55;
-  padding: 8px 15px;
-  border-radius: 30px;
-  font-size: 12px;
-}
+  container.innerHTML = '';
 
-.cart-items {
-  display: grid;
-  gap: 12px;
-}
-
-.empty-cart {
-  padding: 25px;
-  color: #aab8ca;
-  background: #101b2c;
-  border: 1px dashed #334761;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 18px;
-  background: #101b2c;
-  border: 1px solid #293e59;
-  border-radius: 10px;
-}
-
-.cart-item-info {
-  display: grid;
-  gap: 5px;
-}
-
-.cart-item-info strong {
-  font-size: 14px;
-}
-
-.cart-item-info span {
-  color: #8fc3ff;
-  font-size: 12px;
-}
-
-.cart-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.cart-controls button {
-  color: white;
-  background: #1b3555;
-  border: 1px solid #345477;
-  border-radius: 6px;
-  padding: 6px 11px;
-}
-
-.cart-controls .remove-item {
-  color: #ffaaaa;
-  background: #8e252522;
-  border-color: #a9474766;
-  font-size: 11px;
-}
-
-.cart-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 25px;
-  padding: 20px 0;
-  border-top: 1px solid #293e59;
-  font-size: 15px;
-}
-
-.cart-summary strong {
-  color: #8fc3ff;
-  font-size: 22px;
-}
-
-.checkout-button {
-  width: 100%;
-  max-width: 380px;
-  padding: 15px 20px;
-  background: linear-gradient(135deg, #398cff, #1765d5);
-  color: white;
-  border: 0;
-  border-radius: 9px;
-  font-weight: 800;
-  box-shadow: 0 8px 25px #1677ff30;
-}
-
-.checkout-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media(max-width: 480px) {
-  .cart-item {
-    align-items: flex-start;
+  if (cart.length === 0) {
+    container.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
   }
 
-  .cart-controls {
-    flex-wrap: wrap;
+  cart.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+
+    row.innerHTML = `
+      <div class="cart-item-info">
+        <strong>${item.name}</strong>
+        <span>${money(item.price)} each</span>
+      </div>
+      <div class="cart-controls">
+        <button data-action="minus" data-id="${item.id}">−</button>
+        <span>${item.quantity}</span>
+        <button data-action="plus" data-id="${item.id}">+</button>
+        <button class="remove-item" data-action="remove" data-id="${item.id}">Remove</button>
+      </div>
+    `;
+
+    container.appendChild(row);
+  });
+
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  const countElement = document.getElementById('cartCount');
+  const totalElement = document.getElementById('cartTotal');
+
+  if (countElement) countElement.textContent = count;
+  if (totalElement) totalElement.textContent = money(total);
+
+  const checkout = document.getElementById('checkoutButton');
+  if (checkout) checkout.disabled = cart.length === 0;
+}
+
+/* ADD TO CART */
+
+document.addEventListener('click', event => {
+  const addButton = event.target.closest('.add-to-cart');
+
+  if (addButton) {
+    const id = addButton.dataset.id;
+    const product = products[id];
+
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({
+        id,
+        name: product.name,
+        price: product.price,
+        quantity: 1
+      });
+    }
+
+    renderCart();
+    return;
   }
 
-  .cart-heading {
-    align-items: flex-start;
+  const actionButton = event.target.closest('[data-action]');
+  if (!actionButton) return;
+
+  const id = actionButton.dataset.id;
+  const item = cart.find(product => product.id === id);
+
+  if (!item) return;
+
+  if (actionButton.dataset.action === 'plus') item.quantity++;
+  if (actionButton.dataset.action === 'minus') item.quantity--;
+  if (actionButton.dataset.action === 'remove' || item.quantity <= 0) {
+    cart = cart.filter(product => product.id !== id);
   }
+
+  renderCart();
+});
+
+/* SEARCH */
+
+const searchInput = document.getElementById('productSearch');
+
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase();
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(query);
+    });
+  });
 }
+
+/* CATEGORY FILTER */
+
+document.querySelectorAll('[data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    const category = button.dataset.filter;
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.hidden =
+        category !== 'all' &&
+        card.dataset.category !== category;
+    });
+  });
+});
+
+/* SORT */
+
+const sortSelect = document.getElementById('sortProducts');
+
+if (sortSelect) {
+  sortSelect.addEventListener('change', () => {
+    const grid = document.querySelector('.products-grid');
+    if (!grid) return;
+
+    const cards = [...grid.querySelectorAll('.product-card')];
+
+    cards.sort((a, b) => {
+      const priceA = Number(a.dataset.price || 0);
+      const priceB = Number(b.dataset.price || 0);
+
+      if (sortSelect.value === 'low') return priceA - priceB;
+      if (sortSelect.value === 'high') return priceB - priceA;
+
+      return 0;
+    });
+
+    cards.forEach(card => grid.appendChild(card));
+  });
+}
+
+/* WHATSAPP CHECKOUT */
+
+const checkoutButton = document.getElementById('checkoutButton');
+
+if (checkoutButton) {
+  checkoutButton.addEventListener('click', () => {
+    if (!cart.length) return;
+
+    const lines = cart.map(item =>
+      `${item.name} x ${item.quantity} = ${money(item.price * item.quantity)}`
+    );
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    const message = [
+      'Hello NGX Graphics!',
+      'I want to place an order:',
+      ...lines,
+      `Total: ${money(total)}`
+    ].join('\n');
+
+    window.open(
+      'https://wa.me/923244683307?text=' + encodeURIComponent(message),
+      '_blank'
+    );
+  });
+}
+
+renderCart();
