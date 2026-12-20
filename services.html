@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphic Designing Services | NGX Graphics</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .services-page {
+      max-width: 1200px;
+      margin: auto;
+      padding: 55px 6%;
+    }
+
+    .services-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .services-heading h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      color: #9be8ce;
+      margin-bottom: 12px;
+    }
+
+    .services-heading p {
+      color: #b9c9c2;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: #0d211d;
+      border: 1px solid #245345;
+      border-radius: 18px;
+      padding: 25px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: #16a67a;
+    }
+
+    .service-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 14px;
+      background: #164536;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h2 {
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: #b9c9c2;
+      line-height: 1.7;
+      min-height: 65px;
+    }
+
+    .order-service {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: #16a67a;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .order-service:hover {
+      background: #0d805c;
+    }
+
+    .back-store {
+      display: inline-block;
+      margin-top: 35px;
+      color: #9be8ce;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">NGX Graphics</a>
+  <a href="index.html">Home</a>
+</header>
+
+<main class="services-page">
+
+  <div class="services-heading">
+    <h1>Our Graphic Designing Services</h1>
+    <p>Creative designs that bring your brand to life.</p>
+    <p>Professional Quality • Creative Ideas • Custom Designs</p>
+  </div>
+
+  <div class="services-grid" id="servicesGrid"></div>
+
+  <a href="index.html" class="back-store">← Back to Store</a>
+
+</main>
+
+<script>
+const whatsappNumber = "923244683307";
+
+const services = [
+  {
+    name: "Logo Design",
+    icon: "🎨",
+    description: "Professional and unique logos for your brand and business."
+  },
+  {
+    name: "YouTube Thumbnail Design",
+    icon: "▶️",
+    description: "Eye-catching thumbnails to make your videos stand out."
+  },
+  {
+    name: "YouTube Banner Design",
+    icon: "📺",
+    description: "Professional channel banners for your YouTube identity."
+  },
+  {
+    name: "Social Media Post Design",
+    icon: "📱",
+    description: "Creative posts for Instagram, Facebook and other platforms."
+  },
+  {
+    name: "Business Card Design",
+    icon: "💳",
+    description: "Premium business cards for a professional first impression."
+  },
+  {
+    name: "Poster & Flyer Design",
+    icon: "🖼️",
+    description: "Attractive posters and flyers for promotions and marketing."
+  },
+  {
+    name: "Brochure Design",
+    icon: "📄",
+    description: "Beautiful brochures to present your products and services."
+  },
+  {
+    name: "T-Shirt & Merchandise Design",
+    icon: "👕",
+    description: "Creative graphics for T-shirts and merchandise."
+  },
+  {
+    name: "Brand Identity Design",
+    icon: "✨",
+    description: "Consistent visual identity for your business and brand."
+  },
+  {
+    name: "Custom Graphic Design",
+    icon: "🖌️",
+    description: "Custom graphic designs according to your requirements."
+  }
+];
+
+const grid = document.getElementById("servicesGrid");
+
+services.forEach(service => {
+  const message = encodeURIComponent(
+    "Hello NGX Graphics! I want to order: " + service.name
+  );
+
+  const card = document.createElement("article");
+  card.className = "service-card";
+
+  const icon = document.createElement("div");
+  icon.className = "service-icon";
+  icon.textContent = service.icon;
+
+  const heading = document.createElement("h2");
+  heading.textContent = service.name;
+
+  const description = document.createElement("p");
+  description.textContent = service.description;
+
+  const order = document.createElement("a");
+  order.className = "order-service";
+  order.textContent = "Order Now →";
+  order.href = "https://wa.me/" + whatsappNumber + "?text=" + message;
+  order.target = "_blank";
+  order.rel = "noopener";
+
+  card.append(icon, heading, description, order);
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>
