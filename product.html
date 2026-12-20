@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | NGX Graphics Store</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .detail-page {
+      max-width: 1100px;
+      margin: 55px auto;
+      padding: 25px;
+    }
+    .detail-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+      background: #0d211d;
+      border: 1px solid #245345;
+      border-radius: 22px;
+      padding: 30px;
+    }
+    .detail-art {
+      min-height: 320px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      font-size: 34px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg,#123d65,#4935a0);
+    }
+    .visual-purple {background:linear-gradient(135deg,#49216d,#a34db5)}
+    .visual-green {background:linear-gradient(135deg,#075c47,#20a879)}
+    .visual-orange {background:linear-gradient(135deg,#793c17,#e58b32)}
+    .visual-pink {background:linear-gradient(135deg,#76294e,#d65d9c)}
+    .detail-info h1 {font-size:32px;margin:10px 0}
+    .detail-price {font-size:30px;color:#9be8ce;font-weight:bold;margin:18px 0}
+    .detail-description {color:#c4d5ce;line-height:1.8}
+    .detail-buttons {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .detail-buttons button,.detail-buttons a {
+      padding:13px 22px;
+      border:0;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+      text-decoration:none;
+      font-size:15px;
+    }
+    .detail-add {background:#16a67a;color:white}
+    .detail-back {background:#263e36;color:white}
+    .not-found {text-align:center;padding:60px 20px}
+    @media(max-width:700px) {
+      .detail-box {grid-template-columns:1fr;padding:18px}
+      .detail-art {min-height:220px}
+      .detail-info h1 {font-size:25px}
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">NGX Graphics</a>
+  <a href="cart.html">Shopping Cart</a>
+</header>
+
+<main class="detail-page">
+  <div id="productDetails"></div>
+</main>
+
+<script>
+const products = {
+  canva: {
+    name: "Premium Canva Templates",
+    price: 19,
+    category: "Canva Templates",
+    visual: "visual-blue",
+    art: "CANVA<br>TEMPLATES",
+    description: "Explore premium editable Canva templates for social media, business, marketing and creative projects. Customize designs easily and give your brand a professional look."
+  },
+  cv: {
+    name: "Professional CV Templates",
+    price: 15,
+    category: "CV Templates",
+    visual: "visual-purple",
+    art: "PROFESSIONAL<br>CV TEMPLATES",
+    description: "Create a professional first impression with modern CV and resume templates. Perfect for job seekers, students and professionals."
+  },
+  social: {
+    name: "Social Media Kits",
+    price: 29,
+    category: "Social Media Designs",
+    visual: "visual-green",
+    art: "SOCIAL MEDIA<br>KITS",
+    description: "Give your social media profiles a consistent professional look with creative post designs and ready-to-edit social media resources."
+  },
+  ebooks: {
+    name: "E-books & Novels",
+    price: 12,
+    category: "Digital Books",
+    visual: "visual-orange",
+    art: "E-BOOKS<br>& NOVELS",
+    description: "Discover useful digital reading materials, e-books and novels. Digital products are provided for convenient access."
+  },
+  kids: {
+    name: "Kids Coloring Books",
+    price: 9,
+    category: "Kids Books",
+    visual: "visual-pink",
+    art: "KIDS<br>COLORING BOOKS",
+    description: "Fun and creative coloring books for children. Enjoy printable activities that encourage imagination and creativity."
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
+const product = products[productId];
+const container = document.getElementById("productDetails");
+
+if (product) {
+  document.title = product.name + " | NGX Graphics";
+
+  container.innerHTML = `
+    <div class="detail-box">
+      <div class="detail-art ${product.visual}">
+        ${product.art}
+      </div>
+
+      <div class="detail-info">
+        <p>${product.category}</p>
+        <h1>${product.name}</h1>
+        <div class="detail-price">$${product.price} USD</div>
+        <p class="detail-description">${product.description}</p>
+
+        <div class="detail-buttons">
+          <button class="detail-add add-to-cart" data-id="${productId}">
+            Add to Cart
+          </button>
+
+          <a href="cart.html" class="detail-back">
+            View Cart
+          </a>
+
+          <a href="shop.html" class="detail-back">
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+} else {
+  container.innerHTML = `
+    <div class="not-found">
+      <h1>Product Not Found</h1>
+      <p>Sorry, this product could not be found.</p>
+      <a href="shop.html">Back to Store</a>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
