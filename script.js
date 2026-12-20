@@ -18,7 +18,7 @@ const products = {
     id: "canva",
     name: "Premium Canva Templates",
     category: "Canva Templates",
-    price: 19,
+    price: 18,
     description: "Explore creative and professionally designed Canva templates for your personal and business projects.",
     visual: "visual-blue",
     art: "CANVA"
@@ -28,7 +28,7 @@ const products = {
     id: "cv",
     name: "Professional CV Templates",
     category: "CV Templates",
-    price: 15,
+    price: 14,
     description: "Create a professional first impression with modern and organized CV templates.",
     visual: "visual-purple",
     art: "CV"
@@ -38,7 +38,7 @@ const products = {
     id: "social",
     name: "Social Media Kits",
     category: "Social Media",
-    price: 29,
+    price: 27,
     description: "Discover digital resources and creative kits for social media content creation.",
     visual: "visual-green",
     art: "SOCIAL"
@@ -48,7 +48,7 @@ const products = {
     id: "ebooks",
     name: "E-books & Novels",
     category: "E-books & Novels",
-    price: 12,
+    price: 11,
     description: "Explore our digital reading collection of e-books and novels.",
     visual: "visual-orange",
     art: "E-BOOKS"
@@ -58,7 +58,7 @@ const products = {
     id: "kids",
     name: "Kids Coloring Books",
     category: "Kids Books",
-    price: 9,
+    price: 8,
     description: "Fun digital coloring and learning books designed for young learners.",
     visual: "visual-pink",
     art: "KIDS"
@@ -155,7 +155,7 @@ function updateCartCount() {
 function addToCart(id) {
   const product = getProduct(id);
 
-  if (!product) return;
+  if (!product) return false;
 
   const existing = cart.find(item => item.id === id);
 
@@ -282,54 +282,6 @@ function renderCart() {
   updateCartCount();
 }
 
-/* ADD TO CART BUTTONS */
-
-document.addEventListener("click", event => {
-
-  const addButton = event.target.closest(".add-to-cart");
-
-  if (addButton) {
-    const id = addButton.dataset.id;
-
-    if (addToCart(id)) {
-      const originalText = addButton.textContent;
-
-      addButton.textContent = "Added ✓";
-
-      setTimeout(() => {
-        addButton.textContent = originalText;
-      }, 1200);
-    }
-
-    return;
-  }
-
-  /* CART QUANTITY ACTIONS */
-
-  const actionButton = event.target.closest("[data-action]");
-
-  if (actionButton) {
-    const id = actionButton.dataset.id;
-    const action = actionButton.dataset.action;
-
-    if (action === "plus") changeQuantity(id, 1);
-    if (action === "minus") changeQuantity(id, -1);
-    if (action === "remove") removeFromCart(id);
-
-    return;
-  }
-
-  /* BUY NOW */
-
-  const buyButton = event.target.closest("[data-buy-now]");
-
-  if (buyButton) {
-    const id = buyButton.dataset.buyNow;
-    buyNow(id);
-  }
-
-});
-
 /* WHATSAPP MESSAGE */
 
 function openWhatsApp(message) {
@@ -339,7 +291,7 @@ function openWhatsApp(message) {
     "?text=" +
     encodeURIComponent(message);
 
-  window.open(url, "_blank", "noopener");
+  window.open(url, "_blank");
 }
 
 /* BUY NOW - SINGLE PRODUCT */
@@ -366,80 +318,39 @@ function buyNow(id) {
 
 /* CART CHECKOUT - ALL PRODUCTS */
 
-const checkoutButton = document.getElementById("checkoutButton");
-
-if (checkoutButton) {
-  checkoutButton.addEventListener("click", () => {
-    if (cart.length === 0) return;
-
-    const lines = cart.map(item => {
-      const product = getProduct(item.id);
-
-      return product
-        ? `${product.name} x ${item.quantity} = ${money(product.price * item.quantity)}`
-        : "";
-    }).filter(Boolean);
-
-    const message = [
-      "Hello NGX Graphics!",
-      "",
-      "I want to place an order:",
-      "",
-      ...lines,
-      "",
-      "Total: " + money(cartTotal()),
-      "",
-      "Please confirm my order."
-    ].join("\n");
-
-    openWhatsApp(message);
-  });
-}
-
-/* HOME SEARCH */
-
-const homeSearchForm = document.getElementById("homeSearchForm");
-const searchInput = document.getElementById("productSearch");
-
-if (homeSearchForm) {
-  homeSearchForm.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const query = searchInput ? searchInput.value.trim() : "";
-
-    window.location.href =
-      "search.html?q=" + encodeURIComponent(query);
-  });
-}
-
-/* SEARCH RESULTS PAGE */
-
-function renderSearchResults() {
-  const resultsContainer = document.getElementById("searchResults");
-
-  if (!resultsContainer) return;
-
-  const params = new URLSearchParams(window.location.search);
-  const query = (params.get("q") || "").trim().toLowerCase();
-
-  const heading = document.getElementById("searchHeading");
-
-  if (heading) {
-    heading.textContent = query
-      ? `Search Results for "${query}"`
-      : "All Products";
+function checkoutCart() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
   }
 
-  const matches = Object.values(products).filter(product => {
-    const searchable =
-      product.name + " " +
-      product.category + " " +
-      product.description;
+  const lines = cart.map(item => {
+    const product = getProduct(item.id);
 
-    return !query || searchable.toLowerCase().includes(query);
-  });
+    if (!product) return "";
 
-  renderProductCards(resultsContainer, matches);
+    return (
+      product.name +
+      " x " +
+      item.quantity +
+      " = " +
+      money(product.price * item.quantity)
+    );
+  }).filter(Boolean);
+
+  const message = [
+    "Hello NGX Graphics!",
+    "",
+    "I want to place an order:",
+    "",
+    ...lines,
+    "",
+    "Total: " + money(cartTotal()),
+    "",
+    "Please confirm my order."
+  ].join("\n");
+
+  openWhatsApp(message);
 }
 
 /* PRODUCT CARD GENERATOR */
@@ -507,6 +418,52 @@ function renderProductCards(container, list) {
   `).join("");
 }
 
+/* HOME SEARCH */
+
+const homeSearchForm = document.getElementById("homeSearchForm");
+const searchInput = document.getElementById("productSearch");
+
+if (homeSearchForm) {
+  homeSearchForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const query = searchInput ? searchInput.value.trim() : "";
+
+    window.location.href =
+      "search.html?q=" + encodeURIComponent(query);
+  });
+}
+
+/* SEARCH RESULTS PAGE */
+
+function renderSearchResults() {
+  const resultsContainer = document.getElementById("searchResults");
+
+  if (!resultsContainer) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const query = (params.get("q") || "").trim().toLowerCase();
+
+  const heading = document.getElementById("searchHeading");
+
+  if (heading) {
+    heading.textContent = query
+      ? `Search Results for "${query}"`
+      : "All Products";
+  }
+
+  const matches = Object.values(products).filter(product => {
+    const searchable =
+      product.name + " " +
+      product.category + " " +
+      product.description;
+
+    return !query || searchable.toLowerCase().includes(query);
+  });
+
+  renderProductCards(resultsContainer, matches);
+}
+
 /* SHOP PAGE */
 
 function renderShop() {
@@ -543,12 +500,6 @@ function filterProducts(category) {
   });
 }
 
-document.querySelectorAll("[data-filter]").forEach(button => {
-  button.addEventListener("click", () => {
-    filterProducts(button.dataset.filter);
-  });
-});
-
 /* SORT PRODUCTS */
 
 const sortSelect = document.getElementById("sortProducts");
@@ -580,7 +531,9 @@ if (sortSelect) {
     const params = new URLSearchParams(window.location.search);
     const category = params.get("category");
 
-    if (category) filterProducts(category);
+    if (category) {
+      filterProducts(category);
+    }
   });
 }
 
@@ -664,53 +617,74 @@ function renderProductDetails() {
   `;
 }
 
-/* NGX CART CHECKOUT */
+/* ALL BUTTON ACTIONS */
 
-const checkoutButton = document.getElementById('checkoutButton');
+document.addEventListener("click", event => {
 
-if (checkoutButton) {
-  checkoutButton.addEventListener('click', function () {
+  /* ADD TO CART */
 
-    const cart = JSON.parse(localStorage.getItem('ngxCart')) || [];
+  const addButton = event.target.closest(".add-to-cart");
 
-    if (cart.length === 0) {
-      alert('Your cart is empty!');
-      return;
+  if (addButton) {
+    const id = addButton.dataset.id;
+
+    if (addToCart(id)) {
+      const originalText = addButton.textContent;
+
+      addButton.textContent = "Added ✓";
+
+      setTimeout(() => {
+        addButton.textContent = originalText;
+      }, 1200);
     }
 
-    let message = 'Hello NGX Graphics! I want to place an order:\n\n';
-    let total = 0;
+    return;
+  }
 
-    cart.forEach(item => {
-      const product = products.find(p => p.id === item.id);
+  /* CART QUANTITY AND REMOVE */
 
-      if (product) {
-        const quantity = Number(item.quantity) || 1;
-        const subtotal = product.price * quantity;
+  const actionButton = event.target.closest("[data-action]");
 
-        message += product.name + ' x ' + quantity +
-          ' = ' + money(subtotal) + '\n';
+  if (actionButton) {
+    const id = actionButton.dataset.id;
+    const action = actionButton.dataset.action;
 
-        total += subtotal;
-      }
-    });
+    if (action === "plus") changeQuantity(id, 1);
+    if (action === "minus") changeQuantity(id, -1);
+    if (action === "remove") removeFromCart(id);
 
-    message += '\nTotal: ' + money(total);
-    message += '\n\nPlease guide me to complete my order.';
+    return;
+  }
 
-    const whatsappURL =
-      'https://wa.me/923244683307?text=' +
-      encodeURIComponent(message);
+  /* BUY NOW */
 
-    window.open(whatsappURL, '_blank');
+  const buyButton = event.target.closest("[data-buy-now]");
+
+  if (buyButton) {
+    buyNow(buyButton.dataset.buyNow);
+    return;
+  }
+
+  /* CHECKOUT */
+
+  if (event.target.closest("#checkoutButton")) {
+    checkoutCart();
+    return;
+  }
+
+});
+
+/* CATEGORY FILTER BUTTONS */
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    filterProducts(button.dataset.filter);
   });
-}
-/* CART PAGE INITIALIZATION */
-
-renderCart();
+});
 
 /* PAGE INITIALIZATION */
 
+renderCart();
 renderShop();
 renderSearchResults();
 renderProductDetails();
