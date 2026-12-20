@@ -28,7 +28,7 @@ const products = {
     id: "cv",
     name: "Professional CV Templates",
     category: "CV Templates",
-    price: 14,
+    price: 15,
     description: "Create a professional first impression with modern and organized CV templates.",
     visual: "visual-purple",
     art: "CV"
@@ -38,7 +38,7 @@ const products = {
     id: "social",
     name: "Social Media Kits",
     category: "Social Media",
-    price: 27,
+    price: 25,
     description: "Discover digital resources and creative kits for social media content creation.",
     visual: "visual-green",
     art: "SOCIAL"
@@ -48,7 +48,7 @@ const products = {
     id: "ebooks",
     name: "E-books & Novels",
     category: "E-books & Novels",
-    price: 11,
+    price: 12,
     description: "Explore our digital reading collection of e-books and novels.",
     visual: "visual-orange",
     art: "E-BOOKS"
@@ -294,7 +294,7 @@ function openWhatsApp(message) {
   window.open(url, "_blank");
 }
 
-/* BUY NOW - SINGLE PRODUCT */
+/* BUY NOW */
 
 function buyNow(id) {
   const product = getProduct(id);
@@ -316,7 +316,7 @@ function buyNow(id) {
   openWhatsApp(message);
 }
 
-/* CART CHECKOUT - ALL PRODUCTS */
+/* CART CHECKOUT */
 
 function checkoutCart() {
   if (cart.length === 0) {
@@ -403,12 +403,14 @@ function renderProductCards(container, list) {
           </a>
         </div>
 
-        <button class="btn btn-primary add-to-cart"
+        <button type="button"
+          class="btn btn-primary add-to-cart"
           data-id="${product.id}">
           Add to Cart
         </button>
 
-        <button class="btn btn-outline buy-now"
+        <button type="button"
+          class="btn btn-outline buy-now"
           data-buy-now="${product.id}">
           Buy Now
         </button>
@@ -546,12 +548,11 @@ function renderProductDetails() {
 
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
-
   const product = getProduct(id);
 
   if (!product) {
     container.innerHTML = `
-      <div class="empty-message">
+      <div class="not-found">
         <h2>Product Not Found</h2>
         <p>This product may not be available.</p>
         <br>
@@ -564,20 +565,15 @@ function renderProductDetails() {
   document.title = product.name + " | NGX Graphics Store";
 
   container.innerHTML = `
-    <div class="product-detail">
+    <div class="detail-box">
 
-      <div class="product-detail-visual ${product.visual}">
-        <div>
-          <div class="product-art">${escapeHTML(product.art)}</div>
-          <small>NGX PREMIUM DIGITAL PRODUCT</small>
-        </div>
+      <div class="detail-art ${product.visual}">
+        ${escapeHTML(product.art)}
       </div>
 
-      <div class="product-detail-info">
+      <div class="detail-info">
 
-        <span class="eyebrow">
-          ${escapeHTML(product.category)}
-        </span>
+        <p>${escapeHTML(product.category)}</p>
 
         <h1>${escapeHTML(product.name)}</h1>
 
@@ -585,34 +581,38 @@ function renderProductDetails() {
           ${money(product.price)}
         </div>
 
-        <p>${escapeHTML(product.description)}</p>
-
-        <p>
-          <strong>Product Type:</strong> Digital Product
+        <p class="detail-description">
+          ${escapeHTML(product.description)}
         </p>
 
-        <p>
-          <strong>Order Method:</strong> WhatsApp Order
-        </p>
+        <p><strong>Product Type:</strong> Digital Product</p>
 
-        <button class="btn btn-primary add-to-cart"
-          data-id="${product.id}">
-          Add to Cart
-        </button>
+        <p><strong>Order Method:</strong> WhatsApp Order</p>
 
-        <button class="btn btn-outline buy-now"
-          data-buy-now="${product.id}">
-          Buy Now
-        </button>
+        <div class="detail-buttons">
 
-        <p>
-          <a href="shop.html" class="view-product">
-            ← Back to Shop
+          <button type="button"
+            class="btn btn-primary add-to-cart"
+            data-id="${product.id}">
+            Add to Cart
+          </button>
+
+          <button type="button"
+            class="btn btn-outline buy-now"
+            data-buy-now="${product.id}">
+            Buy Now
+          </button>
+
+          <a href="cart.html" class="detail-back">
+            View Cart
           </a>
-        </p>
 
+          <a href="shop.html" class="detail-back">
+            Continue Shopping
+          </a>
+
+        </div>
       </div>
-
     </div>
   `;
 }
