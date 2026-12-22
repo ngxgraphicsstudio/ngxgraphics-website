@@ -5,14 +5,294 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NGX Graphics Customer Support Center. Get help with orders, payments and digital product delivery.">
+  <meta name="theme-color" content="#0B0912">
   <title>Customer Support | NGX Graphics</title>
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .ngx-support-page {
+      background: #0B0912;
+      color: #FFFFFF;
+    }
+
+    .ngx-support-page main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 35px 20px 75px;
+    }
+
+    .ngx-support-page .support-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 85px 25px;
+      margin: 20px 0 55px;
+      border: 1px solid rgba(168,85,247,.3);
+      border-radius: 25px;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(112,39,232,.35),transparent 65%),
+        linear-gradient(135deg,#101B38,#0B0912 75%);
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+
+    .ngx-support-page .support-hero::after {
+      content: "NGX";
+      position: absolute;
+      right: -15px;
+      bottom: -55px;
+      font-size: 180px;
+      font-weight: 900;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .ngx-support-page .eyebrow {
+      color: #C8B5F2;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    .ngx-support-page .support-hero h1 {
+      font-size: clamp(34px,6vw,55px);
+      margin: 0 0 15px;
+      font-weight: 900;
+      background: linear-gradient(90deg,#FFFFFF,#C8B5F2,#D6AE55);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .ngx-support-page .support-hero p:last-child {
+      color: #C8B5F2;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .ngx-support-page .support-section {
+      margin: 55px 0;
+    }
+
+    .ngx-support-page .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .ngx-support-page .section-heading h2 {
+      color: #FFFFFF;
+      font-size: clamp(25px,4vw,35px);
+      margin-bottom: 12px;
+    }
+
+    .ngx-support-page .section-heading p {
+      color: #B8B1C8;
+      line-height: 1.8;
+    }
+
+    .ngx-support-page .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 22px;
+    }
+
+    .ngx-support-page .support-card {
+      background: linear-gradient(145deg,#15132A,#101B38);
+      border: 1px solid rgba(168,85,247,.25);
+      border-radius: 20px;
+      padding: 28px 23px;
+      text-align: center;
+      transition: .3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+
+    .ngx-support-page .support-card:hover {
+      transform: translateY(-6px);
+      border-color: #A855F7;
+      box-shadow: 0 15px 35px rgba(112,39,232,.18);
+    }
+
+    .ngx-support-page .support-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: rgba(112,39,232,.18);
+      border: 1px solid rgba(168,85,247,.35);
+      color: #D6AE55;
+      font-size: 27px;
+    }
+
+    .ngx-support-page .support-card h3 {
+      color: #FFFFFF;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .ngx-support-page .support-card p {
+      color: #B8B1C8;
+      font-size: 14px;
+      line-height: 1.8;
+      min-height: 76px;
+    }
+
+    .ngx-support-page .support-btn {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: linear-gradient(100deg,#7027E8,#A855F7);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      transition: .25s ease;
+      box-shadow: 0 5px 18px rgba(112,39,232,.25);
+    }
+
+    .ngx-support-page .support-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(168,85,247,.35);
+    }
+
+    .ngx-support-page .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .ngx-support-page .faq-item {
+      overflow: hidden;
+      border: 1px solid rgba(168,85,247,.25);
+      border-radius: 15px;
+      background: linear-gradient(120deg,#15132A,#101B38);
+    }
+
+    .ngx-support-page .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      border: 0;
+      background: transparent;
+      color: #FFFFFF;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ngx-support-page .faq-question span:last-child {
+      color: #D6AE55;
+      font-size: 23px;
+      transition: transform .25s ease;
+    }
+
+    .ngx-support-page .faq-answer {
+      display: none;
+      padding: 0 20px 20px;
+      color: #B8B1C8;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .ngx-support-page .faq-item.active {
+      border-color: #A855F7;
+    }
+
+    .ngx-support-page .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .ngx-support-page .faq-item.active .faq-question span:last-child {
+      transform: rotate(45deg);
+    }
+
+    .ngx-support-page .faq-answer a {
+      color: #D6AE55;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ngx-support-page .help-panel {
+      text-align: center;
+      padding: 45px 25px;
+      border-radius: 22px;
+      border: 1px solid rgba(168,85,247,.3);
+      background:
+        radial-gradient(ellipse at top,rgba(112,39,232,.25),transparent 70%),
+        #10101E;
+    }
+
+    .ngx-support-page .help-panel h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .ngx-support-page .help-panel p {
+      color: #B8B1C8;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .ngx-support-page .support-footer {
+      border-top: 1px solid rgba(168,85,247,.2);
+      padding: 25px 15px;
+      text-align: center;
+      color: #B8B1C8;
+      background: #08070D;
+    }
+
+    .ngx-support-page .support-footer p {
+      margin: 7px 0;
+    }
+
+    .ngx-support-page .gold-text {
+      color: #D6AE55;
+    }
+
+    @media(max-width:800px) {
+      .ngx-support-page .support-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:560px) {
+      .ngx-support-page main {
+        padding: 20px 14px 50px;
+      }
+
+      .ngx-support-page .support-hero {
+        padding: 65px 15px;
+        margin-bottom: 40px;
+      }
+
+      .ngx-support-page .support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ngx-support-page .support-card p {
+        min-height: auto;
+      }
+
+      .ngx-support-page .faq-question {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
-<body>
+
+<body class="ngx-support-page">
 
 <header>
   <a href="index.html" class="logo">NGX<span>GRAPHICS</span></a>
+
   <button id="menuButton" aria-label="Open menu">☰</button>
+
   <nav id="nav" class="main-nav">
     <a href="index.html">Home</a>
     <a href="shop.html">Shop</a>
@@ -22,74 +302,81 @@
   </nav>
 </header>
 
-<main class="container">
+<main>
 
-  <section class="page-hero">
-    <p>NGX GRAPHICS CUSTOMER CARE</p>
+  <section class="support-hero">
+    <p class="eyebrow">NGX GRAPHICS CUSTOMER CARE</p>
     <h1>How Can We Help You?</h1>
-    <p>We're here to make your digital shopping experience smooth and easy.</p>
+    <p>Your satisfaction matters. We're here to make your digital shopping experience smooth and easy.</p>
   </section>
 
-  <section class="shop-section">
+  <section class="support-section">
+
     <div class="section-heading">
       <h2>Choose Your Support</h2>
       <p>Select the topic you need help with.</p>
     </div>
 
-    <div class="product-grid">
+    <div class="support-grid">
 
-      <div class="product-card">
+      <div class="support-card">
+        <div class="support-icon">▣</div>
         <h3>Order Support</h3>
         <p>Need help with a new order or an existing purchase?</p>
-        <a class="btn btn-primary"
+        <a class="support-btn"
            href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%2C%20I%20need%20help%20with%20my%20order."
            target="_blank" rel="noopener">
           Get Order Help
         </a>
       </div>
 
-      <div class="product-card">
+      <div class="support-card">
+        <div class="support-icon">＄</div>
         <h3>Payment Support</h3>
         <p>Questions about payment confirmation or a transaction?</p>
-        <a class="btn btn-primary"
+        <a class="support-btn"
            href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%2C%20I%20need%20payment%20support."
            target="_blank" rel="noopener">
           Get Payment Help
         </a>
       </div>
 
-      <div class="product-card">
+      <div class="support-card">
+        <div class="support-icon">⇩</div>
         <h3>Download Support</h3>
         <p>Unable to receive, download or open your digital product?</p>
-        <a class="btn btn-primary"
+        <a class="support-btn"
            href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%2C%20I%20need%20help%20with%20digital%20product%20delivery."
            target="_blank" rel="noopener">
           Get Download Help
         </a>
       </div>
 
-      <div class="product-card">
+      <div class="support-card">
+        <div class="support-icon">↩</div>
         <h3>Refund Support</h3>
         <p>Have a question about refunds or order cancellation?</p>
-        <a class="btn btn-primary" href="refund.html">
+        <a class="support-btn" href="refund.html">
           View Refund Policy
         </a>
       </div>
 
-      <div class="product-card">
+      <div class="support-card">
+        <div class="support-icon">✧</div>
         <h3>Product Support</h3>
         <p>Need information about our templates, books or design products?</p>
-        <a class="btn btn-primary"
+        <a class="support-btn"
            href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%2C%20I%20have%20a%20product%20question."
            target="_blank" rel="noopener">
           Ask About Products
         </a>
       </div>
 
-      <div class="product-card">
+      <div class="support-card">
+        <div class="support-icon">☏</div>
         <h3>General Support</h3>
-        <p>For any other questions, our team is ready to help.</p>
-        <a class="btn btn-primary"
+        <p>For any other questions, our support channel is ready to help.</p>
+        <a class="support-btn"
            href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%2C%20I%20need%20general%20support."
            target="_blank" rel="noopener">
           Contact Support
@@ -99,60 +386,112 @@
     </div>
   </section>
 
-  <section class="shop-section">
+  <section class="support-section">
+
     <div class="section-heading">
       <h2>Frequently Asked Questions</h2>
-      <p>Quick answers to common customer questions.</p>
+      <p>Find quick answers to common questions.</p>
     </div>
 
-    <div class="product-card">
-      <h3>How can I place an order?</h3>
-      <p>Visit our Shop, choose a product and use the available order or checkout option.</p>
-    </div>
+    <div class="faq-list">
 
-    <div class="product-card">
-      <h3>How will I receive my digital product?</h3>
-      <p>After order and payment confirmation, the product will be delivered through the agreed digital delivery method.</p>
-    </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>How can I place an order?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Visit our Shop, choose a product and use the available order or checkout option. Follow the instructions provided during checkout.
+        </div>
+      </div>
 
-    <div class="product-card">
-      <h3>What if my download does not work?</h3>
-      <p>Contact our support team through WhatsApp so we can review and help resolve the issue.</p>
-    </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>How will I receive my digital product?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          After order and payment confirmation, the product will be delivered through the agreed digital delivery method. Contact support if you need assistance.
+        </div>
+      </div>
 
-    <div class="product-card">
-      <h3>Can I request a refund?</h3>
-      <p>Refund requests are reviewed according to our Refund Policy and applicable customer rights.</p>
-      <a href="refund.html" class="btn btn-primary">Read Refund Policy</a>
-    </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>What if my download does not work?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Contact our support team through WhatsApp and tell us about the issue so we can review it and help resolve it.
+        </div>
+      </div>
 
-    <div class="product-card">
-      <h3>How can I contact NGX Graphics?</h3>
-      <p>You can contact us directly through WhatsApp using the support buttons on this page.</p>
-      <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>Can I request a refund?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Refund requests are reviewed according to our Refund Policy and applicable customer rights.
+          <br><br>
+          <a href="refund.html">Read Refund Policy →</a>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>How can I contact NGX Graphics?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          You can contact us directly through WhatsApp or visit our Contact Us page.
+          <br><br>
+          <a href="contact.html">Visit Contact Us →</a>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <section class="shop-section">
-    <div class="section-heading">
-      <h2>Need More Help?</h2>
-      <p>Talk directly to NGX Graphics Customer Support.</p>
-    </div>
+  <section class="support-section">
+    <div class="help-panel">
+      <h2>Still Need Help?</h2>
+      <p>Our support channel is ready for your questions and inquiries.</p>
 
-    <a class="btn btn-primary"
-       href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%20Support%20Team."
-       target="_blank" rel="noopener">
-      Chat With Our Team
-    </a>
+      <a class="support-btn"
+         href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%20Support%20Team."
+         target="_blank" rel="noopener">
+        Chat With Our Team
+      </a>
+    </div>
   </section>
 
 </main>
 
-<footer>
-  <p>© 2026 NGX Graphics. All Rights Reserved.</p>
-  <p>Create Beyond Limits.</p>
+<footer class="support-footer">
+  <p>© <span id="year">2026</span> NGX Graphics. All Rights Reserved.</p>
+  <p class="gold-text">Create Beyond Limits.</p>
 </footer>
 
+<script>
+  document.querySelectorAll(".faq-question").forEach(function(button) {
+    button.addEventListener("click", function() {
+      const item = button.closest(".faq-item");
+      const isOpen = item.classList.contains("active");
+
+      document.querySelectorAll(".faq-item").forEach(function(faq) {
+        faq.classList.remove("active");
+        faq.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+      });
+
+      if (!isOpen) {
+        item.classList.add("active");
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+</script>
+
 <script src="script.js" defer></script>
+
 </body>
 </html>
