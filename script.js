@@ -1,7 +1,7 @@
 
 /* =========================================
    NGX GRAPHICS STORE
-   MAIN JAVASCRIPT - UPDATED VERSION
+   COMPLETE UPDATED MAIN JAVASCRIPT
    ========================================= */
 
 "use strict";
@@ -116,13 +116,17 @@ const categories = {
   }
 };
 
-/* PRODUCT DATABASE */
+/* PRODUCT DATABASE
+   Only add products here when they are
+   actually available for customers.
+*/
 
 const products = {
   canva: {
     id: "canva",
     name: "Premium Canva Templates",
     category: "Canva Templates",
+    categoryId: "canva",
     price: 18,
     description: "Creative and professionally designed Canva templates for personal and business projects.",
     visual: "visual-blue",
@@ -132,7 +136,8 @@ const products = {
   cv: {
     id: "cv",
     name: "Professional CV Templates",
-    category: "CV Templates",
+    category: "CV & Resume Templates",
+    categoryId: "cv",
     price: 15,
     description: "Create a professional first impression with modern CV templates.",
     visual: "visual-purple",
@@ -142,7 +147,8 @@ const products = {
   social: {
     id: "social",
     name: "Social Media Kits",
-    category: "Social Media",
+    category: "Social Media Kits",
+    categoryId: "social",
     price: 25,
     description: "Creative resources for social media content creation.",
     visual: "visual-green",
@@ -153,6 +159,7 @@ const products = {
     id: "ebooks",
     name: "E-books & Novels",
     category: "E-books & Novels",
+    categoryId: "ebooks",
     price: 12,
     description: "Explore our digital reading collection.",
     visual: "visual-orange",
@@ -162,7 +169,8 @@ const products = {
   kids: {
     id: "kids",
     name: "Kids Coloring Books",
-    category: "Kids Books",
+    category: "Kids Coloring Books",
+    categoryId: "kids",
     price: 8,
     description: "Fun digital coloring and learning books.",
     visual: "visual-pink",
@@ -172,7 +180,8 @@ const products = {
 
 /* HELPERS */
 
-const money = amount => "$" + Number(amount).toFixed(2);
+const money = amount =>
+  "$" + Number(amount).toFixed(2);
 
 function getProduct(id) {
   return products[id] || null;
@@ -186,6 +195,12 @@ function escapeHTML(value) {
     '"': "&quot;",
     "'": "&#039;"
   })[character]);
+}
+
+function getCategoryProducts(categoryId) {
+  return Object.values(products).filter(
+    product => product.categoryId === categoryId
+  );
 }
 
 /* CART STORAGE */
@@ -223,14 +238,20 @@ function saveCart() {
       CART_STORAGE_KEY,
       JSON.stringify(cart)
     );
+    return true;
+
   } catch (error) {
     console.error("Cart saving error:", error);
-    alert("Unable to save your cart. Please check your browser storage.");
+    alert("Unable to save your cart. Please check browser storage.");
+    return false;
   }
 }
 
 function cartCount() {
-  return cart.reduce((sum, item) => sum + item.quantity, 0);
+  return cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
 }
 
 function cartTotal() {
@@ -243,6 +264,16 @@ function cartTotal() {
   }, 0);
 }
 
+/* CART COUNT */
+
+function updateCartCount() {
+  document.querySelectorAll(
+    "#cartCount, .cart-count"
+  ).forEach(element => {
+    element.textContent = cartCount();
+  });
+}
+
 /* MOBILE NAVIGATION */
 
 const menuButton = document.getElementById("menuButton");
@@ -250,11 +281,11 @@ const nav = document.getElementById("nav");
 
 if (menuButton && nav) {
   menuButton.addEventListener("click", () => {
-    nav.classList.toggle("open");
+    const isOpen = nav.classList.toggle("open");
 
     menuButton.setAttribute(
       "aria-expanded",
-      nav.classList.contains("open") ? "true" : "false"
+      isOpen ? "true" : "false"
     );
   });
 
@@ -274,14 +305,6 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-/* CART COUNT */
-
-function updateCartCount() {
-  document.querySelectorAll("#cartCount, .cart-count").forEach(element => {
-    element.textContent = cartCount();
-  });
-}
-
 /* ADD TO CART */
 
 function addToCart(id) {
@@ -298,12 +321,13 @@ function addToCart(id) {
     existing.quantity++;
   } else {
     cart.push({
-      id: id,
+      id,
       quantity: 1
     });
   }
 
-  saveCart();
+  if (!saveCart()) return false;
+
   updateCartCount();
   renderCart();
 
@@ -410,9 +434,14 @@ function renderCart() {
     }).join("");
   }
 
-  const countElement = document.getElementById("cartPageCount");
-  const totalElement = document.getElementById("cartTotal");
-  const checkoutButton = document.getElementById("checkoutButton");
+  const countElement =
+    document.getElementById("cartPageCount");
+
+  const totalElement =
+    document.getElementById("cartTotal");
+
+  const checkoutButton =
+    document.getElementById("checkoutButton");
 
   if (countElement) {
     countElement.textContent = cartCount();
@@ -446,7 +475,10 @@ function openWhatsApp(message) {
 function buyNow(id) {
   const product = getProduct(id);
 
-  if (!product) return;
+  if (!product) {
+    alert("This product is not available.");
+    return;
+  }
 
   const message = [
     "Hello NGX Graphics!",
@@ -508,8 +540,11 @@ function renderProductCards(container, list) {
   if (!list.length) {
     container.innerHTML = `
       <div class="empty-message">
-        <h3>No Products Available</h3>
-        <p>There are no listed products in this category yet.</p>
+        <h3>No Products Available Yet</h3>
+        <p>
+          This collection is being prepared.
+          Please check back soon.
+        </p>
         <br>
         <a href="shop.html" class="btn btn-primary">
           View Available Products
@@ -522,11 +557,11 @@ function renderProductCards(container, list) {
   container.innerHTML = list.map(product => `
     <article class="product-card"
       data-id="${product.id}"
-      data-category="${product.id}"
+      data-category="${product.categoryId}"
       data-price="${product.price}">
 
-      <a href="product.html?id=${product.id}"
-        class="product-visual ${product.visual}">
+      <a href="product.html?id=${encodeURIComponent(product.id)}"
+        class="product-visual ${escapeHTML(product.visual)}">
 
         <span class="product-art">
           ${escapeHTML(product.art)}
@@ -543,7 +578,7 @@ function renderProductCards(container, list) {
         </span>
 
         <h3>
-          <a href="product.html?id=${product.id}">
+          <a href="product.html?id=${encodeURIComponent(product.id)}">
             ${escapeHTML(product.name)}
           </a>
         </h3>
@@ -553,7 +588,7 @@ function renderProductCards(container, list) {
             ${money(product.price)}
           </strong>
 
-          <a href="product.html?id=${product.id}"
+          <a href="product.html?id=${encodeURIComponent(product.id)}"
             class="view-product">
             View Details →
           </a>
@@ -576,10 +611,13 @@ function renderProductCards(container, list) {
   `).join("");
 }
 
-/* SEARCH */
+/* SEARCH FORM */
 
-const homeSearchForm = document.getElementById("homeSearchForm");
-const searchInput = document.getElementById("productSearch");
+const homeSearchForm =
+  document.getElementById("homeSearchForm");
+
+const searchInput =
+  document.getElementById("productSearch");
 
 if (homeSearchForm) {
   homeSearchForm.addEventListener("submit", event => {
@@ -597,14 +635,19 @@ if (homeSearchForm) {
 /* SEARCH RESULTS */
 
 function renderSearchResults() {
-  const resultsContainer = document.getElementById("searchResults");
+  const resultsContainer =
+    document.getElementById("searchResults");
 
   if (!resultsContainer) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const query = (params.get("q") || "").trim().toLowerCase();
+  const params =
+    new URLSearchParams(window.location.search);
 
-  const heading = document.getElementById("searchHeading");
+  const query =
+    (params.get("q") || "").trim().toLowerCase();
+
+  const heading =
+    document.getElementById("searchHeading");
 
   if (heading) {
     heading.textContent = query
@@ -613,16 +656,47 @@ function renderSearchResults() {
   }
 
   const matches = Object.values(products).filter(product => {
-    const searchable =
-      product.name + " " +
-      product.category + " " +
-      product.description;
+    const searchable = [
+      product.name,
+      product.category,
+      product.description,
+      product.categoryId
+    ].join(" ").toLowerCase();
 
-    return !query ||
-      searchable.toLowerCase().includes(query);
+    return !query || searchable.includes(query);
   });
 
   renderProductCards(resultsContainer, matches);
+
+  const categoryMatches = Object.entries(categories)
+    .filter(([id, category]) => {
+      return (
+        category.name.toLowerCase().includes(query) ||
+        id.includes(query)
+      );
+    });
+
+  const categoryContainer =
+    document.getElementById("categorySearchResults");
+
+  if (categoryContainer) {
+    if (!query || categoryMatches.length === 0) {
+      categoryContainer.innerHTML = "";
+    } else {
+      categoryContainer.innerHTML = `
+        <h2>Matching Categories</h2>
+        <div class="category-grid">
+          ${categoryMatches.map(([id, category]) => `
+            <a class="category-card"
+              href="shop.html?category=${encodeURIComponent(id)}">
+              <h3>${escapeHTML(category.name)}</h3>
+              <span>Explore Collection →</span>
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
+  }
 }
 
 /* SHOP PAGE */
@@ -632,8 +706,11 @@ function renderShop() {
 
   if (!grid) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const category = params.get("category") || "all";
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const category =
+    params.get("category") || "all";
 
   filterProducts(category);
 }
@@ -652,42 +729,46 @@ function filterProducts(category) {
     );
   });
 
+  let list = [];
+
   if (category === "all") {
-    renderProductCards(grid, Object.values(products));
-    return;
+    list = Object.values(products);
+  } else if (categories[category]) {
+    list = getCategoryProducts(category);
   }
 
-  if (products[category]) {
-    renderProductCards(grid, [products[category]]);
-    return;
-  }
+  renderProductCards(grid, list);
 
-  if (categories[category]) {
-    renderProductCards(grid, []);
-    return;
-  }
+  const heading =
+    document.getElementById("shopHeading");
 
-  renderProductCards(grid, []);
+  if (heading) {
+    heading.textContent = category === "all"
+      ? "All Products"
+      : categories[category]
+        ? categories[category].name
+        : "Products";
+  }
 }
 
 /* SORT PRODUCTS */
 
 function sortProducts() {
   const grid = document.getElementById("productGrid");
-  const sortSelect = document.getElementById("sortProducts");
+  const sortSelect =
+    document.getElementById("sortProducts");
 
   if (!grid || !sortSelect) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const category = params.get("category") || "all";
+  const params =
+    new URLSearchParams(window.location.search);
 
-  let list = Object.values(products);
+  const category =
+    params.get("category") || "all";
 
-  if (category !== "all" && products[category]) {
-    list = [products[category]];
-  } else if (category !== "all" && categories[category]) {
-    list = [];
-  }
+  let list = category === "all"
+    ? Object.values(products)
+    : getCategoryProducts(category);
 
   const selected = sortSelect.value;
 
@@ -706,7 +787,8 @@ function sortProducts() {
   renderProductCards(grid, list);
 }
 
-const sortSelect = document.getElementById("sortProducts");
+const sortSelect =
+  document.getElementById("sortProducts");
 
 if (sortSelect) {
   sortSelect.addEventListener("change", sortProducts);
@@ -715,11 +797,14 @@ if (sortSelect) {
 /* PRODUCT DETAILS */
 
 function renderProductDetails() {
-  const container = document.getElementById("productDetails");
+  const container =
+    document.getElementById("productDetails");
 
   if (!container) return;
 
-  const params = new URLSearchParams(window.location.search);
+  const params =
+    new URLSearchParams(window.location.search);
+
   const id = params.get("id");
   const product = getProduct(id);
 
@@ -743,7 +828,7 @@ function renderProductDetails() {
   container.innerHTML = `
     <div class="detail-box">
 
-      <div class="detail-art ${product.visual}">
+      <div class="detail-art ${escapeHTML(product.visual)}">
         ${escapeHTML(product.art)}
       </div>
 
@@ -796,12 +881,12 @@ function renderProductDetails() {
 /* ALL BUTTON ACTIONS */
 
 document.addEventListener("click", event => {
-
   const target = event.target;
 
   if (!(target instanceof Element)) return;
 
-  const addButton = target.closest(".add-to-cart");
+  const addButton =
+    target.closest(".add-to-cart");
 
   if (addButton) {
     const id = addButton.dataset.id;
@@ -819,7 +904,8 @@ document.addEventListener("click", event => {
     return;
   }
 
-  const actionButton = target.closest("[data-action]");
+  const actionButton =
+    target.closest("[data-action]");
 
   if (actionButton) {
     const id = actionButton.dataset.id;
@@ -832,7 +918,8 @@ document.addEventListener("click", event => {
     return;
   }
 
-  const buyButton = target.closest("[data-buy-now]");
+  const buyButton =
+    target.closest("[data-buy-now]");
 
   if (buyButton) {
     buyNow(buyButton.dataset.buyNow);
@@ -841,9 +928,7 @@ document.addEventListener("click", event => {
 
   if (target.closest("#checkoutButton")) {
     checkoutCart();
-    return;
   }
-
 });
 
 /* CATEGORY FILTER BUTTONS */
