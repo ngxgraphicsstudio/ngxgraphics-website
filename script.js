@@ -11,7 +11,114 @@
 const WHATSAPP_NUMBER = "923244683307";
 const CART_STORAGE_KEY = "ngx_graphics_cart";
 
-/* PRODUCT DATABASE */
+/* CATEGORY DATABASE */
+
+const categories = {
+  cv: {
+    name: "CV & Resume Templates",
+    price: 4.99,
+    description: "Professional CV and resume templates."
+  },
+  social: {
+    name: "Social Media Kits",
+    price: 25,
+    description: "Creative social media design resources."
+  },
+  canva: {
+    name: "Canva Templates",
+    price: 18,
+    description: "Editable Canva templates for personal and business use."
+  },
+  ebooks: {
+    name: "E-books & Novels",
+    price: 12,
+    description: "Digital books, guides and novels."
+  },
+  kids: {
+    name: "Kids Coloring Books",
+    price: 8,
+    description: "Creative coloring and learning books."
+  },
+  planners: {
+    name: "Digital Planners & Journals",
+    price: 4.99,
+    description: "Digital planners, journals and trackers."
+  },
+  business: {
+    name: "Business Templates",
+    price: 4.99,
+    description: "Useful business documents and templates."
+  },
+  worksheets: {
+    name: "Educational Worksheets",
+    price: 2.99,
+    description: "Educational worksheets and learning activities."
+  },
+  youtube: {
+    name: "YouTube Creator Kits",
+    price: 4.99,
+    description: "YouTube creator resources and design kits."
+  },
+  spreadsheets: {
+    name: "Excel & Google Sheets Templates",
+    price: 4.99,
+    description: "Useful spreadsheets, trackers and planners."
+  },
+  notion: {
+    name: "Notion Templates",
+    price: 4.99,
+    description: "Organize your work and life with Notion templates."
+  },
+  printables: {
+    name: "Printable Products",
+    price: 1.99,
+    description: "Printable planners, checklists and creative resources."
+  },
+  branding: {
+    name: "Logo & Branding Templates",
+    price: 5.99,
+    description: "Branding resources and creative identity templates."
+  },
+  presentations: {
+    name: "Presentation Templates",
+    price: 4.99,
+    description: "Professional presentation and slide templates."
+  },
+  websites: {
+    name: "Website Templates",
+    price: 9.99,
+    description: "HTML, CSS and website design templates."
+  },
+  courses: {
+    name: "Online Courses & Guides",
+    price: 7.99,
+    description: "Digital learning resources and practical guides."
+  },
+  marketing: {
+    name: "Digital Marketing Templates",
+    price: 4.99,
+    description: "Marketing plans, content calendars and templates."
+  },
+  invitations: {
+    name: "Invitations & Greeting Cards",
+    price: 2.99,
+    description: "Creative invitation and greeting card templates."
+  },
+  recipes: {
+    name: "Recipe Books & Meal Planners",
+    price: 3.99,
+    description: "Recipe collections and meal planning resources."
+  },
+  study: {
+    name: "Study Notes & Learning Materials",
+    price: 2.99,
+    description: "Study resources, notes and learning materials."
+  }
+};
+
+/* PRODUCT DATABASE
+   Existing five products and prices preserved.
+*/
 
 const products = {
   canva: {
@@ -231,7 +338,6 @@ function renderCart() {
 
       return `
         <div class="cart-item">
-
           <div class="cart-item-info">
             <strong>${escapeHTML(product.name)}</strong>
             <span>${money(product.price)} each</span>
@@ -240,15 +346,13 @@ function renderCart() {
           <div class="cart-controls">
             <button type="button"
               data-action="minus"
-              data-id="${product.id}"
-              aria-label="Decrease quantity">−</button>
+              data-id="${product.id}">−</button>
 
             <strong>${item.quantity}</strong>
 
             <button type="button"
               data-action="plus"
-              data-id="${product.id}"
-              aria-label="Increase quantity">+</button>
+              data-id="${product.id}">+</button>
 
             <button type="button"
               class="remove-item"
@@ -257,7 +361,6 @@ function renderCart() {
           </div>
 
           <strong>${money(product.price * item.quantity)}</strong>
-
         </div>
       `;
     }).join("");
@@ -362,7 +465,7 @@ function renderProductCards(container, list) {
     container.innerHTML = `
       <div class="empty-message">
         <h3>No Products Found</h3>
-        <p>Try another search or explore our full collection.</p>
+        <p>Try another category or explore our full collection.</p>
         <br>
         <a href="shop.html" class="btn btn-primary">View All Products</a>
       </div>
@@ -381,7 +484,6 @@ function renderProductCards(container, list) {
 
         <span class="product-art">${escapeHTML(product.art)}</span>
         <small>NGX DIGITAL COLLECTION</small>
-
       </a>
 
       <div class="product-info">
@@ -418,6 +520,32 @@ function renderProductCards(container, list) {
       </div>
     </article>
   `).join("");
+}
+
+/* COMING SOON CATEGORY */
+
+function renderComingSoon(categoryId) {
+  const grid = document.getElementById("productGrid");
+  const category = categories[categoryId];
+
+  if (!grid || !category) return;
+
+  grid.innerHTML = `
+    <div class="empty-message">
+      <h3>${escapeHTML(category.name)}</h3>
+
+      <p>${escapeHTML(category.description)}</p>
+
+      <p>
+        <strong>Planned Starting Price:
+        ${money(category.price)}</strong>
+      </p>
+
+      <p>New digital products are coming soon!</p>
+
+      <span class="coming-soon-label">COMING SOON</span>
+    </div>
+  `;
 }
 
 /* HOME SEARCH */
@@ -473,26 +601,22 @@ function renderShop() {
 
   if (!grid) return;
 
-  renderProductCards(grid, Object.values(products));
-
   const params = new URLSearchParams(window.location.search);
   const category = params.get("category");
 
-  if (category) {
+  if (category && categories[category]) {
     filterProducts(category);
+  } else {
+    filterProducts("all");
   }
 }
 
 /* CATEGORY FILTER */
 
 function filterProducts(category) {
-  const cards = document.querySelectorAll(".product-card");
+  const grid = document.getElementById("productGrid");
 
-  cards.forEach(card => {
-    card.hidden =
-      category !== "all" &&
-      card.dataset.id !== category;
-  });
+  if (!grid) return;
 
   document.querySelectorAll("[data-filter]").forEach(button => {
     button.classList.toggle(
@@ -500,6 +624,21 @@ function filterProducts(category) {
       button.dataset.filter === category
     );
   });
+
+  if (category === "all") {
+    renderProductCards(grid, Object.values(products));
+    return;
+  }
+
+  if (products[category]) {
+    const selectedProduct = products[category];
+    renderProductCards(grid, [selectedProduct]);
+    return;
+  }
+
+  if (categories[category]) {
+    renderComingSoon(category);
+  }
 }
 
 /* SORT PRODUCTS */
@@ -508,12 +647,10 @@ const sortSelect = document.getElementById("sortProducts");
 
 if (sortSelect) {
   sortSelect.addEventListener("change", () => {
-    const grid = document.getElementById("productGrid");
-
-    if (!grid) return;
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category") || "all";
 
     let list = Object.values(products);
-
     const selected = sortSelect.value;
 
     if (selected === "low") {
@@ -528,12 +665,12 @@ if (sortSelect) {
       list.sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    renderProductCards(grid, list);
-
-    const params = new URLSearchParams(window.location.search);
-    const category = params.get("category");
-
-    if (category) {
+    if (category === "all") {
+      renderProductCards(
+        document.getElementById("productGrid"),
+        list
+      );
+    } else {
       filterProducts(category);
     }
   });
@@ -621,8 +758,6 @@ function renderProductDetails() {
 
 document.addEventListener("click", event => {
 
-  /* ADD TO CART */
-
   const addButton = event.target.closest(".add-to-cart");
 
   if (addButton) {
@@ -641,8 +776,6 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* CART QUANTITY AND REMOVE */
-
   const actionButton = event.target.closest("[data-action]");
 
   if (actionButton) {
@@ -656,16 +789,12 @@ document.addEventListener("click", event => {
     return;
   }
 
-  /* BUY NOW */
-
   const buyButton = event.target.closest("[data-buy-now]");
 
   if (buyButton) {
     buyNow(buyButton.dataset.buyNow);
     return;
   }
-
-  /* CHECKOUT */
 
   if (event.target.closest("#checkoutButton")) {
     checkoutCart();
