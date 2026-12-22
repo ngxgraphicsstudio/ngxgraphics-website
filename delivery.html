@@ -4,34 +4,297 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Digital Product Delivery Policy of NGX Graphics Store.">
+
+  <meta name="description" content="Read the Digital Product Delivery Policy of NGX Graphics Store, including order confirmation, delivery methods, delivery times and customer support.">
+
+  <meta name="theme-color" content="#0B0912">
+
   <title>Digital Delivery Policy | NGX Graphics</title>
+
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --delivery-bg: #0B0912;
+      --delivery-card: #151020;
+      --delivery-purple: #7027E8;
+      --delivery-violet: #A855F7;
+      --delivery-lavender: #C8B5F2;
+      --delivery-white: #FFFFFF;
+      --delivery-muted: #B8ADC9;
+      --delivery-border: rgba(168, 85, 247, 0.22);
+    }
+
+    body {
+      background: var(--delivery-bg);
+      color: var(--delivery-white);
+    }
+
+    .delivery-page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 45px 20px 75px;
+    }
+
+    .delivery-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 75px 25px;
+      margin-bottom: 35px;
+      border: 1px solid var(--delivery-border);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(112,39,232,.32), transparent 55%),
+        linear-gradient(135deg, #171024, #0D0A15);
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+
+    .delivery-hero::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -100px;
+      top: -110px;
+      background: rgba(168,85,247,.18);
+      filter: blur(55px);
+      border-radius: 50%;
+    }
+
+    .delivery-hero .eyebrow {
+      color: var(--delivery-violet);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .delivery-hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.2;
+      margin: 0 0 15px;
+      font-weight: 850;
+      background: linear-gradient(90deg, #FFFFFF, #C8B5F2, #A855F7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .delivery-hero .hero-description {
+      max-width: 650px;
+      margin: auto;
+      color: var(--delivery-muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .delivery-intro {
+      padding: 25px;
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, #191229, #110D1B);
+      border: 1px solid var(--delivery-border);
+      border-radius: 18px;
+      color: var(--delivery-muted);
+      line-height: 1.9;
+    }
+
+    .delivery-intro strong {
+      color: var(--delivery-white);
+    }
+
+    .delivery-section {
+      padding: 27px;
+      margin-bottom: 18px;
+      background: var(--delivery-card);
+      border: 1px solid var(--delivery-border);
+      border-radius: 18px;
+      transition: .3s ease;
+    }
+
+    .delivery-section:hover {
+      border-color: rgba(168,85,247,.55);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(112,39,232,.10);
+    }
+
+    .delivery-section h2 {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--delivery-white);
+      font-size: 21px;
+      margin: 0 0 17px;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #7027E8, #A855F7);
+      box-shadow: 0 5px 15px rgba(112,39,232,.25);
+    }
+
+    .delivery-section p {
+      color: var(--delivery-muted);
+      line-height: 1.9;
+      margin: 0 0 13px;
+    }
+
+    .delivery-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .delivery-section ul {
+      padding-left: 23px;
+      margin: 12px 0 0;
+    }
+
+    .delivery-section li {
+      color: var(--delivery-muted);
+      line-height: 1.9;
+      margin-bottom: 8px;
+    }
+
+    .delivery-section li::marker {
+      color: var(--delivery-violet);
+    }
+
+    .delivery-action {
+      margin-top: 22px;
+    }
+
+    .delivery-action .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7027E8, #A855F7);
+      color: #FFFFFF;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 7px 22px rgba(112,39,232,.25);
+      transition: .3s ease;
+    }
+
+    .delivery-action .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(168,85,247,.35);
+    }
+
+    .delivery-contact {
+      text-align: center;
+      padding: 35px 25px;
+      margin-top: 30px;
+      border-radius: 20px;
+      border: 1px solid var(--delivery-border);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(112,39,232,.25), transparent 65%),
+        #151020;
+    }
+
+    .delivery-contact h2 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    .delivery-contact p {
+      color: var(--delivery-muted);
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .delivery-contact .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7027E8, #A855F7);
+      color: #FFFFFF;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .delivery-updated {
+      text-align: center;
+      color: var(--delivery-muted);
+      margin-top: 28px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .delivery-page {
+        padding: 25px 14px 50px;
+      }
+
+      .delivery-hero {
+        padding: 55px 18px;
+        border-radius: 18px;
+      }
+
+      .delivery-section {
+        padding: 21px 18px;
+      }
+
+      .delivery-section h2 {
+        font-size: 18px;
+      }
+
+      .delivery-intro {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
   <a href="index.html" class="logo">NGX<span>GRAPHICS</span></a>
+
   <button id="menuButton" aria-label="Open menu">☰</button>
+
   <nav id="nav" class="main-nav">
     <a href="index.html">Home</a>
     <a href="shop.html">Shop</a>
+    <a href="categories.html">Categories</a>
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact Us</a>
     <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
   </nav>
 </header>
 
-<main class="container">
+<main class="delivery-page">
 
-  <section class="page-hero">
-    <p>NGX GRAPHICS STORE</p>
-    <h1>Digital Product Delivery Policy</h1>
-    <p>How your digital purchases are delivered.</p>
+  <section class="delivery-hero">
+    <p class="eyebrow">NGX GRAPHICS STORE</p>
+    <h1>Digital Product Delivery</h1>
+    <p class="hero-description">
+      Everything you need to know about order confirmation,
+      digital delivery methods and receiving your purchases.
+    </p>
   </section>
 
-  <section class="shop-section">
-    <h2>1. Introduction</h2>
+  <div class="delivery-intro">
+    <strong>Our Delivery Commitment</strong>
+    <p>
+      We aim to make receiving your digital purchases simple
+      and convenient. Orders are reviewed and confirmed before
+      digital products are delivered through an agreed electronic method.
+    </p>
+  </div>
+
+  <section class="delivery-section">
+    <h2><span class="section-number">01</span> Introduction</h2>
     <p>
       Welcome to NGX Graphics. This policy explains how digital
       products purchased from our store are processed and delivered.
@@ -39,8 +302,8 @@
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>2. Products Covered</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">02</span> Products Covered</h2>
     <p>This policy applies to digital products including:</p>
     <ul>
       <li>E-books and Novels.</li>
@@ -52,8 +315,8 @@
     </ul>
   </section>
 
-  <section class="shop-section">
-    <h2>3. Order Confirmation</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">03</span> Order Confirmation</h2>
     <p>
       After submitting an order, customers may be contacted through
       WhatsApp to confirm product details and payment information.
@@ -62,17 +325,23 @@
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>4. Delivery Method</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">04</span> Delivery Method</h2>
     <p>
-      Digital products may be delivered electronically through
-      WhatsApp, email or another agreed digital delivery method.
+      Digital products are delivered manually after order and
+      payment confirmation. Depending on the order, products may
+      be sent electronically through WhatsApp, email or another
+      agreed digital delivery method.
+    </p>
+    <p>
       The delivery method will be communicated during order confirmation.
+      Automated downloads or automatic email delivery are not currently
+      guaranteed.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>5. Delivery Time</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">05</span> Delivery Time</h2>
     <p>
       Delivery begins after the order and payment have been verified.
       Delivery time may vary depending on the product, order volume
@@ -84,8 +353,8 @@
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>6. Downloading Your Product</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">06</span> Downloading Your Product</h2>
     <p>
       Customers are responsible for having a suitable device,
       internet connection and compatible software to access
@@ -97,22 +366,25 @@
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>7. Delivery Problems</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">07</span> Delivery Problems</h2>
     <p>
       If you do not receive your product, cannot open the file
       or experience a download problem, contact our support team.
       We will review the order and help resolve eligible delivery issues.
     </p>
-    <a class="btn btn-primary"
-       href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%2C%20I%20need%20help%20with%20my%20digital%20product%20delivery."
-       target="_blank" rel="noopener">
-      Get Delivery Support
-    </a>
+
+    <div class="delivery-action">
+      <a class="btn"
+         href="https://wa.me/923244683307?text=Hello%20NGX%20Graphics%2C%20I%20need%20help%20with%20my%20digital%20product%20delivery."
+         target="_blank" rel="noopener">
+        Get Delivery Support →
+      </a>
+    </div>
   </section>
 
-  <section class="shop-section">
-    <h2>8. Incorrect Contact Information</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">08</span> Incorrect Contact Information</h2>
     <p>
       Customers should provide correct contact details when placing
       an order. Incorrect email addresses or WhatsApp numbers may
@@ -120,34 +392,39 @@
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>9. Digital Product Usage</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">09</span> Digital Product Usage</h2>
     <p>
       Purchased products are subject to the applicable product
       license and Terms & Conditions. Customers must not
       redistribute or resell digital files without permission.
     </p>
-    <a href="terms.html" class="btn btn-primary">View Terms & Conditions</a>
+
+    <div class="delivery-action">
+      <a href="terms.html" class="btn">View Terms & Conditions →</a>
+    </div>
   </section>
 
-  <section class="shop-section">
-    <h2>10. Policy Updates</h2>
+  <section class="delivery-section">
+    <h2><span class="section-number">10</span> Policy Updates</h2>
     <p>
       NGX Graphics may update this policy when necessary.
       The latest version will always be published on this page.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>11. Contact Us</h2>
+  <section class="delivery-contact">
+    <h2>Need Delivery Assistance?</h2>
     <p>
       For questions about digital product delivery,
       please contact NGX Graphics.
     </p>
-    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+    <a href="contact.html" class="btn">Contact Us →</a>
   </section>
 
-  <p><small>Last Updated: December 20, 2026</small></p>
+  <p class="delivery-updated">
+    Last Updated: December 22, 2026
+  </p>
 
 </main>
 
@@ -157,5 +434,6 @@
 </footer>
 
 <script src="script.js" defer></script>
+
 </body>
 </html>
