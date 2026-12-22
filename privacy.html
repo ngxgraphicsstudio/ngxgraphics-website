@@ -4,18 +4,374 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Read the Privacy Policy of NGX Graphics Store.">
-  <title>Privacy Policy | NGX Graphics</title>
+
+  <meta name="description" content="Read the NGX Graphics Store Privacy Policy and learn how we handle customer information, privacy, cookies and data security.">
+
+  <meta name="theme-color" content="#0B0912">
+
+  <title>Privacy Policy | NGX Graphics Store</title>
+
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --black: #0B0912;
+      --panel: #151120;
+      --purple: #7027E8;
+      --violet: #A855F7;
+      --lavender: #C8B5F2;
+      --gold: #D6AE55;
+      --white: #FFFFFF;
+      --muted: #B5ADC4;
+      --border: rgba(168,85,247,0.23);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(112,39,232,0.17), transparent 35%),
+        radial-gradient(ellipse at 90% 45%, rgba(16,27,56,0.4), transparent 35%),
+        var(--black);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: rgba(11,9,18,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 17px 5%;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: white;
+      margin-left: 5px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    .main-nav a {
+      color: #E8E0F5;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover {
+      color: var(--violet);
+    }
+
+    #menuButton {
+      display: none;
+      background: var(--purple);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1050px, 92%);
+      margin: auto;
+    }
+
+    .policy-hero {
+      text-align: center;
+      margin: 42px 0 35px;
+      padding: 65px 25px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background:
+        linear-gradient(120deg, rgba(112,39,232,0.22), rgba(16,27,56,0.85)),
+        var(--panel);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .policy-hero::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: rgba(168,85,247,0.2);
+      filter: blur(85px);
+      top: -130px;
+      right: -60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .policy-hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 0 0 15px;
+    }
+
+    .policy-hero h1 span {
+      color: var(--violet);
+    }
+
+    .policy-hero p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    .policy-intro {
+      padding: 23px;
+      margin-bottom: 25px;
+      background: rgba(112,39,232,0.09);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 13px;
+    }
+
+    .policy-intro p {
+      color: #DDD5EA;
+      line-height: 1.9;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .policy-section {
+      padding: 25px 27px;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: linear-gradient(145deg, #191426, #100E19);
+      transition: 0.3s;
+    }
+
+    .policy-section:hover {
+      border-color: rgba(168,85,247,0.5);
+      box-shadow: 0 8px 28px rgba(112,39,232,0.1);
+    }
+
+    .policy-section h2 {
+      font-size: 19px;
+      margin: 0 0 14px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--purple), var(--violet));
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .policy-section p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 9px 0;
+    }
+
+    .policy-section ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .policy-section li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      padding-left: 5px;
+      margin-bottom: 6px;
+    }
+
+    .policy-section li::marker {
+      color: var(--violet);
+    }
+
+    .policy-section strong {
+      color: var(--lavender);
+    }
+
+    .contact-panel {
+      text-align: center;
+      padding: 35px 22px;
+      margin: 30px 0;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background:
+        linear-gradient(120deg, rgba(112,39,232,0.18), rgba(16,27,56,0.8)),
+        var(--panel);
+    }
+
+    .contact-panel h2 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .policy-button {
+      display: inline-block;
+      padding: 13px 25px;
+      background: linear-gradient(120deg, var(--purple), var(--violet));
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 5px 20px rgba(112,39,232,0.25);
+      transition: 0.3s;
+    }
+
+    .policy-button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.12);
+    }
+
+    .last-updated {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 28px 0 45px;
+    }
+
+    footer {
+      background: #08070D;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      #menuButton {
+        display: block;
+      }
+
+      .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 15px;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        width: 100%;
+        padding: 12px 5px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .policy-hero {
+        margin-top: 25px;
+        padding: 48px 18px;
+        border-radius: 19px;
+      }
+
+      .policy-hero p {
+        font-size: 13px;
+      }
+
+      .policy-section {
+        padding: 20px 17px;
+      }
+
+      .policy-section h2 {
+        font-size: 17px;
+        align-items: flex-start;
+      }
+
+      .policy-section p,
+      .policy-section li {
+        font-size: 13px;
+      }
+
+      .contact-panel {
+        padding: 28px 17px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
   <a href="index.html" class="logo">NGX<span>GRAPHICS</span></a>
-  <button id="menuButton" aria-label="Open menu">☰</button>
+
+  <button id="menuButton"
+    aria-label="Open menu"
+    aria-expanded="false">☰</button>
+
   <nav id="nav" class="main-nav">
     <a href="index.html">Home</a>
     <a href="shop.html">Shop</a>
+    <a href="categories.html">Categories</a>
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact Us</a>
     <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
@@ -24,113 +380,209 @@
 
 <main class="container">
 
-  <section class="page-hero">
-    <p>YOUR PRIVACY MATTERS</p>
-    <h1>Privacy Policy</h1>
-    <p>How NGX Graphics handles your information.</p>
+  <section class="policy-hero">
+    <div class="hero-content">
+      <span class="hero-label">YOUR PRIVACY MATTERS</span>
+
+      <h1>Privacy <span>Policy</span></h1>
+
+      <p>
+        Your trust matters to us. Learn how NGX Graphics Store
+        may collect, use and protect information when you visit
+        our website or contact our team.
+      </p>
+    </div>
   </section>
 
-  <section class="shop-section">
-    <h2>1. Introduction</h2>
+  <div class="policy-intro">
     <p>
-      Welcome to NGX Graphics. We respect your privacy and are
-      committed to handling your personal information responsibly.
-      This Privacy Policy explains how information may be collected,
-      used and protected when you visit our website.
+      This Privacy Policy explains the general information practices
+      of NGX Graphics Store. By using our website, you acknowledge
+      that you have had the opportunity to read this policy.
+      Please contact us if you have any questions.
+    </p>
+  </div>
+
+  <section class="policy-section">
+    <h2><span class="section-number">01</span> Introduction</h2>
+
+    <p>
+      Welcome to NGX Graphics Store. We respect your privacy and
+      aim to handle personal information responsibly. This policy
+      describes what information may be collected, how it may be
+      used, and the choices available to you when using our website.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>2. Information We May Collect</h2>
-    <p>
-      When you contact us or place an order, you may voluntarily
-      provide information such as your name, email address,
-      WhatsApp number and order details.
-    </p>
-    <p>
-      Our website may also collect basic technical information,
-      such as browser type, device information and website usage data.
-    </p>
-  </section>
+  <section class="policy-section">
+    <h2><span class="section-number">02</span> Information We May Collect</h2>
 
-  <section class="shop-section">
-    <h2>3. How We Use Information</h2>
-    <p>We may use information to:</p>
+    <p>
+      When you contact us, request support or place an order,
+      you may voluntarily provide information such as:
+    </p>
+
     <ul>
-      <li>Respond to customer questions and requests.</li>
-      <li>Process and manage product orders.</li>
-      <li>Provide customer support.</li>
-      <li>Improve our website and services.</li>
-      <li>Maintain website security.</li>
+      <li>Your name or preferred contact name.</li>
+      <li>Your email address.</li>
+      <li>Your WhatsApp number or other contact details.</li>
+      <li>Product selections and order-related information.</li>
+      <li>Messages or details you choose to share with us.</li>
+    </ul>
+
+    <p>
+      Our website or service providers may also process basic
+      technical information, such as browser type, device details,
+      approximate location derived from technical data and website
+      usage information.
+    </p>
+  </section>
+
+  <section class="policy-section">
+    <h2><span class="section-number">03</span> How We Use Information</h2>
+
+    <p>Information may be used for purposes such as:</p>
+
+    <ul>
+      <li>Responding to customer questions and requests.</li>
+      <li>Managing and processing product orders.</li>
+      <li>Providing customer support and order updates.</li>
+      <li>Improving website performance and user experience.</li>
+      <li>Understanding general website traffic and usage patterns.</li>
+      <li>Maintaining website security and preventing misuse.</li>
+      <li>Meeting applicable legal obligations where required.</li>
     </ul>
   </section>
 
-  <section class="shop-section">
-    <h2>4. Cookies and Analytics</h2>
+  <section class="policy-section">
+    <h2><span class="section-number">04</span> Cookies and Analytics</h2>
+
     <p>
-      Our website may use cookies or similar technologies to improve
-      the browsing experience. We may use Google Analytics to
-      understand website traffic and usage patterns.
+      Our website or third-party services may use cookies and
+      similar technologies to support website functionality,
+      understand visitor activity and improve browsing experiences.
     </p>
+
     <p>
-      You can manage cookies through your browser settings.
+      We may use Google Analytics or similar analytics tools to
+      understand general website traffic and usage patterns.
+      These services may process technical information according
+      to their own privacy policies and settings.
+    </p>
+
+    <p>
+      You can manage or disable cookies through your browser
+      settings. Some website features may not work as intended
+      if certain cookies are disabled.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>5. Third-Party Services</h2>
+  <section class="policy-section">
+    <h2><span class="section-number">05</span> Third-Party Services</h2>
+
     <p>
-      Our website may link to third-party services such as WhatsApp
-      and other external platforms. Their privacy practices are
-      governed by their own policies. We do not control those services.
+      Our website may contain links to external platforms and
+      services, including WhatsApp, Google services and other
+      third-party websites.
+    </p>
+
+    <p>
+      If you use an external service, your information may be
+      handled under that provider's own privacy policy and terms.
+      NGX Graphics does not control the privacy practices of
+      independent third-party services.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>6. Data Security</h2>
+  <section class="policy-section">
+    <h2><span class="section-number">06</span> Sharing of Information</h2>
+
     <p>
-      We take reasonable steps to protect information shared with us.
-      However, no internet transmission or electronic storage system
-      can be guaranteed to be completely secure.
+      We do not intend to sell personal contact information
+      provided directly to us. Information may be shared when
+      reasonably necessary to:
+    </p>
+
+    <ul>
+      <li>Respond to or manage your requested order or service.</li>
+      <li>Use service providers that help operate our website.</li>
+      <li>Protect our website, customers or business from misuse.</li>
+      <li>Comply with applicable legal requirements or valid legal requests.</li>
+    </ul>
+  </section>
+
+  <section class="policy-section">
+    <h2><span class="section-number">07</span> Data Security</h2>
+
+    <p>
+      We aim to use reasonable measures to protect information
+      shared with us against unauthorized access, misuse or
+      disclosure.
+    </p>
+
+    <p>
+      However, no website, internet transmission or electronic
+      storage method can be guaranteed to be completely secure.
+      Please avoid sending sensitive information through
+      ordinary website forms or messaging services.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>7. Your Privacy Choices</h2>
+  <section class="policy-section">
+    <h2><span class="section-number">08</span> Your Privacy Choices</h2>
+
     <p>
-      You may contact us to ask about personal information you have
-      shared with us or request correction of inaccurate details,
-      subject to applicable legal requirements.
+      Depending on applicable law, you may contact us to ask about
+      personal information you have shared with us, request
+      correction of inaccurate details or ask about its handling.
+    </p>
+
+    <p>
+      You may also manage cookies through your browser settings
+      and choose what information you provide when contacting us.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>8. Children's Privacy</h2>
+  <section class="policy-section">
+    <h2><span class="section-number">09</span> Children's Privacy</h2>
+
     <p>
-      Our website is not intentionally designed to collect personal
-      information from children without appropriate parental or
-      guardian involvement.
+      Our website is not intentionally designed to collect
+      personal information from children without appropriate
+      parental or guardian involvement. If you believe a child
+      has provided personal information to us, please contact
+      us so that we can review the matter.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>9. Policy Updates</h2>
+  <section class="policy-section">
+    <h2><span class="section-number">10</span> Policy Updates</h2>
+
     <p>
-      We may update this Privacy Policy from time to time.
-      Any changes will be published on this page.
+      We may revise this Privacy Policy from time to time to
+      reflect changes in our website, services or applicable
+      requirements. Updated information will be published on
+      this page along with a revised update date.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>10. Contact Us</h2>
+  <section class="contact-panel">
+    <h2>Questions About Your Privacy?</h2>
+
     <p>
-      If you have questions about this Privacy Policy,
-      please contact NGX Graphics through our Contact Us page.
+      If you have any questions or concerns about this Privacy
+      Policy or information you have shared with NGX Graphics,
+      please get in touch with our team.
     </p>
-    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+
+    <a href="contact.html" class="policy-button">
+      Contact NGX Graphics →
+    </a>
   </section>
 
-  <p><small>Last Updated: December 20, 2026</small></p>
+  <p class="last-updated">
+    Last Updated: December 22, 2026
+  </p>
 
 </main>
 
@@ -140,5 +592,6 @@
 </footer>
 
 <script src="script.js" defer></script>
+
 </body>
 </html>
