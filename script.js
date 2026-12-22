@@ -1,7 +1,7 @@
 
 /* =========================================
    NGX GRAPHICS STORE
-   PREMIUM STORE - MAIN JAVASCRIPT
+   MAIN JAVASCRIPT - UPDATED VERSION
    ========================================= */
 
 "use strict";
@@ -16,7 +16,7 @@ const CART_STORAGE_KEY = "ngx_graphics_cart";
 const categories = {
   cv: {
     name: "CV & Resume Templates",
-    price: 4.99,
+    price: 15,
     description: "Professional CV and resume templates."
   },
   social: {
@@ -27,7 +27,7 @@ const categories = {
   canva: {
     name: "Canva Templates",
     price: 18,
-    description: "Editable Canva templates for personal and business use."
+    description: "Editable Canva templates."
   },
   ebooks: {
     name: "E-books & Novels",
@@ -52,7 +52,7 @@ const categories = {
   worksheets: {
     name: "Educational Worksheets",
     price: 2.99,
-    description: "Educational worksheets and learning activities."
+    description: "Educational worksheets and activities."
   },
   youtube: {
     name: "YouTube Creator Kits",
@@ -62,63 +62,61 @@ const categories = {
   spreadsheets: {
     name: "Excel & Google Sheets Templates",
     price: 4.99,
-    description: "Useful spreadsheets, trackers and planners."
+    description: "Useful spreadsheets and trackers."
   },
   notion: {
     name: "Notion Templates",
     price: 4.99,
-    description: "Organize your work and life with Notion templates."
+    description: "Organize your work and life."
   },
   printables: {
     name: "Printable Products",
     price: 1.99,
-    description: "Printable planners, checklists and creative resources."
+    description: "Printable planners and checklists."
   },
   branding: {
     name: "Logo & Branding Templates",
     price: 5.99,
-    description: "Branding resources and creative identity templates."
+    description: "Branding and identity resources."
   },
   presentations: {
     name: "Presentation Templates",
     price: 4.99,
-    description: "Professional presentation and slide templates."
+    description: "Professional presentation templates."
   },
   websites: {
     name: "Website Templates",
     price: 9.99,
-    description: "HTML, CSS and website design templates."
+    description: "HTML, CSS and website templates."
   },
   courses: {
     name: "Online Courses & Guides",
     price: 7.99,
-    description: "Digital learning resources and practical guides."
+    description: "Digital learning resources and guides."
   },
   marketing: {
     name: "Digital Marketing Templates",
     price: 4.99,
-    description: "Marketing plans, content calendars and templates."
+    description: "Marketing plans and content templates."
   },
   invitations: {
     name: "Invitations & Greeting Cards",
     price: 2.99,
-    description: "Creative invitation and greeting card templates."
+    description: "Invitation and greeting card templates."
   },
   recipes: {
     name: "Recipe Books & Meal Planners",
     price: 3.99,
-    description: "Recipe collections and meal planning resources."
+    description: "Recipe collections and meal planners."
   },
   study: {
     name: "Study Notes & Learning Materials",
     price: 2.99,
-    description: "Study resources, notes and learning materials."
+    description: "Study resources and learning materials."
   }
 };
 
-/* PRODUCT DATABASE
-   Existing five products and prices preserved.
-*/
+/* PRODUCT DATABASE */
 
 const products = {
   canva: {
@@ -126,7 +124,7 @@ const products = {
     name: "Premium Canva Templates",
     category: "Canva Templates",
     price: 18,
-    description: "Explore creative and professionally designed Canva templates for your personal and business projects.",
+    description: "Creative and professionally designed Canva templates for personal and business projects.",
     visual: "visual-blue",
     art: "CANVA"
   },
@@ -136,7 +134,7 @@ const products = {
     name: "Professional CV Templates",
     category: "CV Templates",
     price: 15,
-    description: "Create a professional first impression with modern and organized CV templates.",
+    description: "Create a professional first impression with modern CV templates.",
     visual: "visual-purple",
     art: "CV"
   },
@@ -146,7 +144,7 @@ const products = {
     name: "Social Media Kits",
     category: "Social Media",
     price: 25,
-    description: "Discover digital resources and creative kits for social media content creation.",
+    description: "Creative resources for social media content creation.",
     visual: "visual-green",
     art: "SOCIAL"
   },
@@ -156,7 +154,7 @@ const products = {
     name: "E-books & Novels",
     category: "E-books & Novels",
     price: 12,
-    description: "Explore our digital reading collection of e-books and novels.",
+    description: "Explore our digital reading collection.",
     visual: "visual-orange",
     art: "E-BOOKS"
   },
@@ -166,7 +164,7 @@ const products = {
     name: "Kids Coloring Books",
     category: "Kids Books",
     price: 8,
-    description: "Fun digital coloring and learning books designed for young learners.",
+    description: "Fun digital coloring and learning books.",
     visual: "visual-pink",
     art: "KIDS"
   }
@@ -180,40 +178,6 @@ function getProduct(id) {
   return products[id] || null;
 }
 
-function getCart() {
-  try {
-    const saved = localStorage.getItem(CART_STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : [];
-
-    if (!Array.isArray(parsed)) return [];
-
-    return parsed.filter(item =>
-      products[item.id] &&
-      Number.isInteger(item.quantity) &&
-      item.quantity > 0
-    );
-  } catch (error) {
-    return [];
-  }
-}
-
-let cart = getCart();
-
-function saveCart() {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-}
-
-function cartCount() {
-  return cart.reduce((sum, item) => sum + item.quantity, 0);
-}
-
-function cartTotal() {
-  return cart.reduce((sum, item) => {
-    const product = getProduct(item.id);
-    return sum + (product ? product.price * item.quantity : 0);
-  }, 0);
-}
-
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;",
@@ -224,6 +188,61 @@ function escapeHTML(value) {
   })[character]);
 }
 
+/* CART STORAGE */
+
+function getCart() {
+  try {
+    const saved = localStorage.getItem(CART_STORAGE_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed
+      .filter(item =>
+        item &&
+        products[item.id] &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0
+      )
+      .map(item => ({
+        id: item.id,
+        quantity: item.quantity
+      }));
+
+  } catch (error) {
+    console.error("Cart loading error:", error);
+    return [];
+  }
+}
+
+let cart = getCart();
+
+function saveCart() {
+  try {
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify(cart)
+    );
+  } catch (error) {
+    console.error("Cart saving error:", error);
+    alert("Unable to save your cart. Please check your browser storage.");
+  }
+}
+
+function cartCount() {
+  return cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+function cartTotal() {
+  return cart.reduce((sum, item) => {
+    const product = getProduct(item.id);
+
+    return sum + (
+      product ? product.price * item.quantity : 0
+    );
+  }, 0);
+}
+
 /* MOBILE NAVIGATION */
 
 const menuButton = document.getElementById("menuButton");
@@ -232,11 +251,17 @@ const nav = document.getElementById("nav");
 if (menuButton && nav) {
   menuButton.addEventListener("click", () => {
     nav.classList.toggle("open");
+
+    menuButton.setAttribute(
+      "aria-expanded",
+      nav.classList.contains("open") ? "true" : "false"
+    );
   });
 
   nav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
     });
   });
 }
@@ -257,12 +282,15 @@ function updateCartCount() {
   });
 }
 
-/* ADD PRODUCT */
+/* ADD TO CART */
 
 function addToCart(id) {
   const product = getProduct(id);
 
-  if (!product) return false;
+  if (!product) {
+    alert("This product is not available.");
+    return false;
+  }
 
   const existing = cart.find(item => item.id === id);
 
@@ -282,7 +310,7 @@ function addToCart(id) {
   return true;
 }
 
-/* REMOVE PRODUCT */
+/* REMOVE FROM CART */
 
 function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
@@ -327,7 +355,9 @@ function renderCart() {
         <h3>Your Cart Is Empty</h3>
         <p>Explore our store and add your favourite products.</p>
         <br>
-        <a href="shop.html" class="btn btn-primary">Explore Products</a>
+        <a href="shop.html" class="btn btn-primary">
+          Explore Products
+        </a>
       </div>
     `;
   } else {
@@ -338,29 +368,43 @@ function renderCart() {
 
       return `
         <div class="cart-item">
+
           <div class="cart-item-info">
             <strong>${escapeHTML(product.name)}</strong>
             <span>${money(product.price)} each</span>
           </div>
 
           <div class="cart-controls">
+
             <button type="button"
               data-action="minus"
-              data-id="${product.id}">−</button>
+              data-id="${product.id}"
+              aria-label="Decrease quantity">
+              −
+            </button>
 
             <strong>${item.quantity}</strong>
 
             <button type="button"
               data-action="plus"
-              data-id="${product.id}">+</button>
+              data-id="${product.id}"
+              aria-label="Increase quantity">
+              +
+            </button>
 
             <button type="button"
               class="remove-item"
               data-action="remove"
-              data-id="${product.id}">Remove</button>
+              data-id="${product.id}">
+              Remove
+            </button>
+
           </div>
 
-          <strong>${money(product.price * item.quantity)}</strong>
+          <strong>
+            ${money(product.price * item.quantity)}
+          </strong>
+
         </div>
       `;
     }).join("");
@@ -385,7 +429,7 @@ function renderCart() {
   updateCartCount();
 }
 
-/* WHATSAPP MESSAGE */
+/* WHATSAPP */
 
 function openWhatsApp(message) {
   const url =
@@ -394,7 +438,7 @@ function openWhatsApp(message) {
     "?text=" +
     encodeURIComponent(message);
 
-  window.open(url, "_blank");
+  window.location.href = url;
 }
 
 /* BUY NOW */
@@ -464,10 +508,12 @@ function renderProductCards(container, list) {
   if (!list.length) {
     container.innerHTML = `
       <div class="empty-message">
-        <h3>No Products Found</h3>
-        <p>Try another category or explore our full collection.</p>
+        <h3>No Products Available</h3>
+        <p>There are no listed products in this category yet.</p>
         <br>
-        <a href="shop.html" class="btn btn-primary">View All Products</a>
+        <a href="shop.html" class="btn btn-primary">
+          View Available Products
+        </a>
       </div>
     `;
     return;
@@ -482,8 +528,12 @@ function renderProductCards(container, list) {
       <a href="product.html?id=${product.id}"
         class="product-visual ${product.visual}">
 
-        <span class="product-art">${escapeHTML(product.art)}</span>
+        <span class="product-art">
+          ${escapeHTML(product.art)}
+        </span>
+
         <small>NGX DIGITAL COLLECTION</small>
+
       </a>
 
       <div class="product-info">
@@ -499,8 +549,12 @@ function renderProductCards(container, list) {
         </h3>
 
         <div class="product-bottom">
-          <strong>${money(product.price)}</strong>
-          <a href="product.html?id=${product.id}" class="view-product">
+          <strong class="product-price">
+            ${money(product.price)}
+          </strong>
+
+          <a href="product.html?id=${product.id}"
+            class="view-product">
             View Details →
           </a>
         </div>
@@ -522,33 +576,7 @@ function renderProductCards(container, list) {
   `).join("");
 }
 
-/* COMING SOON CATEGORY */
-
-function renderComingSoon(categoryId) {
-  const grid = document.getElementById("productGrid");
-  const category = categories[categoryId];
-
-  if (!grid || !category) return;
-
-  grid.innerHTML = `
-    <div class="empty-message">
-      <h3>${escapeHTML(category.name)}</h3>
-
-      <p>${escapeHTML(category.description)}</p>
-
-      <p>
-        <strong>Planned Starting Price:
-        ${money(category.price)}</strong>
-      </p>
-
-      <p>New digital products are coming soon!</p>
-
-      <span class="coming-soon-label">COMING SOON</span>
-    </div>
-  `;
-}
-
-/* HOME SEARCH */
+/* SEARCH */
 
 const homeSearchForm = document.getElementById("homeSearchForm");
 const searchInput = document.getElementById("productSearch");
@@ -557,14 +585,16 @@ if (homeSearchForm) {
   homeSearchForm.addEventListener("submit", event => {
     event.preventDefault();
 
-    const query = searchInput ? searchInput.value.trim() : "";
+    const query = searchInput
+      ? searchInput.value.trim()
+      : "";
 
     window.location.href =
       "search.html?q=" + encodeURIComponent(query);
   });
 }
 
-/* SEARCH RESULTS PAGE */
+/* SEARCH RESULTS */
 
 function renderSearchResults() {
   const resultsContainer = document.getElementById("searchResults");
@@ -588,7 +618,8 @@ function renderSearchResults() {
       product.category + " " +
       product.description;
 
-    return !query || searchable.toLowerCase().includes(query);
+    return !query ||
+      searchable.toLowerCase().includes(query);
   });
 
   renderProductCards(resultsContainer, matches);
@@ -602,13 +633,9 @@ function renderShop() {
   if (!grid) return;
 
   const params = new URLSearchParams(window.location.search);
-  const category = params.get("category");
+  const category = params.get("category") || "all";
 
-  if (category && categories[category]) {
-    filterProducts(category);
-  } else {
-    filterProducts("all");
-  }
+  filterProducts(category);
 }
 
 /* CATEGORY FILTER */
@@ -631,52 +658,61 @@ function filterProducts(category) {
   }
 
   if (products[category]) {
-    const selectedProduct = products[category];
-    renderProductCards(grid, [selectedProduct]);
+    renderProductCards(grid, [products[category]]);
     return;
   }
 
   if (categories[category]) {
-    renderComingSoon(category);
+    renderProductCards(grid, []);
+    return;
   }
+
+  renderProductCards(grid, []);
 }
 
 /* SORT PRODUCTS */
 
+function sortProducts() {
+  const grid = document.getElementById("productGrid");
+  const sortSelect = document.getElementById("sortProducts");
+
+  if (!grid || !sortSelect) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get("category") || "all";
+
+  let list = Object.values(products);
+
+  if (category !== "all" && products[category]) {
+    list = [products[category]];
+  } else if (category !== "all" && categories[category]) {
+    list = [];
+  }
+
+  const selected = sortSelect.value;
+
+  if (selected === "low") {
+    list.sort((a, b) => a.price - b.price);
+  }
+
+  if (selected === "high") {
+    list.sort((a, b) => b.price - a.price);
+  }
+
+  if (selected === "name") {
+    list.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  renderProductCards(grid, list);
+}
+
 const sortSelect = document.getElementById("sortProducts");
 
 if (sortSelect) {
-  sortSelect.addEventListener("change", () => {
-    const params = new URLSearchParams(window.location.search);
-    const category = params.get("category") || "all";
-
-    let list = Object.values(products);
-    const selected = sortSelect.value;
-
-    if (selected === "low") {
-      list.sort((a, b) => a.price - b.price);
-    }
-
-    if (selected === "high") {
-      list.sort((a, b) => b.price - a.price);
-    }
-
-    if (selected === "name") {
-      list.sort((a, b) => a.name.localeCompare(b.name));
-    }
-
-    if (category === "all") {
-      renderProductCards(
-        document.getElementById("productGrid"),
-        list
-      );
-    } else {
-      filterProducts(category);
-    }
-  });
+  sortSelect.addEventListener("change", sortProducts);
 }
 
-/* PRODUCT DETAILS PAGE */
+/* PRODUCT DETAILS */
 
 function renderProductDetails() {
   const container = document.getElementById("productDetails");
@@ -693,13 +729,16 @@ function renderProductDetails() {
         <h2>Product Not Found</h2>
         <p>This product may not be available.</p>
         <br>
-        <a href="shop.html" class="btn btn-primary">Return to Shop</a>
+        <a href="shop.html" class="btn btn-primary">
+          Return to Shop
+        </a>
       </div>
     `;
     return;
   }
 
-  document.title = product.name + " | NGX Graphics Store";
+  document.title =
+    product.name + " | NGX Graphics Store";
 
   container.innerHTML = `
     <div class="detail-box">
@@ -758,7 +797,11 @@ function renderProductDetails() {
 
 document.addEventListener("click", event => {
 
-  const addButton = event.target.closest(".add-to-cart");
+  const target = event.target;
+
+  if (!(target instanceof Element)) return;
+
+  const addButton = target.closest(".add-to-cart");
 
   if (addButton) {
     const id = addButton.dataset.id;
@@ -776,7 +819,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-  const actionButton = event.target.closest("[data-action]");
+  const actionButton = target.closest("[data-action]");
 
   if (actionButton) {
     const id = actionButton.dataset.id;
@@ -789,14 +832,14 @@ document.addEventListener("click", event => {
     return;
   }
 
-  const buyButton = event.target.closest("[data-buy-now]");
+  const buyButton = target.closest("[data-buy-now]");
 
   if (buyButton) {
     buyNow(buyButton.dataset.buyNow);
     return;
   }
 
-  if (event.target.closest("#checkoutButton")) {
+  if (target.closest("#checkoutButton")) {
     checkoutCart();
     return;
   }
@@ -807,7 +850,19 @@ document.addEventListener("click", event => {
 
 document.querySelectorAll("[data-filter]").forEach(button => {
   button.addEventListener("click", () => {
-    filterProducts(button.dataset.filter);
+    const category = button.dataset.filter;
+
+    filterProducts(category);
+
+    const url = new URL(window.location.href);
+
+    if (category === "all") {
+      url.searchParams.delete("category");
+    } else {
+      url.searchParams.set("category", category);
+    }
+
+    window.history.replaceState({}, "", url);
   });
 });
 
@@ -819,4 +874,4 @@ renderSearchResults();
 renderProductDetails();
 updateCartCount();
 
-/* END OF NGX GRAPHICS STORE JAVASCRIPT */
+/* END OF NGX GRAPHICS STORE */
