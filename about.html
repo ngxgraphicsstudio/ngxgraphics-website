@@ -4,120 +4,905 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn about NGX Graphics, our mission, vision and digital creative products.">
-  <title>About Us | NGX Graphics</title>
+
+  <meta name="description" content="Discover NGX Graphics, our creative vision, digital products, graphic design services and founder Ameen Mumtaz.">
+
+  <meta name="theme-color" content="#0B0912">
+
+  <title>About Us | NGX Graphics Store</title>
+
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ==================================
+       NGX ABOUT PAGE - PREMIUM DESIGN
+    ================================== */
+
+    .ngx-about-page {
+      background: #0B0912;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    .ngx-about-page header {
+      background: rgba(11, 9, 18, 0.96);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .ngx-about-page .logo {
+      color: #D6AE55;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .ngx-about-page .logo span {
+      color: #FFFFFF;
+    }
+
+    .ngx-about-page .main-nav a {
+      color: #E8E1F4;
+      transition: 0.3s;
+    }
+
+    .ngx-about-page .main-nav a:hover {
+      color: #C8B5F2;
+    }
+
+    .ngx-about-page #menuButton {
+      color: #FFFFFF;
+      background: #7027E8;
+      border: 1px solid #A855F7;
+      border-radius: 10px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+
+    .about-container {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
+
+    /* HERO */
+
+    .about-hero {
+      position: relative;
+      padding: 105px 20px 95px;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(112,39,232,.25), transparent 45%),
+        radial-gradient(ellipse at 85% 80%, rgba(16,27,56,.75), transparent 45%),
+        linear-gradient(135deg, #0B0912, #101B38 65%, #160D25);
+      border-bottom: 1px solid rgba(168,85,247,.2);
+    }
+
+    .about-hero::before {
+      content: "NGX";
+      position: absolute;
+      font-size: clamp(130px, 27vw, 340px);
+      font-weight: 1000;
+      letter-spacing: 12px;
+      color: rgba(255,255,255,.025);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .about-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .about-eyebrow {
+      display: inline-block;
+      padding: 9px 19px;
+      border: 1px solid rgba(214,174,85,.55);
+      border-radius: 50px;
+      color: #D6AE55;
+      background: rgba(214,174,85,.07);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 23px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      font-weight: 900;
+      margin: 0 0 22px;
+    }
+
+    .about-hero h1 span {
+      background: linear-gradient(90deg, #A855F7, #D6AE55);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .about-hero p {
+      color: #C8B5F2;
+      font-size: 17px;
+      line-height: 1.9;
+      max-width: 680px;
+      margin: auto;
+    }
+
+    .about-hero-tagline {
+      display: block;
+      color: #D6AE55;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-top: 25px;
+    }
+
+    /* COMMON SECTIONS */
+
+    .about-section {
+      padding: 78px 0;
+    }
+
+    .about-section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .about-section-heading span {
+      color: #D6AE55;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .about-section-heading h2 {
+      font-size: clamp(29px, 4vw, 43px);
+      line-height: 1.2;
+      margin: 13px 0;
+      color: #FFFFFF;
+    }
+
+    .about-section-heading p {
+      color: #B8B1C7;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    /* INTRO */
+
+    .about-intro {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .about-intro-text h2 {
+      font-size: 34px;
+      margin: 0 0 20px;
+    }
+
+    .about-intro-text h2 span {
+      color: #A855F7;
+    }
+
+    .about-intro-text p {
+      color: #C3BDCF;
+      line-height: 2;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    .about-intro-visual {
+      min-height: 290px;
+      border-radius: 24px;
+      border: 1px solid rgba(168,85,247,.35);
+      background:
+        radial-gradient(circle at 50% 40%, rgba(168,85,247,.27), transparent 55%),
+        linear-gradient(145deg, #151126, #101B38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+      padding: 30px;
+    }
+
+    .about-intro-logo {
+      font-size: clamp(48px, 8vw, 75px);
+      font-weight: 1000;
+      letter-spacing: 4px;
+      color: #D6AE55;
+      text-shadow: 0 0 35px rgba(214,174,85,.2);
+    }
+
+    .about-intro-logo small {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 6px;
+      color: #FFFFFF;
+      margin-top: 8px;
+    }
+
+    /* MISSION VISION CARDS */
+
+    .about-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .about-info-card {
+      padding: 30px 25px;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #171326, #101B38);
+      border: 1px solid rgba(168,85,247,.25);
+      transition: .3s;
+    }
+
+    .about-info-card:hover {
+      transform: translateY(-7px);
+      border-color: #A855F7;
+      box-shadow: 0 15px 35px rgba(112,39,232,.15);
+    }
+
+    .about-card-icon {
+      width: 53px;
+      height: 53px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(112,39,232,.2);
+      border: 1px solid rgba(168,85,247,.4);
+      color: #D6AE55;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .about-info-card h3 {
+      font-size: 21px;
+      margin: 0 0 13px;
+      color: #FFFFFF;
+    }
+
+    .about-info-card p {
+      color: #BEB7CB;
+      line-height: 1.85;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* OFFERINGS */
+
+    .about-offerings {
+      background: linear-gradient(180deg, transparent, rgba(16,27,56,.45), transparent);
+    }
+
+    .about-offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .about-offer-card {
+      padding: 32px 25px;
+      border-radius: 20px;
+      background: #121020;
+      border: 1px solid rgba(214,174,85,.22);
+      text-align: center;
+      transition: .3s;
+    }
+
+    .about-offer-card:hover {
+      transform: translateY(-6px);
+      border-color: #D6AE55;
+      box-shadow: 0 15px 35px rgba(112,39,232,.15);
+    }
+
+    .about-offer-icon {
+      font-size: 37px;
+      margin-bottom: 18px;
+    }
+
+    .about-offer-card h3 {
+      font-size: 20px;
+      margin: 0 0 13px;
+    }
+
+    .about-offer-card p {
+      color: #BEB7CB;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* WHY NGX */
+
+    .about-why-panel {
+      padding: 38px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(112,39,232,.18), transparent 40%),
+        linear-gradient(135deg, #171326, #101B38);
+      border: 1px solid rgba(168,85,247,.28);
+    }
+
+    .about-why-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 30px;
+    }
+
+    .about-why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .about-check {
+      color: #D6AE55;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .about-why-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .about-why-item p {
+      color: #BEB7CB;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* FOUNDER */
+
+    .about-founder-section {
+      padding: 85px 0;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(112,39,232,.17), transparent 65%),
+        #0D0B17;
+    }
+
+    .about-founder-card {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 38px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #171326, #101B38);
+      border: 1px solid rgba(214,174,85,.35);
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    .about-founder-avatar {
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 21px;
+      background:
+        radial-gradient(circle, rgba(168,85,247,.35), transparent 65%),
+        #0B0912;
+      border: 1px solid rgba(168,85,247,.35);
+    }
+
+    .about-founder-avatar span {
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 54px;
+      font-weight: 900;
+      color: #D6AE55;
+      background: linear-gradient(145deg, #25163D, #101B38);
+      border: 2px solid #A855F7;
+      box-shadow: 0 0 40px rgba(168,85,247,.25);
+    }
+
+    .about-founder-content .founder-label {
+      color: #D6AE55;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .about-founder-content h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin: 13px 0 8px;
+    }
+
+    .about-founder-content h3 {
+      color: #C8B5F2;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 20px;
+    }
+
+    .about-founder-content p {
+      color: #C3BDCF;
+      line-height: 1.95;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .about-founder-signature {
+      color: #D6AE55;
+      font-weight: 800;
+      font-size: 14px;
+      margin-top: 22px;
+    }
+
+    /* CTA */
+
+    .about-cta {
+      padding: 75px 25px;
+      margin: 25px auto 85px;
+      text-align: center;
+      border-radius: 25px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168,85,247,.35), transparent 65%),
+        linear-gradient(135deg, #171326, #101B38);
+      border: 1px solid rgba(214,174,85,.35);
+    }
+
+    .about-cta h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin: 0 0 15px;
+    }
+
+    .about-cta p {
+      max-width: 620px;
+      margin: 0 auto 27px;
+      color: #C8B5F2;
+      line-height: 1.9;
+    }
+
+    .about-cta .btn {
+      display: inline-block;
+      padding: 14px 29px;
+      border-radius: 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      background: linear-gradient(100deg, #7027E8, #A855F7);
+      border: 1px solid #C8B5F2;
+      box-shadow: 0 8px 25px rgba(112,39,232,.25);
+      transition: .3s;
+    }
+
+    .about-cta .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(112,39,232,.4);
+    }
+
+    /* FOOTER */
+
+    .ngx-about-page footer {
+      background: #080710;
+      border-top: 1px solid rgba(168,85,247,.25);
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    .ngx-about-page footer p {
+      color: #AFA7BD;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 5px 0;
+    }
+
+    .ngx-about-page footer p:last-child {
+      color: #D6AE55;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .about-intro,
+      .about-founder-card {
+        grid-template-columns: 1fr;
+      }
+
+      .about-info-grid,
+      .about-offer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-founder-avatar {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .about-hero {
+        padding: 75px 18px;
+      }
+
+      .about-section {
+        padding: 58px 0;
+      }
+
+      .about-info-grid,
+      .about-offer-grid,
+      .about-why-list {
+        grid-template-columns: 1fr;
+      }
+
+      .about-founder-card {
+        padding: 22px;
+      }
+
+      .about-why-panel {
+        padding: 23px;
+      }
+
+      .about-intro-visual {
+        min-height: 220px;
+      }
+
+      .about-section-heading {
+        margin-bottom: 30px;
+      }
+    }
+  </style>
 </head>
-<body>
+
+<body class="ngx-about-page">
 
 <header>
-  <a href="index.html" class="logo">NGX<span>GRAPHICS</span></a>
+  <a href="index.html" class="logo">
+    NGX<span>GRAPHICS</span>
+  </a>
 
-  <button id="menuButton" aria-label="Open menu">☰</button>
+  <button
+    id="menuButton"
+    aria-label="Open menu"
+    aria-expanded="false"
+    type="button">
+    ☰
+  </button>
 
   <nav id="nav" class="main-nav">
     <a href="index.html">Home</a>
     <a href="shop.html">Shop</a>
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact Us</a>
-    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    <a href="cart.html">
+      Cart (<span id="cartCount">0</span>)
+    </a>
   </nav>
 </header>
 
-<main class="container">
+<main>
 
-  <section class="page-hero">
-    <p>WELCOME TO NGX GRAPHICS</p>
-    <h1>About Us</h1>
-    <p>Create Beyond Limits.</p>
+  <!-- HERO -->
+
+  <section class="about-hero">
+    <div class="about-hero-content">
+
+      <span class="about-eyebrow">
+        THE STORY BEHIND NGX GRAPHICS
+      </span>
+
+      <h1>
+        About <span>NGX Graphics</span>
+      </h1>
+
+      <p>
+        Welcome to a creative digital destination where
+        imagination meets innovation. We bring together
+        graphic design, digital products and creative resources
+        to help ideas become reality.
+      </p>
+
+      <span class="about-hero-tagline">
+        CREATE BEYOND LIMITS.
+      </span>
+
+    </div>
   </section>
 
-  <section class="shop-section">
-    <div class="section-heading">
-      <h2>Who We Are</h2>
-    </div>
-    <p>
-      NGX Graphics is a creative digital brand focused on providing
-      high-quality graphic design services and digital products.
-      We believe creativity has no limits and every idea deserves
-      a professional presentation.
-    </p>
-  </section>
+  <div class="about-container">
 
-  <section class="shop-section">
-    <div class="section-heading">
-      <h2>Our Mission</h2>
-    </div>
-    <p>
-      Our mission is to make creative digital resources accessible
-      to individuals, creators, students and businesses around
-      the world through quality, affordability and innovation.
-    </p>
-  </section>
+    <!-- WHO WE ARE -->
 
-  <section class="shop-section">
-    <div class="section-heading">
-      <h2>Our Vision</h2>
-    </div>
-    <p>
-      We aim to build a trusted global digital brand where creativity,
-      technology and professional design come together to help
-      people bring their ideas to life.
-    </p>
-  </section>
+    <section class="about-section">
 
-  <section class="shop-section">
-    <div class="section-heading">
-      <h2>What We Offer</h2>
-    </div>
+      <div class="about-intro">
 
-    <div class="product-grid">
-      <div class="product-card">
-        <h3>Graphic Design</h3>
-        <p>Professional logos, posters, thumbnails and social media designs.</p>
+        <div class="about-intro-text">
+
+          <span class="about-eyebrow">WHO WE ARE</span>
+
+          <h2>
+            Creativity Without <span>Limits</span>
+          </h2>
+
+          <p>
+            NGX Graphics is a creative digital brand focused
+            on graphic design services and digital products.
+            Our goal is to make creative resources accessible
+            to individuals, creators, students and businesses.
+          </p>
+
+          <p>
+            We believe every idea deserves a professional
+            presentation. Through creativity, dedication and
+            continuous improvement, we aim to deliver a valuable
+            digital experience.
+          </p>
+
+        </div>
+
+        <div class="about-intro-visual">
+          <div class="about-intro-logo">
+            NGX
+            <small>GRAPHICS</small>
+          </div>
+        </div>
+
       </div>
 
-      <div class="product-card">
-        <h3>Digital Templates</h3>
-        <p>Creative Canva templates, CV templates and social media kits.</p>
+    </section>
+
+    <!-- MISSION AND VISION -->
+
+    <section class="about-section">
+
+      <div class="about-section-heading">
+        <span>OUR PURPOSE</span>
+        <h2>Mission, Vision & Values</h2>
+        <p>
+          The ideas and principles that guide everything
+          we create at NGX Graphics.
+        </p>
       </div>
 
-      <div class="product-card">
-        <h3>Digital Books</h3>
-        <p>E-books, novels, kids books and coloring books.</p>
+      <div class="about-info-grid">
+
+        <article class="about-info-card">
+          <div class="about-card-icon">✦</div>
+          <h3>Our Mission</h3>
+          <p>
+            To make creative digital resources accessible
+            through quality, affordability, professional
+            presentation and innovation.
+          </p>
+        </article>
+
+        <article class="about-info-card">
+          <div class="about-card-icon">◎</div>
+          <h3>Our Vision</h3>
+          <p>
+            To build a trusted digital brand where creativity
+            and technology help people bring their ideas
+            to life.
+          </p>
+        </article>
+
+        <article class="about-info-card">
+          <div class="about-card-icon">◇</div>
+          <h3>Our Values</h3>
+          <p>
+            Creativity, quality, customer satisfaction,
+            honesty and continuous improvement are at
+            the heart of our work.
+          </p>
+        </article>
+
       </div>
+
+    </section>
+
+    <!-- WHAT WE OFFER -->
+
+    <section class="about-section about-offerings">
+
+      <div class="about-section-heading">
+        <span>OUR COLLECTIONS</span>
+        <h2>What We Offer</h2>
+        <p>
+          Explore our creative services and digital
+          collections designed for different needs.
+        </p>
+      </div>
+
+      <div class="about-offer-grid">
+
+        <article class="about-offer-card">
+          <div class="about-offer-icon">🎨</div>
+          <h3>Graphic Design</h3>
+          <p>
+            Professional logos, posters, YouTube thumbnails,
+            social media designs and creative branding services.
+          </p>
+        </article>
+
+        <article class="about-offer-card">
+          <div class="about-offer-icon">✧</div>
+          <h3>Digital Templates</h3>
+          <p>
+            Canva templates, CV templates, social media kits
+            and other useful digital design resources.
+          </p>
+        </article>
+
+        <article class="about-offer-card">
+          <div class="about-offer-icon">📚</div>
+          <h3>Digital Books</h3>
+          <p>
+            E-books, novels, children's books, coloring books
+            and digital reading resources.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="about-section">
+
+      <div class="about-section-heading">
+        <span>THE NGX DIFFERENCE</span>
+        <h2>Why Choose NGX Graphics?</h2>
+        <p>
+          We want every customer to enjoy a professional,
+          simple and valuable experience.
+        </p>
+      </div>
+
+      <div class="about-why-panel">
+
+        <div class="about-why-list">
+
+          <div class="about-why-item">
+            <span class="about-check">✓</span>
+            <div>
+              <strong>Creative Quality</strong>
+              <p>Thoughtful design and creative presentation.</p>
+            </div>
+          </div>
+
+          <div class="about-why-item">
+            <span class="about-check">✓</span>
+            <div>
+              <strong>Digital Convenience</strong>
+              <p>Explore digital resources in one place.</p>
+            </div>
+          </div>
+
+          <div class="about-why-item">
+            <span class="about-check">✓</span>
+            <div>
+              <strong>Customer Focus</strong>
+              <p>We value customer questions and feedback.</p>
+            </div>
+          </div>
+
+          <div class="about-why-item">
+            <span class="about-check">✓</span>
+            <div>
+              <strong>Continuous Growth</strong>
+              <p>Always working to improve our collections.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- MEET THE FOUNDER -->
+
+  <section class="about-founder-section">
+
+    <div class="about-container">
+
+      <div class="about-section-heading">
+        <span>THE PERSON BEHIND THE BRAND</span>
+        <h2>Meet the Founder</h2>
+        <p>
+          Every creative journey begins with an idea
+          and the passion to bring it to life.
+        </p>
+      </div>
+
+      <div class="about-founder-card">
+
+        <div class="about-founder-avatar">
+          <span>AM</span>
+        </div>
+
+        <div class="about-founder-content">
+
+          <span class="founder-label">
+            FOUNDER & CREATIVE DESIGNER
+          </span>
+
+          <h2>Ameen Mumtaz</h2>
+
+          <h3>Founder of NGX Graphics</h3>
+
+          <p>
+            NGX Graphics was created with a passion for
+            creativity, graphic design and digital innovation.
+            The goal is to build a creative platform that
+            brings professional design services and useful
+            digital products together.
+          </p>
+
+          <p>
+            With a vision to grow NGX Graphics into a trusted
+            digital brand, the journey continues with a focus
+            on creativity, quality and customer experience.
+          </p>
+
+          <div class="about-founder-signature">
+            A Vision. A Creative Journey. NGX Graphics.
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
+
   </section>
 
-  <section class="shop-section">
-    <div class="section-heading">
-      <h2>Why Choose NGX Graphics?</h2>
-    </div>
-    <p>
-      We focus on creative quality, professional presentation,
-      customer satisfaction and continuous improvement.
-      Our goal is to make your digital experience simple and valuable.
-    </p>
-  </section>
+  <!-- CONTACT CTA -->
 
-  <section class="shop-section">
-    <div class="section-heading">
-      <h2>Let's Create Together</h2>
-    </div>
-    <p>
-      Have a question or a creative project in mind?
-      We would love to hear from you.
-    </p>
-    <a href="contact.html" class="btn btn-primary">Contact Us</a>
-  </section>
+  <div class="about-container">
+
+    <section class="about-cta">
+
+      <span class="about-eyebrow">LET'S WORK TOGETHER</span>
+
+      <h2>Let's Create Something Amazing</h2>
+
+      <p>
+        Have a question, need a creative design or want
+        to explore our digital collections?
+        We would love to hear from you.
+      </p>
+
+      <a href="contact.html" class="btn btn-primary">
+        Contact NGX Graphics →
+      </a>
+
+    </section>
+
+  </div>
 
 </main>
 
 <footer>
-  <p>© 2026 NGX Graphics. All Rights Reserved.</p>
-  <p>Create Beyond Limits.</p>
+  <p>
+    © <span id="year">2026</span> NGX Graphics.
+    All Rights Reserved.
+  </p>
+  <p>CREATE BEYOND LIMITS.</p>
 </footer>
 
 <script src="script.js" defer></script>
+
 </body>
 </html>
