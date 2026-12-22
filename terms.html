@@ -4,18 +4,407 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Terms and Conditions for using NGX Graphics Store.">
-  <title>Terms & Conditions | NGX Graphics</title>
+
+  <meta name="description" content="Read the Terms and Conditions for using NGX Graphics Store, including orders, digital products, licenses, refunds and delivery.">
+
+  <meta name="theme-color" content="#0B0912">
+
+  <title>Terms & Conditions | NGX Graphics Store</title>
+
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --black: #0B0912;
+      --panel: #151120;
+      --purple: #7027E8;
+      --violet: #A855F7;
+      --lavender: #C8B5F2;
+      --gold: #D6AE55;
+      --white: #FFFFFF;
+      --muted: #B5ADC4;
+      --border: rgba(168,85,247,0.23);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(112,39,232,0.17), transparent 35%),
+        radial-gradient(ellipse at 90% 45%, rgba(16,27,56,0.4), transparent 35%),
+        var(--black);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: rgba(11,9,18,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 17px 5%;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: white;
+      margin-left: 5px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    .main-nav a {
+      color: #E8E0F5;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover {
+      color: var(--violet);
+    }
+
+    #menuButton {
+      display: none;
+      background: var(--purple);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1050px, 92%);
+      margin: auto;
+    }
+
+    .terms-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      margin: 42px 0 35px;
+      padding: 65px 25px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background:
+        linear-gradient(120deg, rgba(112,39,232,0.22), rgba(16,27,56,0.85)),
+        var(--panel);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    }
+
+    .terms-hero::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: rgba(168,85,247,0.2);
+      filter: blur(85px);
+      top: -130px;
+      right: -60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .terms-hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 0 0 15px;
+    }
+
+    .terms-hero h1 span {
+      color: var(--violet);
+    }
+
+    .terms-hero p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    .terms-intro {
+      padding: 23px;
+      margin-bottom: 25px;
+      background: rgba(112,39,232,0.09);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 13px;
+    }
+
+    .terms-intro p {
+      color: #DDD5EA;
+      line-height: 1.9;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .terms-section {
+      padding: 25px 27px;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: linear-gradient(145deg, #191426, #100E19);
+      transition: 0.3s;
+    }
+
+    .terms-section:hover {
+      border-color: rgba(168,85,247,0.5);
+      box-shadow: 0 8px 28px rgba(112,39,232,0.1);
+    }
+
+    .terms-section h2 {
+      font-size: 19px;
+      margin: 0 0 14px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--purple), var(--violet));
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .terms-section p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 9px 0;
+    }
+
+    .terms-section ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .terms-section li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      padding-left: 5px;
+      margin-bottom: 6px;
+    }
+
+    .terms-section li::marker {
+      color: var(--violet);
+    }
+
+    .terms-section strong {
+      color: var(--lavender);
+    }
+
+    .policy-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .policy-link {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 1px solid rgba(168,85,247,0.4);
+      background: rgba(112,39,232,0.12);
+      color: var(--lavender);
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .policy-link:hover {
+      background: linear-gradient(120deg, var(--purple), var(--violet));
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .contact-panel {
+      text-align: center;
+      padding: 35px 22px;
+      margin: 30px 0;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background:
+        linear-gradient(120deg, rgba(112,39,232,0.18), rgba(16,27,56,0.8)),
+        var(--panel);
+    }
+
+    .contact-panel h2 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      padding: 13px 25px;
+      background: linear-gradient(120deg, var(--purple), var(--violet));
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.12);
+    }
+
+    .last-updated {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 28px 0 45px;
+    }
+
+    footer {
+      background: #08070D;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      #menuButton {
+        display: block;
+      }
+
+      .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 15px;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        width: 100%;
+        padding: 12px 5px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .terms-hero {
+        margin-top: 25px;
+        padding: 48px 18px;
+        border-radius: 19px;
+      }
+
+      .terms-hero p {
+        font-size: 13px;
+      }
+
+      .terms-section {
+        padding: 20px 17px;
+      }
+
+      .terms-section h2 {
+        font-size: 17px;
+        align-items: flex-start;
+      }
+
+      .terms-section p,
+      .terms-section li {
+        font-size: 13px;
+      }
+
+      .contact-panel {
+        padding: 28px 17px;
+      }
+
+      .policy-links {
+        flex-direction: column;
+      }
+
+      .policy-link {
+        text-align: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
   <a href="index.html" class="logo">NGX<span>GRAPHICS</span></a>
-  <button id="menuButton" aria-label="Open menu">☰</button>
+
+  <button id="menuButton"
+    aria-label="Open menu"
+    aria-expanded="false">☰</button>
+
   <nav id="nav" class="main-nav">
     <a href="index.html">Home</a>
     <a href="shop.html">Shop</a>
+    <a href="categories.html">Categories</a>
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact Us</a>
     <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
@@ -24,143 +413,272 @@
 
 <main class="container">
 
-  <section class="page-hero">
-    <p>PLEASE READ CAREFULLY</p>
-    <h1>Terms & Conditions</h1>
-    <p>Terms governing your use of NGX Graphics Store.</p>
+  <section class="terms-hero">
+    <div class="hero-content">
+      <span class="hero-label">NGX GRAPHICS STORE</span>
+
+      <h1>Terms & <span>Conditions</span></h1>
+
+      <p>
+        Please review the terms that apply when browsing,
+        ordering or using products and services from NGX Graphics.
+      </p>
+    </div>
   </section>
 
-  <section class="shop-section">
-    <h2>1. Introduction</h2>
+  <div class="terms-intro">
     <p>
-      Welcome to NGX Graphics. By accessing or using our website,
-      you agree to follow these Terms and Conditions. If you do not
-      agree with these terms, please do not use our website.
+      These Terms and Conditions describe the general rules
+      for using NGX Graphics Store. By accessing or using this
+      website, you agree to these terms to the extent permitted
+      by applicable law. Please read them carefully before
+      placing an order.
+    </p>
+  </div>
+
+  <section class="terms-section">
+    <h2><span class="section-number">01</span> Introduction</h2>
+
+    <p>
+      Welcome to NGX Graphics Store. References to "NGX Graphics",
+      "we", "us" or "our" mean the operator of this store.
+      By accessing or using our website, you agree to follow
+      these Terms and Conditions. If you do not agree, please
+      discontinue use of the website.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>2. Website Use</h2>
+  <section class="terms-section">
+    <h2><span class="section-number">02</span> Website Use</h2>
+
+    <p>You agree to use this website only for lawful purposes. You must not:</p>
+
+    <ul>
+      <li>Use the website for fraudulent, unlawful or misleading activities.</li>
+      <li>Attempt unauthorized access to the website or its systems.</li>
+      <li>Disrupt website operation or interfere with its security.</li>
+      <li>Copy, misuse or exploit website content without permission.</li>
+      <li>Use the website in a way that harms other users or our business.</li>
+    </ul>
+  </section>
+
+  <section class="terms-section">
+    <h2><span class="section-number">03</span> Products and Services</h2>
+
     <p>
-      You agree to use this website only for lawful purposes.
-      You must not misuse the website, attempt unauthorized access,
-      disrupt its operation or use it for fraudulent activities.
+      NGX Graphics offers digital products and graphic design
+      services. Product descriptions, previews, availability
+      and prices are displayed on the website and may be updated
+      from time to time.
+    </p>
+
+    <p>
+      Product previews are provided for demonstration purposes.
+      The actual product may contain files, formats or features
+      described in its individual product details.
+    </p>
+
+    <p>
+      A product or service is not guaranteed to be available
+      until its availability and order have been confirmed by us.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>3. Products and Services</h2>
-    <p>
-      NGX Graphics offers digital products and graphic design services.
-      Product descriptions, previews and prices are displayed on the
-      website and may be updated from time to time.
-    </p>
-    <p>
-      Digital product previews are for demonstration purposes.
-      The final product may contain additional files or features
-      as described in its product details.
-    </p>
-  </section>
+  <section class="terms-section">
+    <h2><span class="section-number">04</span> Orders and Payments</h2>
 
-  <section class="shop-section">
-    <h2>4. Orders and Payments</h2>
     <p>
-      Submitting an order or contacting us does not automatically
-      confirm a purchase. Orders are subject to confirmation by
+      Sending an order request or contacting us through WhatsApp
+      does not automatically confirm a purchase. Orders are
+      subject to product availability and confirmation by
       NGX Graphics.
     </p>
+
     <p>
-      Payment methods and payment instructions will be communicated
-      during the order process. Never send payment to an unverified
-      account or contact.
+      Payment instructions will be communicated during the
+      order process. Our current ordering process may involve
+      manual communication and confirmation through WhatsApp.
+    </p>
+
+    <ul>
+      <li>Check the product name, price and order details before payment.</li>
+      <li>Use only payment instructions confirmed through our official contact channels.</li>
+      <li>Keep relevant payment and order confirmation records.</li>
+      <li>Do not send payment to an unverified account or contact.</li>
+    </ul>
+
+    <p>
+      We will communicate any applicable payment arrangements
+      before confirming an order.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>5. Digital Product License</h2>
+  <section class="terms-section">
+    <h2><span class="section-number">05</span> Digital Product License</h2>
+
     <p>
-      Unless a product description states otherwise, purchased
-      digital products are intended for the buyer's personal or
-      permitted business use.
+      Unless a product description or separate written agreement
+      states otherwise, purchased digital products are intended
+      for the buyer's personal or permitted business use.
     </p>
+
+    <p>You must not, without our prior written permission:</p>
+
+    <ul>
+      <li>Resell or redistribute our original digital products.</li>
+      <li>Share, sublicense or publicly upload purchased files.</li>
+      <li>Claim ownership of original NGX Graphics content.</li>
+      <li>Remove ownership notices or use products unlawfully.</li>
+    </ul>
+
     <p>
-      You must not resell, redistribute, share, sublicense or claim
-      ownership of our original digital products without written
-      permission.
+      Any additional license conditions stated on an individual
+      product page will also apply.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>6. Intellectual Property</h2>
+  <section class="terms-section">
+    <h2><span class="section-number">06</span> Intellectual Property</h2>
+
     <p>
-      Website content, branding, logos, original designs, text and
-      other materials belonging to NGX Graphics are protected by
-      applicable intellectual property laws.
+      Website branding, logos, original designs, text, graphics
+      and other materials created by or belonging to NGX Graphics
+      are protected by applicable intellectual property laws.
     </p>
+
     <p>
-      Unauthorized copying or commercial exploitation is prohibited.
+      Website access or purchase of a digital product does not
+      transfer ownership of NGX Graphics intellectual property
+      to the customer, except where expressly agreed in writing.
+    </p>
+
+    <p>
+      Unauthorized copying, distribution or commercial exploitation
+      of protected materials is prohibited.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>7. Refunds and Cancellations</h2>
+  <section class="terms-section">
+    <h2><span class="section-number">07</span> Refunds and Cancellations</h2>
+
     <p>
-      Refund requests are handled according to our Refund Policy.
-      Please review that policy before placing an order.
+      Refund and cancellation requests are handled according
+      to our Refund Policy and applicable consumer protection laws.
+      Please review the policy before placing an order.
     </p>
-    <a href="refund.html" class="btn btn-primary">View Refund Policy</a>
+
+    <div class="policy-links">
+      <a href="refund.html" class="policy-link">
+        View Refund Policy →
+      </a>
+    </div>
   </section>
 
-  <section class="shop-section">
-    <h2>8. Digital Delivery</h2>
+  <section class="terms-section">
+    <h2><span class="section-number">08</span> Digital Delivery</h2>
+
     <p>
       Digital products are delivered electronically using the
       delivery method communicated after order confirmation.
-      Delivery times may vary depending on order verification
-      and product availability.
+      Delivery timing may depend on order verification,
+      product availability and the delivery method.
     </p>
-    <a href="delivery.html" class="btn btn-primary">View Delivery Policy</a>
+
+    <p>
+      Please provide accurate contact details and check your
+      messages for delivery instructions or order updates.
+    </p>
+
+    <div class="policy-links">
+      <a href="delivery.html" class="policy-link">
+        View Digital Delivery Policy →
+      </a>
+    </div>
   </section>
 
-  <section class="shop-section">
-    <h2>9. Limitation of Liability</h2>
-    <p>
-      We make reasonable efforts to keep our website and services
-      available and accurate. However, we cannot guarantee
-      uninterrupted or error-free operation.
-    </p>
-    <p>
-      To the extent permitted by applicable law, NGX Graphics is
-      not responsible for indirect losses arising from website use.
-    </p>
-  </section>
+  <section class="terms-section">
+    <h2><span class="section-number">09</span> Limitation of Liability</h2>
 
-  <section class="shop-section">
-    <h2>10. Third-Party Links</h2>
     <p>
-      Our website may contain links to external platforms.
-      We are not responsible for their content, availability
-      or policies.
+      We make reasonable efforts to keep our website information
+      accurate and our services available. However, we cannot
+      guarantee uninterrupted, error-free or continuous operation.
     </p>
-  </section>
 
-  <section class="shop-section">
-    <h2>11. Changes to These Terms</h2>
     <p>
-      We may update these Terms and Conditions when necessary.
-      Updated terms will be published on this page.
+      To the extent permitted by applicable law, NGX Graphics
+      will not be liable for indirect or incidental losses
+      arising from the use of this website. Nothing in these
+      terms excludes liability that cannot legally be excluded.
     </p>
   </section>
 
-  <section class="shop-section">
-    <h2>12. Contact Us</h2>
+  <section class="terms-section">
+    <h2><span class="section-number">10</span> Third-Party Links</h2>
+
     <p>
-      For questions about these terms, please contact our team.
+      Our website may contain links to external websites,
+      platforms or services. These are provided for convenience.
+      We do not control and are not responsible for the content,
+      availability or privacy practices of independent third parties.
     </p>
-    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+
+    <p>
+      Your use of those services is subject to their own terms
+      and policies.
+    </p>
   </section>
 
-  <p><small>Last Updated: December 20, 2026</small></p>
+  <section class="terms-section">
+    <h2><span class="section-number">11</span> Changes to These Terms</h2>
+
+    <p>
+      We may update these Terms and Conditions when necessary
+      to reflect changes in our website, products, services
+      or applicable requirements.
+    </p>
+
+    <p>
+      Updated terms will be published on this page with a
+      revised update date. Continued use of the website after
+      an update means you have had the opportunity to review
+      the revised terms.
+    </p>
+  </section>
+
+  <section class="terms-section">
+    <h2><span class="section-number">12</span> Contact Us</h2>
+
+    <p>
+      If you have questions about these Terms and Conditions,
+      product orders or website use, please contact our team
+      through the Contact Us page.
+    </p>
+
+    <div class="policy-links">
+      <a href="contact.html" class="policy-link">
+        Contact NGX Graphics →
+      </a>
+    </div>
+  </section>
+
+  <section class="contact-panel">
+    <h2>Need More Information?</h2>
+
+    <p>
+      Our team is available to help with questions about
+      website use, product orders and store policies.
+      Please contact us for assistance.
+    </p>
+
+    <a href="contact.html" class="contact-button">
+      Contact Us →
+    </a>
+  </section>
+
+  <p class="last-updated">
+    Last Updated: December 22, 2026
+  </p>
 
 </main>
 
@@ -170,5 +688,6 @@
 </footer>
 
 <script src="script.js" defer></script>
+
 </body>
 </html>
