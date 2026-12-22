@@ -5,18 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>NGX Graphics Store | Premium Digital Products Marketplace</title>
+  <title>NGX Graphics Store | Premium Digital Marketplace</title>
 
-  <meta name="description" content="Explore 20 collections of premium digital products at NGX Graphics Store, including Canva templates, CVs, social media kits, e-books, planners, business templates and more.">
+  <meta name="description" content="Discover creative digital products, Canva templates, CV templates, social media kits, e-books, planners and professional resources at NGX Graphics Store.">
 
-  <meta name="theme-color" content="#071A17">
+  <meta name="theme-color" content="#080B18">
 
   <meta name="google-site-verification" content="FpmBNaVFvdf-O4YNRmFZp67k-S7gSFhdoSWyP7KWL9U">
 
   <link rel="canonical" href="https://www.ngxgraphics.store/">
 
-  <meta property="og:title" content="NGX Graphics Store | Digital Products">
-  <meta property="og:description" content="Create Beyond Limits. Discover premium digital products and creative resources.">
+  <meta property="og:title" content="NGX Graphics Store | Premium Digital Products">
+  <meta property="og:description" content="Create Beyond Limits. Explore premium digital products and creative resources.">
   <meta property="og:url" content="https://www.ngxgraphics.store/">
   <meta property="og:type" content="website">
 
@@ -58,7 +58,7 @@
   <header class="site-header">
     <div class="header-inner">
 
-      <a href="index.html" class="brand">
+      <a href="index.html" class="brand" aria-label="NGX Graphics Home">
         <span class="brand-mark">NGX</span>
         <span class="brand-text">
           <strong>GRAPHICS</strong>
@@ -66,121 +66,210 @@
         </span>
       </a>
 
-      <button class="menu-toggle" id="menuButton" aria-label="Open navigation">
+      <button class="menu-toggle" id="menuButton"
+        type="button" aria-label="Open navigation"
+        aria-controls="nav" aria-expanded="false">
         ☰
       </button>
 
       <nav class="main-nav" id="nav">
-        <a href="index.html" class="active">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="shop.html#categories">Categories</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html" class="active">⌂ Home</a>
+        <a href="shop.html">▣ Shop</a>
+        <a href="shop.html#categories">▦ Categories</a>
+        <a href="about.html">♙ About</a>
+        <a href="contact.html">✉ Contact</a>
       </nav>
 
+      <form class="header-search" id="homeSearchForm">
+        <input
+          type="search"
+          id="productSearch"
+          placeholder="Search products..."
+          aria-label="Search products"
+        >
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+
+      <div class="header-account">
+        <a href="login.html" class="header-login">♙ Login</a>
+        <a href="signup.html" class="header-signup">Sign Up</a>
+      </div>
+
       <a href="cart.html" class="header-cart">
-        Cart <span id="cartCount">0</span>
+        🛒 Cart <span id="cartCount">0</span>
       </a>
 
     </div>
   </header>
 
 
-  <!-- MAIN CONTENT -->
   <main>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero-section">
+
       <div class="hero-content">
 
-        <span class="eyebrow">WELCOME TO NGX GRAPHICS STORE</span>
+        <span class="eyebrow hero-badge">
+          ✦ PREMIUM DIGITAL STORE
+        </span>
 
         <h1>
-          Digital Products.
-          <span>Limitless Possibilities.</span>
+          NGX <span>Graphics Store</span>
         </h1>
 
+        <h2 class="hero-tagline">
+          Create <span>Beyond</span> Limits.
+        </h2>
+
         <p>
-          Discover premium digital resources designed to inspire creativity,
-          simplify your work and help you grow.
-          Explore templates, planners, books, business resources and more.
+          Discover premium digital products, creative templates
+          and professional resources — all in one place.
         </p>
 
         <div class="hero-actions">
-          <a href="shop.html" class="btn btn-primary">Explore Store</a>
-          <a href="about.html" class="btn btn-outline">Discover NGX</a>
+          <a href="shop.html" class="btn btn-primary">
+            🛍 Explore Shop →
+          </a>
+
+          <a href="about.html" class="btn btn-outline">
+            ▶ Discover NGX
+          </a>
         </div>
 
         <div class="hero-trust">
-          <span>✦ Premium Digital Products</span>
           <span>✦ Creative Resources</span>
+          <span>✦ Digital Collections</span>
           <span>✦ Worldwide Access</span>
         </div>
 
       </div>
 
       <div class="hero-visual">
+
         <div class="hero-glow"></div>
+
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
 
         <div class="hero-card hero-card-main">
           <span class="hero-card-label">NGX DIGITAL COLLECTION</span>
+
           <div class="hero-logo">NGX</div>
-          <h2>Create Beyond Limits.</h2>
-          <p>Ideas become possibilities.</p>
+
+          <h2>GRAPHICS</h2>
+
+          <p>Create <strong>Beyond</strong> Limits.</p>
+
+          <div class="hero-card-bottom">
+            <span>CREATIVITY</span>
+            <span>DESIGN</span>
+            <span>DIGITAL</span>
+          </div>
         </div>
 
         <div class="floating-card floating-card-one">
           <span>✦</span>
           <strong>Creative</strong>
-          <small>Resources</small>
+          <small>Templates</small>
         </div>
 
         <div class="floating-card floating-card-two">
-          <span>↗</span>
+          <span>▣</span>
           <strong>Digital</strong>
+          <small>Products</small>
+        </div>
+
+        <div class="floating-card floating-card-three">
+          <span>✧</span>
+          <strong>Premium</strong>
           <small>Collection</small>
         </div>
+
       </div>
-    </section>
-
-
-    <!-- SEARCH SECTION -->
-    <section class="home-search-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">FIND YOUR NEXT RESOURCE</span>
-        <h2>What Are You Looking For?</h2>
-        <p>Search our digital collection and discover something useful.</p>
-      </div>
-
-      <form class="search-form" id="homeSearchForm">
-        <input
-          type="search"
-          id="productSearch"
-          placeholder="Search templates, books, planners, business tools..."
-          aria-label="Search products"
-        >
-        <button type="submit" class="btn btn-primary">Search</button>
-      </form>
 
     </section>
 
 
-    <!-- ALL DIGITAL PRODUCT CATEGORIES -->
+    <!-- CATEGORY STRIP -->
+    <section class="category-strip-section">
+
+      <div class="category-strip">
+
+        <a href="shop.html?category=cv" class="strip-category">
+          <span>📄</span>
+          <strong>CV Templates</strong>
+        </a>
+
+        <a href="shop.html?category=canva" class="strip-category">
+          <span>🎨</span>
+          <strong>Canva Templates</strong>
+        </a>
+
+        <a href="shop.html?category=social" class="strip-category">
+          <span>◈</span>
+          <strong>Social Media</strong>
+        </a>
+
+        <a href="shop.html?category=ebooks" class="strip-category">
+          <span>📚</span>
+          <strong>E-Books</strong>
+        </a>
+
+        <a href="shop.html?category=kids" class="strip-category">
+          <span>🖍</span>
+          <strong>Kids Books</strong>
+        </a>
+
+        <a href="shop.html?category=planners" class="strip-category">
+          <span>📅</span>
+          <strong>Planners</strong>
+        </a>
+
+        <a href="shop.html?category=business" class="strip-category">
+          <span>💼</span>
+          <strong>Business</strong>
+        </a>
+
+        <a href="shop.html?category=worksheets" class="strip-category">
+          <span>✏️</span>
+          <strong>Worksheets</strong>
+        </a>
+
+        <a href="shop.html?category=youtube" class="strip-category">
+          <span>▶</span>
+          <strong>YouTube</strong>
+        </a>
+
+        <a href="shop.html?category=spreadsheets" class="strip-category">
+          <span>▦</span>
+          <strong>Spreadsheets</strong>
+        </a>
+
+        <a href="shop.html#categories" class="strip-category strip-all">
+          <span>✧</span>
+          <strong>All Categories</strong>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- ALL 20 CATEGORIES -->
     <section class="categories-section" id="categories">
 
       <div class="section-heading">
         <span class="eyebrow">EXPLORE OUR DIGITAL WORLD</span>
         <h2>Explore All Categories</h2>
         <p>
-          Discover creative resources, professional templates,
-          educational materials and digital products for every need.
+          Discover digital resources, professional templates
+          and creative collections for every need.
         </p>
       </div>
 
       <div class="category-grid">
 
-        <!-- 1 -->
         <a href="shop.html?category=cv" class="category-card category-cv">
           <span class="category-icon">📄</span>
           <h3>CV & Resume Templates</h3>
@@ -188,15 +277,13 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 2 -->
         <a href="shop.html?category=social" class="category-card category-social">
           <span class="category-icon">◈</span>
           <h3>Social Media Kits</h3>
-          <p>Creative posts, stories and social media resources.</p>
+          <p>Creative posts, stories and social resources.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 3 -->
         <a href="shop.html?category=canva" class="category-card category-canva">
           <span class="category-icon">✦</span>
           <h3>Canva Templates</h3>
@@ -204,7 +291,6 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 4 -->
         <a href="shop.html?category=ebooks" class="category-card category-ebooks">
           <span class="category-icon">📚</span>
           <h3>E-books & Novels</h3>
@@ -212,7 +298,6 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 5 -->
         <a href="shop.html?category=kids" class="category-card category-kids">
           <span class="category-icon">🎨</span>
           <h3>Kids Coloring Books</h3>
@@ -220,7 +305,6 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 6 -->
         <a href="shop.html?category=planners" class="category-card">
           <span class="category-icon">📅</span>
           <h3>Digital Planners & Journals</h3>
@@ -228,7 +312,6 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 7 -->
         <a href="shop.html?category=business" class="category-card">
           <span class="category-icon">💼</span>
           <h3>Business Templates</h3>
@@ -236,7 +319,6 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 8 -->
         <a href="shop.html?category=worksheets" class="category-card">
           <span class="category-icon">✏️</span>
           <h3>Educational Worksheets</h3>
@@ -244,39 +326,34 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 9 -->
         <a href="shop.html?category=youtube" class="category-card">
           <span class="category-icon">▶️</span>
           <h3>YouTube Creator Kits</h3>
-          <p>Thumbnails, channel banners and creator resources.</p>
+          <p>Thumbnails, banners and creator resources.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 10 -->
         <a href="shop.html?category=spreadsheets" class="category-card">
           <span class="category-icon">📊</span>
           <h3>Excel & Google Sheets</h3>
-          <p>Spreadsheets, trackers and business dashboards.</p>
+          <p>Spreadsheets, trackers and business tools.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 11 -->
         <a href="shop.html?category=notion" class="category-card">
           <span class="category-icon">🗂️</span>
           <h3>Notion Templates</h3>
-          <p>Organization, planning and productivity dashboards.</p>
+          <p>Organization and productivity dashboards.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 12 -->
         <a href="shop.html?category=printables" class="category-card">
           <span class="category-icon">🖨️</span>
           <h3>Printable Products</h3>
-          <p>Ready-to-print creative and useful resources.</p>
+          <p>Ready-to-print creative resources.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 13 -->
         <a href="shop.html?category=branding" class="category-card">
           <span class="category-icon">🎯</span>
           <h3>Logo & Branding Templates</h3>
@@ -284,7 +361,6 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 14 -->
         <a href="shop.html?category=presentations" class="category-card">
           <span class="category-icon">📽️</span>
           <h3>Presentation Templates</h3>
@@ -292,7 +368,6 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 15 -->
         <a href="shop.html?category=websites" class="category-card">
           <span class="category-icon">🌐</span>
           <h3>Website Templates</h3>
@@ -300,43 +375,38 @@
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 16 -->
         <a href="shop.html?category=courses" class="category-card">
           <span class="category-icon">🎓</span>
           <h3>Online Courses & Guides</h3>
-          <p>Learning resources and step-by-step guides.</p>
+          <p>Learning resources and practical guides.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 17 -->
         <a href="shop.html?category=marketing" class="category-card">
           <span class="category-icon">📢</span>
           <h3>Digital Marketing Templates</h3>
-          <p>Marketing plans, promotional resources and tools.</p>
+          <p>Marketing plans and promotional resources.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 18 -->
         <a href="shop.html?category=invitations" class="category-card">
           <span class="category-icon">💌</span>
           <h3>Invitations & Greeting Cards</h3>
-          <p>Beautiful invitations and special occasion cards.</p>
+          <p>Invitations and special occasion cards.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 19 -->
         <a href="shop.html?category=recipes" class="category-card">
           <span class="category-icon">🍽️</span>
           <h3>Recipe Books & Meal Planners</h3>
-          <p>Recipe collections and meal planning resources.</p>
+          <p>Recipe collections and meal planning tools.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
-        <!-- 20 -->
         <a href="shop.html?category=study" class="category-card">
           <span class="category-icon">📖</span>
           <h3>Study Notes & Learning Materials</h3>
-          <p>Study guides, notes and educational resources.</p>
+          <p>Study guides, notes and learning resources.</p>
           <span class="category-arrow">Explore →</span>
         </a>
 
@@ -345,170 +415,244 @@
     </section>
 
 
-    <!-- GRAPHIC DESIGNING SERVICES -->
-    <section class="categories-section" id="graphic-designing-services">
+    <!-- FEATURED PRODUCTS + SIDEBAR -->
+    <section class="featured-layout">
+
+      <div class="featured-main">
+
+        <div class="featured-heading">
+          <div>
+            <span class="eyebrow">HANDPICKED FOR YOU</span>
+            <h2>Featured Products</h2>
+          </div>
+
+          <a href="shop.html" class="view-all-link">
+            View All Products →
+          </a>
+        </div>
+
+        <div class="products-grid" id="featuredProducts">
+
+          <!-- CANVA -->
+          <article class="product-card"
+            data-id="canva" data-category="canva" data-price="18">
+
+            <a href="product.html?id=canva"
+              class="product-visual visual-blue">
+              <span class="product-tag">FEATURED</span>
+              <span class="product-art">CANVA</span>
+              <small>PREMIUM DESIGN COLLECTION</small>
+            </a>
+
+            <div class="product-info">
+              <span class="product-category">CANVA TEMPLATES</span>
+              <h3>
+                <a href="product.html?id=canva">Premium Canva Templates</a>
+              </h3>
+
+              <div class="product-bottom">
+                <strong>$18.00</strong>
+                <a href="product.html?id=canva" class="view-product">
+                  Details →
+                </a>
+              </div>
+
+              <button type="button" class="btn btn-primary add-to-cart"
+                data-id="canva">🛒 Add to Cart</button>
+
+              <button type="button" class="btn btn-outline buy-now"
+                data-buy-now="canva">Buy Now →</button>
+            </div>
+          </article>
+
+
+          <!-- CV -->
+          <article class="product-card"
+            data-id="cv" data-category="cv" data-price="15">
+
+            <a href="product.html?id=cv"
+              class="product-visual visual-purple">
+              <span class="product-art">CV</span>
+              <small>PROFESSIONAL RESUME COLLECTION</small>
+            </a>
+
+            <div class="product-info">
+              <span class="product-category">CV TEMPLATES</span>
+              <h3>
+                <a href="product.html?id=cv">Professional CV Templates</a>
+              </h3>
+
+              <div class="product-bottom">
+                <strong>$15.00</strong>
+                <a href="product.html?id=cv" class="view-product">
+                  Details →
+                </a>
+              </div>
+
+              <button type="button" class="btn btn-primary add-to-cart"
+                data-id="cv">🛒 Add to Cart</button>
+
+              <button type="button" class="btn btn-outline buy-now"
+                data-buy-now="cv">Buy Now →</button>
+            </div>
+          </article>
+
+
+          <!-- SOCIAL MEDIA -->
+          <article class="product-card"
+            data-id="social" data-category="social" data-price="25">
+
+            <a href="product.html?id=social"
+              class="product-visual visual-green">
+              <span class="product-art">SOCIAL</span>
+              <small>CONTENT CREATOR COLLECTION</small>
+            </a>
+
+            <div class="product-info">
+              <span class="product-category">SOCIAL MEDIA</span>
+              <h3>
+                <a href="product.html?id=social">Social Media Kits</a>
+              </h3>
+
+              <div class="product-bottom">
+                <strong>$25.00</strong>
+                <a href="product.html?id=social" class="view-product">
+                  Details →
+                </a>
+              </div>
+
+              <button type="button" class="btn btn-primary add-to-cart"
+                data-id="social">🛒 Add to Cart</button>
+
+              <button type="button" class="btn btn-outline buy-now"
+                data-buy-now="social">Buy Now →</button>
+            </div>
+          </article>
+
+
+          <!-- EBOOKS -->
+          <article class="product-card"
+            data-id="ebooks" data-category="ebooks" data-price="12">
+
+            <a href="product.html?id=ebooks"
+              class="product-visual visual-orange">
+              <span class="product-art">E-BOOKS</span>
+              <small>DIGITAL READING COLLECTION</small>
+            </a>
+
+            <div class="product-info">
+              <span class="product-category">E-BOOKS & NOVELS</span>
+              <h3>
+                <a href="product.html?id=ebooks">E-books & Novels</a>
+              </h3>
+
+              <div class="product-bottom">
+                <strong>$12.00</strong>
+                <a href="product.html?id=ebooks" class="view-product">
+                  Details →
+                </a>
+              </div>
+
+              <button type="button" class="btn btn-primary add-to-cart"
+                data-id="ebooks">🛒 Add to Cart</button>
+
+              <button type="button" class="btn btn-outline buy-now"
+                data-buy-now="ebooks">Buy Now →</button>
+            </div>
+          </article>
+
+
+          <!-- KIDS -->
+          <article class="product-card"
+            data-id="kids" data-category="kids" data-price="8">
+
+            <a href="product.html?id=kids"
+              class="product-visual visual-pink">
+              <span class="product-art">KIDS</span>
+              <small>COLORING & LEARNING COLLECTION</small>
+            </a>
+
+            <div class="product-info">
+              <span class="product-category">KIDS BOOKS</span>
+              <h3>
+                <a href="product.html?id=kids">Kids Coloring Books</a>
+              </h3>
+
+              <div class="product-bottom">
+                <strong>$8.00</strong>
+                <a href="product.html?id=kids" class="view-product">
+                  Details →
+                </a>
+              </div>
+
+              <button type="button" class="btn btn-primary add-to-cart"
+                data-id="kids">🛒 Add to Cart</button>
+
+              <button type="button" class="btn btn-outline buy-now"
+                data-buy-now="kids">Buy Now →</button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="store-sidebar">
+
+        <div class="sidebar-card">
+          <h3>Why Choose <span>NGX Graphics?</span></h3>
+
+          <ul class="sidebar-benefits">
+            <li>✓ Creative Digital Collections</li>
+            <li>✓ Affordable Prices</li>
+            <li>✓ Professional Resources</li>
+            <li>✓ Convenient Online Shopping</li>
+            <li>✓ Customer Support</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card sidebar-highlight">
+          <div class="sidebar-shield">✧</div>
+          <h3>Made for Creators</h3>
+          <p>
+            Explore useful digital resources for your
+            creative projects, studies and business.
+          </p>
+        </div>
+
+      </aside>
+
+    </section>
+
+
+    <!-- GRAPHIC DESIGN SERVICES -->
+    <section class="services-section" id="graphic-designing-services">
 
       <div class="section-heading">
         <span class="eyebrow">CREATIVE SOLUTIONS BY NGX</span>
         <h2>Our Graphic Designing Services</h2>
         <p>
-          Professional graphic design services to bring your creative ideas
+          Professional design services to bring your creative ideas
           and business vision to life.
         </p>
       </div>
 
-      <div class="category-grid">
+      <div class="services-feature-card">
+        <div class="services-feature-icon">✦</div>
 
-        <a href="services.html" class="category-card">
-          <span class="category-icon">🎨</span>
-          <h3>Graphic Designing Services</h3>
+        <div>
+          <h3>Professional Graphic Design</h3>
           <p>
             Logos, thumbnails, banners, social media designs,
-            business cards and more.
+            business cards, posters and more.
           </p>
-          <span class="category-arrow">Explore Services →</span>
+        </div>
+
+        <a href="services.html" class="btn btn-primary">
+          Explore Services →
         </a>
-
-      </div>
-
-    </section>
-
-
-    <!-- FEATURED PRODUCTS -->
-    <section class="featured-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">HANDPICKED FOR YOU</span>
-        <h2>Featured Products</h2>
-        <p>Explore selected products from our digital store.</p>
-      </div>
-
-      <div class="products-grid" id="featuredProducts">
-
-        <!-- CANVA -->
-        <article class="product-card" data-id="canva" data-category="canva" data-price="18">
-
-          <a href="product.html?id=canva" class="product-visual visual-blue">
-            <span class="product-tag">POPULAR</span>
-            <span class="product-art">CANVA</span>
-            <small>PREMIUM DESIGN COLLECTION</small>
-          </a>
-
-          <div class="product-info">
-            <span class="product-category">CANVA TEMPLATES</span>
-            <h3><a href="product.html?id=canva">Premium Canva Templates</a></h3>
-
-            <div class="product-bottom">
-              <strong>$18.00</strong>
-              <a href="product.html?id=canva" class="view-product">View Details →</a>
-            </div>
-
-            <button class="btn btn-primary add-to-cart" data-id="canva">Add to Cart</button>
-            <button class="btn btn-outline buy-now" data-buy-now="canva">Buy Now</button>
-          </div>
-
-        </article>
-
-
-        <!-- CV -->
-        <article class="product-card" data-id="cv" data-category="cv" data-price="15">
-
-          <a href="product.html?id=cv" class="product-visual visual-purple">
-            <span class="product-art">CV</span>
-            <small>PROFESSIONAL RESUME COLLECTION</small>
-          </a>
-
-          <div class="product-info">
-            <span class="product-category">CV TEMPLATES</span>
-            <h3><a href="product.html?id=cv">Professional CV Templates</a></h3>
-
-            <div class="product-bottom">
-              <strong>$15.00</strong>
-              <a href="product.html?id=cv" class="view-product">View Details →</a>
-            </div>
-
-            <button class="btn btn-primary add-to-cart" data-id="cv">Add to Cart</button>
-            <button class="btn btn-outline buy-now" data-buy-now="cv">Buy Now</button>
-          </div>
-
-        </article>
-
-
-        <!-- SOCIAL MEDIA -->
-        <article class="product-card" data-id="social" data-category="social" data-price="25">
-
-          <a href="product.html?id=social" class="product-visual visual-green">
-            <span class="product-art">SOCIAL</span>
-            <small>CONTENT CREATOR COLLECTION</small>
-          </a>
-
-          <div class="product-info">
-            <span class="product-category">SOCIAL MEDIA</span>
-            <h3><a href="product.html?id=social">Social Media Kits</a></h3>
-
-            <div class="product-bottom">
-              <strong>$25.00</strong>
-              <a href="product.html?id=social" class="view-product">View Details →</a>
-            </div>
-
-            <button class="btn btn-primary add-to-cart" data-id="social">Add to Cart</button>
-            <button class="btn btn-outline buy-now" data-buy-now="social">Buy Now</button>
-          </div>
-
-        </article>
-
-
-        <!-- EBOOKS -->
-        <article class="product-card" data-id="ebooks" data-category="ebooks" data-price="12">
-
-          <a href="product.html?id=ebooks" class="product-visual visual-orange">
-            <span class="product-art">E-BOOKS</span>
-            <small>DIGITAL READING COLLECTION</small>
-          </a>
-
-          <div class="product-info">
-            <span class="product-category">E-BOOKS & NOVELS</span>
-            <h3><a href="product.html?id=ebooks">E-books & Novels</a></h3>
-
-            <div class="product-bottom">
-              <strong>$12.00</strong>
-              <a href="product.html?id=ebooks" class="view-product">View Details →</a>
-            </div>
-
-            <button class="btn btn-primary add-to-cart" data-id="ebooks">Add to Cart</button>
-            <button class="btn btn-outline buy-now" data-buy-now="ebooks">Buy Now</button>
-          </div>
-
-        </article>
-
-
-        <!-- KIDS -->
-        <article class="product-card" data-id="kids" data-category="kids" data-price="8">
-
-          <a href="product.html?id=kids" class="product-visual visual-pink">
-            <span class="product-art">KIDS</span>
-            <small>COLORING & LEARNING COLLECTION</small>
-          </a>
-
-          <div class="product-info">
-            <span class="product-category">KIDS BOOKS</span>
-            <h3><a href="product.html?id=kids">Kids Coloring Books</a></h3>
-
-            <div class="product-bottom">
-              <strong>$8.00</strong>
-              <a href="product.html?id=kids" class="view-product">View Details →</a>
-            </div>
-
-            <button class="btn btn-primary add-to-cart" data-id="kids">Add to Cart</button>
-            <button class="btn btn-outline buy-now" data-buy-now="kids">Buy Now</button>
-          </div>
-
-        </article>
-
-      </div>
-
-      <div class="section-action">
-        <a href="shop.html" class="btn btn-outline">View All Products →</a>
       </div>
 
     </section>
@@ -519,8 +663,11 @@
 
       <div class="section-heading">
         <span class="eyebrow">THE NGX EXPERIENCE</span>
-        <h2>Why Choose NGX Graphics?</h2>
-        <p>We bring creativity and digital resources together.</p>
+        <h2>Designed for Your Digital Journey</h2>
+        <p>
+          Discover creative resources and helpful services
+          in one convenient place.
+        </p>
       </div>
 
       <div class="features-grid">
@@ -528,19 +675,25 @@
         <div class="feature-card">
           <span class="feature-icon">✦</span>
           <h3>Creative Collections</h3>
-          <p>Explore thoughtfully selected digital resources.</p>
+          <p>
+            Explore templates, books and useful digital resources.
+          </p>
         </div>
 
         <div class="feature-card">
           <span class="feature-icon">◇</span>
           <h3>Digital Convenience</h3>
-          <p>Discover digital products without physical shipping.</p>
+          <p>
+            Find digital products without physical shipping.
+          </p>
         </div>
 
         <div class="feature-card">
           <span class="feature-icon">↗</span>
           <h3>Customer Support</h3>
-          <p>Contact our team for product and order assistance.</p>
+          <p>
+            Contact our team for product and order assistance.
+          </p>
         </div>
 
       </div>
@@ -555,9 +708,52 @@
 
       <h2>Ready to Explore Something New?</h2>
 
-      <p>Find digital products that help bring your ideas to life.</p>
+      <p>
+        Find creative digital resources that help bring
+        your ideas to life.
+      </p>
 
-      <a href="shop.html" class="btn btn-primary">Explore All Products →</a>
+      <a href="shop.html" class="btn btn-primary">
+        Start Shopping Now →
+      </a>
+
+    </section>
+
+
+    <!-- BENEFIT BAR -->
+    <section class="benefit-bar">
+
+      <div class="benefit-item">
+        <span>✦</span>
+        <div>
+          <strong>Digital Resources</strong>
+          <small>Explore creative collections</small>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <span>♧</span>
+        <div>
+          <strong>Customer Support</strong>
+          <small>We're here to help</small>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <span>◎</span>
+        <div>
+          <strong>Global Access</strong>
+          <small>Worldwide availability</small>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <span>♡</span>
+        <div>
+          <strong>NGX Community</strong>
+          <small>Create Beyond Limits</small>
+        </div>
+      </div>
 
     </section>
 
@@ -580,9 +776,9 @@
         </a>
 
         <p>
-          A creative digital marketplace offering premium resources,
-          templates, educational materials and digital products
-          for modern creators and businesses worldwide.
+          NGX Graphics Store is a digital marketplace
+          for creative resources, professional templates,
+          educational materials and digital products.
         </p>
 
       </div>
@@ -603,6 +799,8 @@
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
         <a href="contact.html">Customer Support</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
       </div>
 
 
@@ -618,14 +816,17 @@
 
 
     <div class="footer-bottom">
-      <p>© <span id="year"></span> NGX Graphics. All rights reserved.</p>
+      <p>
+        © <span id="year"></span> NGX Graphics. All rights reserved.
+      </p>
+
       <p>Create Beyond Limits.</p>
     </div>
 
   </footer>
 
 
-  <!-- EXISTING JAVASCRIPT -->
+  <!-- MAIN JAVASCRIPT -->
   <script src="script.js" defer></script>
 
 </body>
