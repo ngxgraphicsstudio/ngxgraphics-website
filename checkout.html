@@ -4,106 +4,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071A17">
+  <meta name="theme-color" content="#080A18">
 
   <title>Checkout | NGX Graphics Store</title>
+
+  <meta name="description" content="Complete your NGX Graphics Store digital product order.">
 
   <link rel="stylesheet" href="styles.css">
 
   <style>
     .checkout-page {
-      padding: 60px 0;
       min-height: 70vh;
+      padding: 65px 0;
     }
 
     .checkout-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 28px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 25px;
       align-items: start;
     }
 
     .checkout-card {
-      background: #0b2420;
-      border: 1px solid rgba(155,232,206,.15);
-      border-radius: 16px;
-      padding: 26px;
+      padding: 27px;
       margin-bottom: 22px;
+      border: 1px solid rgba(196,181,253,.16);
+      border-radius: 18px;
+      background: linear-gradient(145deg,#11152B,#0D1024);
+      box-shadow: 0 15px 35px rgba(0,0,0,.2);
     }
 
     .checkout-card h2 {
-      margin-top: 0;
-      margin-bottom: 22px;
+      margin: 0 0 23px;
+      color: #fff;
+      font-size: 21px;
     }
 
     .checkout-form label {
       display: block;
       margin-bottom: 8px;
-      color: #9be8ce;
+      color: #C4B5FD;
       font-size: 14px;
+      font-weight: 600;
     }
 
     .checkout-form input,
     .checkout-form textarea {
+      display: block;
       width: 100%;
       padding: 14px;
-      margin-bottom: 18px;
-      border-radius: 9px;
-      border: 1px solid rgba(155,232,206,.2);
-      background: #071a17;
-      color: white;
+      margin-bottom: 19px;
+      border: 1px solid rgba(196,181,253,.2);
+      border-radius: 10px;
+      background: #080A18;
+      color: #fff;
       font: inherit;
       box-sizing: border-box;
     }
 
     .checkout-form input:focus,
     .checkout-form textarea:focus {
-      outline: 1px solid #16a67a;
+      outline: none;
+      border-color: #8B5CF6;
+      box-shadow: 0 0 0 3px rgba(139,92,246,.12);
+    }
+
+    .checkout-form textarea {
+      resize: vertical;
     }
 
     .checkout-product {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(155,232,206,.15);
+      align-items: center;
+      gap: 15px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(196,181,253,.15);
+    }
+
+    .checkout-product-name {
+      color: #E5E7EB;
+      font-size: 14px;
+    }
+
+    .checkout-product-price {
+      color: #C4B5FD;
+      white-space: nowrap;
+      font-weight: 700;
     }
 
     .checkout-total {
       display: flex;
       justify-content: space-between;
-      margin-top: 20px;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(196,181,253,.2);
+      color: #fff;
       font-size: 20px;
-      color: #9be8ce;
+    }
+
+    .checkout-total strong {
+      color: #C4B5FD;
     }
 
     .payment-info {
-      padding: 15px;
-      border-radius: 10px;
-      background: rgba(22,166,122,.10);
-      border: 1px solid rgba(22,166,122,.25);
-      line-height: 1.7;
+      padding: 18px;
+      border: 1px solid rgba(139,92,246,.3);
+      border-radius: 12px;
+      background: rgba(139,92,246,.09);
+      color: #D1D5DB;
+      line-height: 1.8;
+    }
+
+    .payment-info strong {
+      color: #C4B5FD;
+    }
+
+    .payment-info p {
+      margin: 7px 0 14px;
+      font-size: 14px;
     }
 
     .checkout-submit {
       width: 100%;
-      margin-top: 20px;
-      cursor: pointer;
+      margin-top: 22px;
       border: none;
-    }
-
-    .checkout-message {
-      color: #9be8ce;
-      margin-top: 15px;
-      line-height: 1.6;
+      cursor: pointer;
     }
 
     .checkout-submit:disabled {
-      opacity: .5;
+      opacity: .45;
       cursor: not-allowed;
     }
 
-    @media(max-width: 750px) {
+    .checkout-message {
+      margin-top: 15px;
+      color: #A78BFA;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .checkout-back {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .checkout-empty {
+      padding: 25px 10px;
+      color: #9CA3AF;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media(max-width:750px) {
+      .checkout-page {
+        padding: 40px 0;
+      }
+
       .checkout-grid {
         grid-template-columns: 1fr;
       }
@@ -117,65 +177,108 @@
 
 <body>
 
+<!-- HEADER -->
+
 <header class="site-header">
-  <a href="index.html" class="logo">
-    NGX<span>GRAPHICS</span>
-  </a>
 
-  <nav class="main-nav" id="nav">
-    <a href="index.html">Home</a>
-    <a href="shop.html">Shop</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
+  <div class="header-inner">
 
-  <div class="header-actions">
-    <a href="cart.html" class="cart-button">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">NGX</span>
+      <span class="brand-text">GRAPHICS</span>
+    </a>
+
+    <nav class="main-nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="shop.html#categories">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="cart.html" class="header-cart">
       Cart (<span id="cartCount">0</span>)
     </a>
-    <button id="menuButton" class="menu-button" type="button">☰</button>
+
+    <button
+      id="menuButton"
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
   </div>
+
 </header>
 
-<main class="section checkout-page">
+<!-- MAIN CHECKOUT -->
+
+<main class="checkout-page">
+
   <div class="container">
 
     <div class="section-heading">
-      <span class="eyebrow">SECURE ORDER</span>
+
+      <span class="eyebrow">NGX GRAPHICS STORE</span>
+
       <h1>Checkout</h1>
-      <p>Complete your details to continue your order.</p>
+
+      <p>
+        Complete your customer details to submit your order.
+      </p>
+
     </div>
 
     <div class="checkout-grid">
 
+      <!-- CUSTOMER DETAILS -->
+
       <div>
 
         <section class="checkout-card">
+
           <h2>Customer Details</h2>
 
           <form id="checkoutForm" class="checkout-form">
 
-            <label for="customerName">Full Name</label>
+            <label for="customerName">
+              Full Name
+            </label>
+
             <input
               type="text"
               id="customerName"
+              name="customerName"
               placeholder="Enter your full name"
+              autocomplete="name"
               required
             >
 
-            <label for="customerEmail">Email Address</label>
+            <label for="customerEmail">
+              Email Address
+            </label>
+
             <input
               type="email"
               id="customerEmail"
+              name="customerEmail"
               placeholder="Enter your email address"
+              autocomplete="email"
               required
             >
 
-            <label for="customerCountry">Country</label>
+            <label for="customerCountry">
+              Country
+            </label>
+
             <input
               type="text"
               id="customerCountry"
+              name="customerCountry"
               placeholder="Enter your country"
+              autocomplete="country-name"
               required
             >
 
@@ -185,46 +288,60 @@
 
             <textarea
               id="customerMessage"
-              rows="3"
-              placeholder="Any additional information..."
-            ></textarea>
+              name="customerMessage"
+              rows="4"
+              placeholder="Any additional information..."></textarea>
 
           </form>
+
         </section>
 
+        <!-- PAYMENT INFORMATION -->
+
         <section class="checkout-card">
-          <h2>Payment Method</h2>
+
+          <h2>Payment Information</h2>
 
           <div class="payment-info">
-            <strong>Online Payment</strong>
-
-            <p>
-              Online payment gateway integration is coming soon.
-              Payment options will be available after setup.
-            </p>
 
             <strong>WhatsApp Order Confirmation</strong>
 
             <p>
-              You can currently submit your order through WhatsApp
+              Currently, orders are submitted through WhatsApp
               for manual confirmation.
             </p>
+
+            <strong>Online Payment</strong>
+
+            <p>
+              Online payment is not enabled yet. Payment
+              instructions will be provided after order confirmation.
+            </p>
+
           </div>
+
         </section>
 
       </div>
+
+      <!-- ORDER SUMMARY -->
 
       <aside class="checkout-card">
 
         <h2>Your Order</h2>
 
         <div id="checkoutItems">
-          Loading your products...
+
+          <p>Loading your products...</p>
+
         </div>
 
         <div class="checkout-total">
+
           <span>Total</span>
+
           <strong id="checkoutTotal">$0.00</strong>
+
         </div>
 
         <button
@@ -232,39 +349,65 @@
           form="checkoutForm"
           class="btn btn-primary checkout-submit"
           id="placeOrderButton"
-        >
+          disabled>
+
           Continue to WhatsApp
+
         </button>
 
-        <p class="checkout-message" id="checkoutMessage">
+        <p
+          class="checkout-message"
+          id="checkoutMessage"
+          aria-live="polite">
+
           Your order will be confirmed manually.
+
         </p>
 
         <a
           href="cart.html"
-          class="btn btn-outline"
-          style="display:block;text-align:center;margin-top:14px;"
-        >
+          class="btn btn-outline checkout-back">
+
           Back to Cart
+
         </a>
 
       </aside>
 
     </div>
+
   </div>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer class="site-footer">
+
   <div class="container">
-    <p>© 2026 NGX Graphics. Create Beyond Limits.</p>
+
+    <p>
+      © <span id="year">2026</span> NGX Graphics.
+      Create Beyond Limits.
+    </p>
+
     <a href="index.html">Back to Home</a>
+
   </div>
+
 </footer>
+
+<!-- MAIN JAVASCRIPT -->
 
 <script src="script.js"></script>
 
+<!-- CHECKOUT JAVASCRIPT -->
+
 <script>
+
 (function () {
+
+  "use strict";
 
   const cartItemsElement =
     document.getElementById("checkoutItems");
@@ -281,18 +424,22 @@
   const orderButton =
     document.getElementById("placeOrderButton");
 
+  const messageElement =
+    document.getElementById("checkoutMessage");
+
   let orderProducts = [];
   let orderTotal = 0;
 
-  function loadOrder() {
+  /* LOAD ORDER */
 
-    // Use the actual NGX Graphics cart system.
-    const savedCart = getCart();
+  function loadOrder() {
 
     orderProducts = [];
     orderTotal = 0;
 
     cartItemsElement.innerHTML = "";
+
+    const savedCart = getCart();
 
     if (countElement) {
       countElement.textContent = cartCount();
@@ -300,10 +447,17 @@
 
     if (savedCart.length === 0) {
 
-      cartItemsElement.innerHTML =
-        "<p>Your cart is empty. Please add a product first.</p>";
+      cartItemsElement.innerHTML = `
+        <div class="checkout-empty">
+          <h3>Your Cart Is Empty</h3>
+          <p>Please add a product before checkout.</p>
+          <a href="shop.html" class="btn btn-primary">
+            Explore Products
+          </a>
+        </div>
+      `;
 
-      totalElement.textContent = "$0.00";
+      totalElement.textContent = money(0);
       orderButton.disabled = true;
 
       return;
@@ -315,28 +469,32 @@
 
       if (!product) return;
 
-      const quantity = item.quantity;
-      const subtotal = product.price * quantity;
+      const subtotal = product.price * item.quantity;
 
       orderTotal += subtotal;
 
       orderProducts.push({
         id: product.id,
         name: product.name,
-        quantity: quantity,
+        quantity: item.quantity,
         price: product.price,
         subtotal: subtotal
       });
 
       const row = document.createElement("div");
+
       row.className = "checkout-product";
 
       const nameElement = document.createElement("span");
 
+      nameElement.className = "checkout-product-name";
+
       nameElement.textContent =
-        product.name + " × " + quantity;
+        product.name + " × " + item.quantity;
 
       const priceElement = document.createElement("strong");
+
+      priceElement.className = "checkout-product-price";
 
       priceElement.textContent = money(subtotal);
 
@@ -349,28 +507,22 @@
 
     totalElement.textContent = money(orderTotal);
 
-    if (orderProducts.length === 0) {
+    orderButton.disabled = orderProducts.length === 0;
 
-      cartItemsElement.innerHTML =
-        "<p>No valid products found in your cart.</p>";
-
-      orderButton.disabled = true;
-
-      return;
-    }
-
-    orderButton.disabled = false;
   }
+
+  /* SUBMIT ORDER */
 
   form.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    // Refresh order data before submitting.
     loadOrder();
 
     if (orderProducts.length === 0) {
+
       alert("Your cart is empty!");
+
       return;
     }
 
@@ -387,7 +539,9 @@
       document.getElementById("customerMessage").value.trim();
 
     if (!name || !email || !country) {
+
       alert("Please complete all required customer details.");
+
       return;
     }
 
@@ -404,34 +558,57 @@
     });
 
     const message = [
+
       "Hello NGX Graphics!",
+
       "",
+
       "I want to place an order.",
+
       "",
-      "Customer Details:",
+
+      "CUSTOMER DETAILS",
+
       "Name: " + name,
+
       "Email: " + email,
+
       "Country: " + country,
+
       "",
-      "Order Details:",
+
+      "ORDER DETAILS",
+
       ...lines,
+
       "",
+
       "Total: " + money(orderTotal),
+
       "",
+
       "Additional Message: " +
         (additionalMessage || "None"),
+
       "",
+
       "Please confirm my order."
+
     ].join("\n");
 
-    // Use the original WhatsApp function and number.
+    messageElement.textContent =
+      "Opening WhatsApp to submit your order...";
+
     openWhatsApp(message);
 
   });
 
+  /* INITIALIZE CHECKOUT */
+
   loadOrder();
 
 })();
+
 </script>
 
 </body>
