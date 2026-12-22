@@ -95,6 +95,12 @@
     .checkout-message {
       color: #9be8ce;
       margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    .checkout-submit:disabled {
+      opacity: .5;
+      cursor: not-allowed;
     }
 
     @media(max-width: 750px) {
@@ -173,7 +179,10 @@
               required
             >
 
-            <label for="customerMessage">Additional Message (Optional)</label>
+            <label for="customerMessage">
+              Additional Message (Optional)
+            </label>
+
             <textarea
               id="customerMessage"
               rows="3"
@@ -188,12 +197,14 @@
 
           <div class="payment-info">
             <strong>Online Payment</strong>
+
             <p>
               Online payment gateway integration is coming soon.
               Payment options will be available after setup.
             </p>
 
             <strong>WhatsApp Order Confirmation</strong>
+
             <p>
               You can currently submit your order through WhatsApp
               for manual confirmation.
@@ -255,139 +266,166 @@
 <script>
 (function () {
 
-  const cartKey = "ngxCart";
-  const cartItems = document.getElementById("checkoutItems");
-  const totalElement = document.getElementById("checkoutTotal");
-  const countElement = document.getElementById("cartCount");
-  const form = document.getElementById("checkoutForm");
+  const cartItemsElement =
+    document.getElementById("checkoutItems");
 
-  let orderTotal = 0;
+  const totalElement =
+    document.getElementById("checkoutTotal");
+
+  const countElement =
+    document.getElementById("cartCount");
+
+  const form =
+    document.getElementById("checkoutForm");
+
+  const orderButton =
+    document.getElementById("placeOrderButton");
+
   let orderProducts = [];
-
-  function getCart() {
-    try {
-      const data = JSON.parse(localStorage.getItem(cartKey) || "[]");
-      return Array.isArray(data) ? data : [];
-    } catch (error) {
-      return [];
-    }
-  }
+  let orderTotal = 0;
 
   function loadOrder() {
 
-    const cart = getCart();
+    // Use the actual NGX Graphics cart system.
+    const savedCart = getCart();
+
+    orderProducts = [];
+    orderTotal = 0;
+
+    cartItemsElement.innerHTML = "";
 
     if (countElement) {
-      countElement.textContent = cart.reduce(
-        (sum, item) => sum + Number(item.quantity || 1), 0
-      );
+      countElement.textContent = cartCount();
     }
 
-    if (!cart.length) {
-      cartItems.innerHTML =
+    if (savedCart.length === 0) {
+
+      cartItemsElement.innerHTML =
         "<p>Your cart is empty. Please add a product first.</p>";
 
       totalElement.textContent = "$0.00";
-      document.getElementById("placeOrderButton").disabled = true;
+      orderButton.disabled = true;
+
       return;
     }
 
-    if (typeof products === "undefined") {
-      cartItems.innerHTML =
-        "<p>Product information could not be loaded. Please return to your cart.</p>";
-      document.getElementById("placeOrderButton").disabled = true;
-      return;
-    }
+    savedCart.forEach(item => {
 
-    orderTotal = 0;
-    orderProducts = [];
-
-    cartItems.innerHTML = "";
-
-    cart.forEach(item => {
-
-      const product = products.find(p => String(p.id) === String(item.id));
+      const product = getProduct(item.id);
 
       if (!product) return;
 
-      const quantity = Math.max(1, Number(item.quantity) || 1);
-      const price = Number(product.price) || 0;
-      const subtotal = price * quantity;
+      const quantity = item.quantity;
+      const subtotal = product.price * quantity;
 
       orderTotal += subtotal;
 
-      const name = product.name || product.title || product.id;
-
       orderProducts.push({
-        name,
-        quantity,
-        subtotal
+        id: product.id,
+        name: product.name,
+        quantity: quantity,
+        price: product.price,
+        subtotal: subtotal
       });
 
       const row = document.createElement("div");
       row.className = "checkout-product";
 
       const nameElement = document.createElement("span");
-      nameElement.textContent = name + " × " + quantity;
+
+      nameElement.textContent =
+        product.name + " × " + quantity;
 
       const priceElement = document.createElement("strong");
-      priceElement.textContent = "$" + subtotal.toFixed(2);
+
+      priceElement.textContent = money(subtotal);
 
       row.appendChild(nameElement);
       row.appendChild(priceElement);
 
-      cartItems.appendChild(row);
+      cartItemsElement.appendChild(row);
+
     });
 
-    totalElement.textContent = "$" + orderTotal.toFixed(2);
+    totalElement.textContent = money(orderTotal);
 
-    if (!orderProducts.length) {
-      cartItems.innerHTML = "<p>No valid products found in your cart.</p>";
-      document.getElementById("placeOrderButton").disabled = true;
-    }
-  }
+    if (orderProducts.length === 0) {
 
-  form.addEventListener("submit", function (event) {
+      cartItemsElement.innerHTML =
+        "<p>No valid products found in your cart.</p>";
 
-    event.preventDefault();
+      orderButton.disabled = true;
 
-    if (!orderProducts.length) {
-      alert("Your cart is empty or product information is unavailable.");
       return;
     }
 
-    const name = document.getElementById("customerName").value.trim();
-    const email = document.getElementById("customerEmail").value.trim();
-    const country = document.getElementById("customerCountry").value.trim();
-    const message = document.getElementById("customerMessage").value.trim();
+    orderButton.disabled = false;
+  }
+
+  form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Refresh order data before submitting.
+    loadOrder();
+
+    if (orderProducts.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    const name =
+      document.getElementById("customerName").value.trim();
+
+    const email =
+      document.getElementById("customerEmail").value.trim();
+
+    const country =
+      document.getElementById("customerCountry").value.trim();
+
+    const additionalMessage =
+      document.getElementById("customerMessage").value.trim();
 
     if (!name || !email || !country) {
       alert("Please complete all required customer details.");
       return;
     }
 
-    let orderMessage =
-      "Hello NGX Graphics! I want to place an order.\n\n" +
-      "Customer Name: " + name + "\n" +
-      "Email: " + email + "\n" +
-      "Country: " + country + "\n\n" +
-      "Order Details:\n";
+    const lines = orderProducts.map(item => {
 
-    orderProducts.forEach(product => {
-      orderMessage +=
-        product.name + " x " + product.quantity +
-        " - $" + product.subtotal.toFixed(2) + "\n";
+      return (
+        item.name +
+        " x " +
+        item.quantity +
+        " = " +
+        money(item.subtotal)
+      );
+
     });
 
-    orderMessage +=
-      "\nTotal: $" + orderTotal.toFixed(2) +
-      "\n\nAdditional Message: " + (message || "None");
+    const message = [
+      "Hello NGX Graphics!",
+      "",
+      "I want to place an order.",
+      "",
+      "Customer Details:",
+      "Name: " + name,
+      "Email: " + email,
+      "Country: " + country,
+      "",
+      "Order Details:",
+      ...lines,
+      "",
+      "Total: " + money(orderTotal),
+      "",
+      "Additional Message: " +
+        (additionalMessage || "None"),
+      "",
+      "Please confirm my order."
+    ].join("\n");
 
-    const whatsappURL =
-      "https://wa.me/923244683307?text=" +
-      encodeURIComponent(orderMessage);
-
-    window.open(whatsappURL, "_blank");
+    // Use the original WhatsApp function and number.
+    openWhatsApp(message);
 
   });
 
