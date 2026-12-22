@@ -4,16 +4,660 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore 20 categories of premium digital products at NGX Graphics Store.">
-  <title>Shop Digital Products | NGX Graphics</title>
+
+  <meta name="description" content="Explore premium digital products at NGX Graphics Store. Discover Canva templates, CV templates, social media kits, ebooks and kids coloring books.">
+
+  <meta name="theme-color" content="#0B0912">
+
+  <title>Explore Digital Products | NGX Graphics Store</title>
+
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --black: #0B0912;
+      --navy: #101B38;
+      --purple: #7027E8;
+      --violet: #A855F7;
+      --lavender: #C8B5F2;
+      --gold: #D6AE55;
+      --white: #FFFFFF;
+      --muted: #A9A1B8;
+      --panel: #151120;
+      --border: rgba(168,85,247,0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(112,39,232,0.18), transparent 35%),
+        radial-gradient(ellipse at 90% 30%, rgba(16,27,56,0.5), transparent 35%),
+        var(--black);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: rgba(11,9,18,0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 17px 5%;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: white;
+      margin-left: 5px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .main-nav a {
+      color: #E8E0F5;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover {
+      color: var(--violet);
+    }
+
+    #menuButton {
+      display: none;
+      background: var(--purple);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    .shop-hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      margin: 42px 0 35px;
+      padding: 75px 25px;
+      border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 26px;
+      background:
+        linear-gradient(120deg, rgba(112,39,232,0.23), rgba(16,27,56,0.85)),
+        #151120;
+      box-shadow: 0 15px 55px rgba(0,0,0,0.35);
+    }
+
+    .shop-hero::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(168,85,247,0.17);
+      filter: blur(85px);
+      top: -140px;
+      right: -70px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .shop-hero h1 {
+      font-size: clamp(32px, 5vw, 55px);
+      margin: 0 0 16px;
+      line-height: 1.15;
+    }
+
+    .shop-hero h1 span {
+      color: var(--violet);
+      text-shadow: 0 0 25px rgba(168,85,247,0.4);
+    }
+
+    .shop-hero p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .hero-btn.primary {
+      background: linear-gradient(120deg, var(--purple), var(--violet));
+      color: white;
+      box-shadow: 0 5px 22px rgba(112,39,232,0.3);
+    }
+
+    .hero-btn.secondary {
+      border: 1px solid var(--border);
+      color: var(--lavender);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .shop-section {
+      margin: 45px 0 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      margin: 0 0 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 15px;
+    }
+
+    .section-heading > a {
+      color: var(--violet);
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .section-heading > a:hover {
+      color: var(--gold);
+    }
+
+    .filter-heading {
+      font-size: 15px;
+      color: var(--lavender);
+      margin: 30px 0 13px;
+    }
+
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: rgba(21,17,32,0.75);
+    }
+
+    .category-filters button {
+      border: 1px solid rgba(168,85,247,0.25);
+      background: #171222;
+      color: #D9CDEA;
+      border-radius: 30px;
+      padding: 10px 15px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .category-filters button:hover,
+    .category-filters button.active {
+      background: linear-gradient(120deg, var(--purple), var(--violet));
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 18px rgba(112,39,232,0.3);
+    }
+
+    .products-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 28px 0 20px;
+    }
+
+    .products-toolbar h2 {
+      font-size: 25px;
+      margin: 0;
+    }
+
+    .sort-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    #sortProducts {
+      background: #171222;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      outline: none;
+      max-width: 180px;
+    }
+
+    #sortProducts option {
+      background: #171222;
+      color: white;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 23px;
+      align-items: stretch;
+    }
+
+    .product-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(155deg, #191426, #100E19);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      transition: 0.3s ease;
+      min-width: 0;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--violet);
+      box-shadow: 0 12px 35px rgba(112,39,232,0.2);
+    }
+
+    .product-visual {
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: white;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.15), transparent 45%),
+        linear-gradient(135deg, #25124A, #101B38);
+    }
+
+    .product-visual::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(168,85,247,0.15);
+    }
+
+    .product-art {
+      position: relative;
+      z-index: 1;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-shadow: 0 0 25px rgba(255,255,255,0.3);
+    }
+
+    .product-visual small {
+      position: relative;
+      z-index: 1;
+      color: var(--lavender);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .visual-blue {
+      background: linear-gradient(135deg, #101B38, #174B80);
+    }
+
+    .visual-purple {
+      background: linear-gradient(135deg, #29104D, #7027E8);
+    }
+
+    .visual-green {
+      background: linear-gradient(135deg, #103B3A, #176D69);
+    }
+
+    .visual-orange {
+      background: linear-gradient(135deg, #542A20, #A34A30);
+    }
+
+    .visual-pink {
+      background: linear-gradient(135deg, #531D4B, #A83E8F);
+    }
+
+    .product-info {
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      color: var(--violet);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .product-info h3 {
+      font-size: 18px;
+      line-height: 1.45;
+      margin: 10px 0 15px;
+    }
+
+    .product-info h3 a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .product-info h3 a:hover {
+      color: var(--lavender);
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding: 13px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .product-price {
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .view-product {
+      color: var(--lavender);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .view-product:hover {
+      color: var(--violet);
+    }
+
+    .product-info .btn {
+      display: block;
+      width: 100%;
+      border-radius: 9px;
+      padding: 12px;
+      margin-top: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .product-info .btn-primary {
+      color: white;
+      border: none;
+      background: linear-gradient(120deg, var(--purple), var(--violet));
+    }
+
+    .product-info .btn-outline {
+      color: var(--lavender);
+      border: 1px solid rgba(168,85,247,0.4);
+      background: transparent;
+    }
+
+    .product-info .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.15);
+    }
+
+    .empty-message {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .empty-message h3 {
+      color: white;
+      font-size: 23px;
+    }
+
+    .empty-message p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .empty-message .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--purple);
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+    }
+
+    .shop-benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin: 55px 0;
+    }
+
+    .benefit-card {
+      padding: 22px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(21,17,32,0.7);
+    }
+
+    .benefit-card .benefit-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .benefit-card h3 {
+      font-size: 15px;
+      margin: 5px 0 8px;
+    }
+
+    .benefit-card p {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer {
+      background: #08070D;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      #menuButton {
+        display: block;
+      }
+
+      .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 15px;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        width: 100%;
+        padding: 12px 5px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .shop-hero {
+        padding: 55px 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 92%;
+      }
+
+      .shop-hero {
+        margin-top: 25px;
+        border-radius: 19px;
+      }
+
+      .shop-hero p {
+        font-size: 14px;
+      }
+
+      .category-filters {
+        gap: 8px;
+        padding: 13px;
+      }
+
+      .category-filters button {
+        padding: 9px 11px;
+        font-size: 11px;
+      }
+
+      .products-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .shop-benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-info {
+        padding: 12px;
+      }
+
+      .product-info h3 {
+        font-size: 15px;
+      }
+
+      .product-visual {
+        min-height: 135px;
+      }
+
+      .product-art {
+        font-size: 23px;
+      }
+
+      .product-price {
+        font-size: 17px;
+      }
+
+      .view-product {
+        font-size: 10px;
+      }
+
+      .product-info .btn {
+        padding: 10px 5px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
   <a href="index.html" class="logo">NGX<span>GRAPHICS</span></a>
 
-  <button id="menuButton" aria-label="Open menu">☰</button>
+  <button id="menuButton"
+    aria-label="Open menu"
+    aria-expanded="false">☰</button>
 
   <nav id="nav" class="main-nav">
     <a href="index.html">Home</a>
@@ -27,23 +671,49 @@
 
 <main class="container">
 
-  <section class="page-hero">
-    <p>NGX GRAPHICS STORE</p>
-    <h1>Explore Our Digital Store</h1>
-    <p>Premium digital products. Creative resources. Unlimited possibilities.</p>
+  <section class="shop-hero">
+    <div class="hero-content">
+      <span class="hero-label">WELCOME TO NGX GRAPHICS STORE</span>
+
+      <h1>Explore Our <span>Digital Store</span></h1>
+
+      <p>
+        Discover creative digital resources, premium templates
+        and useful products designed to help you create beyond limits.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="hero-btn primary">
+          Explore Products
+        </a>
+
+        <a href="categories.html" class="hero-btn secondary">
+          Browse Categories
+        </a>
+      </div>
+    </div>
   </section>
 
   <section class="shop-section">
 
     <div class="section-heading">
-      <h2>All Digital Products</h2>
-      <p>Choose your favourite digital product category.</p>
-      <a href="categories.html">Explore All Categories →</a>
+      <h2>Discover Our Collection</h2>
+
+      <p>
+        Explore our available digital products or browse all
+        20 categories to discover upcoming collections.
+      </p>
+
+      <a href="categories.html">
+        Explore All Categories →
+      </a>
     </div>
+
+    <h3 class="filter-heading">Browse By Category</h3>
 
     <div class="category-filters">
 
-      <button type="button" data-filter="all">All</button>
+      <button type="button" data-filter="all">All Products</button>
       <button type="button" data-filter="cv">CV & Resume Templates</button>
       <button type="button" data-filter="social">Social Media Kits</button>
       <button type="button" data-filter="canva">Canva Templates</button>
@@ -67,7 +737,46 @@
 
     </div>
 
+    <div class="products-toolbar" id="products">
+
+      <h2 id="shopHeading">All Products</h2>
+
+      <div class="sort-area">
+        <label for="sortProducts">Sort By:</label>
+
+        <select id="sortProducts">
+          <option value="default">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+
+    </div>
+
     <div id="productGrid" class="product-grid"></div>
+
+  </section>
+
+  <section class="shop-benefits">
+
+    <div class="benefit-card">
+      <div class="benefit-icon">✦</div>
+      <h3>Creative Resources</h3>
+      <p>Discover useful digital products for creative and professional projects.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">◈</div>
+      <h3>Simple Ordering</h3>
+      <p>Choose your product and contact NGX Graphics through WhatsApp to order.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">✧</div>
+      <h3>NGX Quality</h3>
+      <p>Explore our growing collection of digital resources and creative solutions.</p>
+    </div>
 
   </section>
 
