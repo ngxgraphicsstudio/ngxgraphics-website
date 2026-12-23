@@ -7,13 +7,10 @@
   <meta name="description" content="Login to your NGX Graphics Store account.">
   <meta name="theme-color" content="#0B0912">
   <title>Login | NGX Graphics Store</title>
-
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body.ngx-login-page {
       margin: 0;
@@ -29,7 +26,7 @@
       padding: 16px 5%;
     }
 
-    .ngx-login-page .login-logo {
+    .login-logo {
       color: #D6AE55;
       font-size: 24px;
       font-weight: 900;
@@ -37,9 +34,7 @@
       letter-spacing: 1px;
     }
 
-    .ngx-login-page .login-logo span {
-      color: #FFFFFF;
-    }
+    .login-logo span { color: #FFFFFF; }
 
     .login-wrapper {
       min-height: calc(100vh - 75px);
@@ -125,13 +120,9 @@
       box-shadow: 0 0 0 3px rgba(112,39,232,.15);
     }
 
-    .password-wrapper {
-      position: relative;
-    }
+    .password-wrapper { position: relative; }
 
-    .password-wrapper input {
-      padding-right: 75px !important;
-    }
+    .password-wrapper input { padding-right: 75px !important; }
 
     .show-password {
       position: absolute;
@@ -164,9 +155,7 @@
       font-weight: 400 !important;
     }
 
-    .remember-label input {
-      accent-color: #A855F7;
-    }
+    .remember-label input { accent-color: #A855F7; }
 
     .forgot-link {
       color: #D6AE55;
@@ -187,9 +176,33 @@
       transition: .25s;
     }
 
-    .login-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(168,85,247,.35);
+    .login-button:hover { transform: translateY(-2px); }
+
+    .login-button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    #loginMessage {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    #loginMessage.success {
+      display: block;
+      background: rgba(34,197,94,.12);
+      color: #86EFAC;
+    }
+
+    #loginMessage.error {
+      display: block;
+      background: rgba(239,68,68,.12);
+      color: #FCA5A5;
     }
 
     .login-divider {
@@ -239,22 +252,12 @@
       font-size: 12px;
     }
 
-    .login-footer span {
-      color: #D6AE55;
-    }
+    .login-footer span { color: #D6AE55; }
 
     @media(max-width:500px) {
-      .login-container {
-        padding: 32px 22px;
-      }
-
-      .login-brand h1 {
-        font-size: 28px;
-      }
-
-      .login-options {
-        font-size: 11px;
-      }
+      .login-container { padding: 32px 22px; }
+      .login-brand h1 { font-size: 28px; }
+      .login-options { font-size: 11px; }
     }
   </style>
 </head>
@@ -268,7 +271,6 @@
 </header>
 
 <main class="login-wrapper">
-
   <section class="login-container">
 
     <div class="login-brand">
@@ -301,31 +303,27 @@
           required
         >
 
-        <button
-          type="button"
-          class="show-password"
-          id="togglePassword"
-        >
+        <button type="button" class="show-password" id="togglePassword">
           Show
         </button>
       </div>
 
       <div class="login-options">
-
         <label class="remember-label">
           <input type="checkbox" id="rememberMe">
           Remember Me
         </label>
 
-        <a href="javascript:void(0)" class="forgot-link" id="forgotPassword">
+        <a href="#" class="forgot-link" id="forgotPassword">
           Forgot Password?
         </a>
-
       </div>
 
-      <button type="submit" class="login-button">
+      <button type="submit" class="login-button" id="loginButton">
         Login to Account
       </button>
+
+      <div id="loginMessage" role="status" aria-live="polite"></div>
 
     </form>
 
@@ -336,12 +334,9 @@
       <a href="signup.html">Create Account</a>
     </p>
 
-    <a href="index.html" class="back-home">
-      ← Back to Home
-    </a>
+    <a href="index.html" class="back-home">← Back to Home</a>
 
   </section>
-
 </main>
 
 <footer class="login-footer">
@@ -349,25 +344,114 @@
   <p>Create Beyond Limits.</p>
 </footer>
 
-<script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    setPersistence,
+    browserLocalPersistence,
+    browserSessionPersistence
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCac6yyUzpFWdOuH_KInfm9T-wZ9imBHS8",
+    authDomain: "ngx-graphics-store.firebaseapp.com",
+    projectId: "ngx-graphics-store",
+    storageBucket: "ngx-graphics-store.firebasestorage.app",
+    messagingSenderId: "513159732469",
+    appId: "1:513159732469:web:11a12152ae6128331239bc",
+    measurementId: "G-61Q9J3P2VL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const form = document.getElementById("loginForm");
+  const emailInput = document.getElementById("email");
   const passwordInput = document.getElementById("password");
-  const togglePassword = document.getElementById("togglePassword");
+  const rememberMe = document.getElementById("rememberMe");
+  const loginButton = document.getElementById("loginButton");
+  const message = document.getElementById("loginMessage");
 
-  togglePassword.addEventListener("click", function() {
-    const isPassword = passwordInput.type === "password";
+  function showMessage(text, type = "error") {
+    message.textContent = text;
+    message.className = type;
+  }
 
-    passwordInput.type = isPassword ? "text" : "password";
-    togglePassword.textContent = isPassword ? "Hide" : "Show";
+  function friendlyError(error) {
+    const errors = {
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/invalid-credential": "Incorrect email or password.",
+      "auth/user-not-found": "No account was found with this email.",
+      "auth/wrong-password": "Incorrect password.",
+      "auth/too-many-requests": "Too many attempts. Please try again later.",
+      "auth/network-request-failed": "Network error. Check your internet connection.",
+      "auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase."
+    };
+
+    return errors[error.code] || "Login failed. Please try again.";
+  }
+
+  document.getElementById("togglePassword").addEventListener("click", () => {
+    const button = document.getElementById("togglePassword");
+    const hidden = passwordInput.type === "password";
+    passwordInput.type = hidden ? "text" : "password";
+    button.textContent = hidden ? "Hide" : "Show";
   });
 
-  document.getElementById("loginForm").addEventListener("submit", function(event) {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    alert("Login system is not connected yet. Please check back soon.");
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Please wait...";
+    message.className = "";
+    message.textContent = "";
+
+    try {
+      const persistence = rememberMe.checked
+        ? browserLocalPersistence
+        : browserSessionPersistence;
+
+      await setPersistence(auth, persistence);
+
+      await signInWithEmailAndPassword(auth, email, password);
+
+      showMessage("Login successful! Redirecting to NGX Graphics Store...", "success");
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1200);
+
+    } catch (error) {
+      showMessage(friendlyError(error), "error");
+      loginButton.disabled = false;
+      loginButton.textContent = "Login to Account";
+    }
   });
 
-  document.getElementById("forgotPassword").addEventListener("click", function() {
-    alert("Password recovery will be available after the account system is connected.");
+  document.getElementById("forgotPassword").addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+
+    if (!email) {
+      showMessage("Please enter your email address first.");
+      emailInput.focus();
+      return;
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showMessage("Password reset email sent. Please check your inbox.", "success");
+    } catch (error) {
+      showMessage(friendlyError(error));
+    }
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
