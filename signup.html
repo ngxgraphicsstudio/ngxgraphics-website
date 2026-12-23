@@ -11,9 +11,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body.ngx-signup-page {
       margin: 0;
@@ -37,9 +35,7 @@
       letter-spacing: 1px;
     }
 
-    .signup-logo span {
-      color: #FFFFFF;
-    }
+    .signup-logo span { color: #FFFFFF; }
 
     .signup-wrapper {
       min-height: calc(100vh - 75px);
@@ -125,9 +121,7 @@
       box-shadow: 0 0 0 3px rgba(112,39,232,.15);
     }
 
-    .signup-password-wrapper {
-      position: relative;
-    }
+    .signup-password-wrapper { position: relative; }
 
     .signup-password-wrapper input {
       padding-right: 75px !important;
@@ -190,9 +184,33 @@
       transition: .25s;
     }
 
-    .signup-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(168,85,247,.35);
+    .signup-button:hover { transform: translateY(-2px); }
+
+    .signup-button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    #signupMessage {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    #signupMessage.success {
+      display: block;
+      background: rgba(34,197,94,.12);
+      color: #86EFAC;
+    }
+
+    #signupMessage.error {
+      display: block;
+      background: rgba(239,68,68,.12);
+      color: #FCA5A5;
     }
 
     .signup-divider {
@@ -242,18 +260,11 @@
       font-size: 12px;
     }
 
-    .signup-footer span {
-      color: #D6AE55;
-    }
+    .signup-footer span { color: #D6AE55; }
 
     @media(max-width:500px) {
-      .signup-container {
-        padding: 32px 22px;
-      }
-
-      .signup-brand h1 {
-        font-size: 27px;
-      }
+      .signup-container { padding: 32px 22px; }
+      .signup-brand h1 { font-size: 27px; }
     }
   </style>
 </head>
@@ -267,7 +278,6 @@
 </header>
 
 <main class="signup-wrapper">
-
   <section class="signup-container">
 
     <div class="signup-brand">
@@ -315,9 +325,7 @@
           type="button"
           class="toggle-signup-password"
           data-target="password"
-        >
-          Show
-        </button>
+        >Show</button>
       </div>
 
       <small class="password-hint">
@@ -341,9 +349,7 @@
           type="button"
           class="toggle-signup-password"
           data-target="confirmPassword"
-        >
-          Show
-        </button>
+        >Show</button>
       </div>
 
       <label class="terms-row">
@@ -356,9 +362,11 @@
         </span>
       </label>
 
-      <button type="submit" class="signup-button">
+      <button type="submit" class="signup-button" id="signupButton">
         Create My Account
       </button>
+
+      <div id="signupMessage" role="status" aria-live="polite"></div>
 
     </form>
 
@@ -374,7 +382,6 @@
     </a>
 
   </section>
-
 </main>
 
 <footer class="signup-footer">
@@ -382,29 +389,121 @@
   <p>Create Beyond Limits.</p>
 </footer>
 
-<script>
-  document.querySelectorAll(".toggle-signup-password").forEach(function(button) {
-    button.addEventListener("click", function() {
-      const input = document.getElementById(button.dataset.target);
-      const isPassword = input.type === "password";
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-      input.type = isPassword ? "text" : "password";
-      button.textContent = isPassword ? "Hide" : "Show";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCac6yyUzpFWdOuH_KInfm9T-wZ9imBHS8",
+    authDomain: "ngx-graphics-store.firebaseapp.com",
+    projectId: "ngx-graphics-store",
+    storageBucket: "ngx-graphics-store.firebasestorage.app",
+    messagingSenderId: "513159732469",
+    appId: "1:513159732469:web:11a12152ae6128331239bc",
+    measurementId: "G-61Q9J3P2VL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const form = document.getElementById("signupForm");
+  const nameInput = document.getElementById("fullName");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const confirmInput = document.getElementById("confirmPassword");
+  const signupButton = document.getElementById("signupButton");
+  const message = document.getElementById("signupMessage");
+
+  function showMessage(text, type = "error") {
+    message.textContent = text;
+    message.className = type;
+  }
+
+  function friendlyError(error) {
+    const errors = {
+      "auth/email-already-in-use": "This email already has an account. Please login.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Please choose a stronger password.",
+      "auth/operation-not-allowed": "Email/Password sign-up is not enabled in Firebase.",
+      "auth/network-request-failed": "Network error. Please check your internet connection.",
+      "auth/too-many-requests": "Too many attempts. Please try again later."
+    };
+
+    return errors[error.code] || "Account creation failed. Please try again.";
+  }
+
+  document.querySelectorAll(".toggle-signup-password").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      const hidden = input.type === "password";
+
+      input.type = hidden ? "text" : "password";
+      button.textContent = hidden ? "Hide" : "Show";
     });
   });
 
-  document.getElementById("signupForm").addEventListener("submit", function(event) {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
+    const fullName = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const confirmPassword = confirmInput.value;
 
-    if (password !== confirmPassword) {
-      alert("Passwords do not match. Please try again.");
+    if (fullName.length < 2) {
+      showMessage("Please enter your full name.");
       return;
     }
 
-    alert("Account registration is not connected yet. Please check back soon.");
+    if (password !== confirmPassword) {
+      showMessage("Passwords do not match. Please try again.");
+      confirmInput.focus();
+      return;
+    }
+
+    if (password.length < 8) {
+      showMessage("Password must contain at least 8 characters.");
+      return;
+    }
+
+    signupButton.disabled = true;
+    signupButton.textContent = "Creating Account...";
+    message.className = "";
+
+    let credential;
+
+    try {
+      credential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      await updateProfile(credential.user, {
+        displayName: fullName
+      });
+
+      showMessage(
+        "Your NGX Graphics account has been created successfully! Redirecting to Login...",
+        "success"
+      );
+
+      form.reset();
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2200);
+
+    } catch (error) {
+      showMessage(friendlyError(error));
+      signupButton.disabled = false;
+      signupButton.textContent = "Create My Account";
+    }
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
