@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | NGX Graphics</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .orders-page {
+      max-width: 850px;
+      margin: 60px auto;
+      padding: 25px;
+      color: white;
+    }
+
+    .orders-card {
+      background: #171222;
+      border: 1px solid #7027E8;
+      border-radius: 18px;
+      padding: 30px;
+      margin-top: 25px;
+    }
+
+    .orders-card h2 {
+      color: #C8B5F2;
+    }
+
+    .order-empty {
+      text-align: center;
+      padding: 35px 10px;
+      color: #C8B5F2;
+    }
+
+    .orders-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      background: #7027E8;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="orders-page">
+    <h1>My Orders</h1>
+    <p>View your NGX Graphics purchases.</p>
+
+    <section class="orders-card">
+      <h2>Order History</h2>
+
+      <div class="order-empty">
+        <h3 id="orders-message">Loading...</h3>
+        <p>Your purchased products will appear here once order history is connected.</p>
+      </div>
+
+      <a href="shop.html" class="orders-button">Explore Products</a>
+      <a href="index.html" class="orders-button">Back to Home</a>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCac6yyUzpFWdOuH_KInfm9T-wZ9imBHS8",
+      authDomain: "ngx-graphics-store.firebaseapp.com",
+      projectId: "ngx-graphics-store",
+      storageBucket: "ngx-graphics-store.firebasestorage.app",
+      messagingSenderId: "513159732469",
+      appId: "1:513159732469:web:11a12152ae6128331239bc",
+      measurementId: "G-61Q9J3P2VL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      document.getElementById("orders-message").textContent =
+        "You have no order history yet.";
+    });
+  </script>
+
+</body>
+</html>
