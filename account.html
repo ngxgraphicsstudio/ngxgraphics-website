@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | NGX Graphics</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .account-page {
+      max-width: 850px;
+      margin: 60px auto;
+      padding: 25px;
+      color: white;
+    }
+    .account-card {
+      background: #171222;
+      border: 1px solid #7027E8;
+      border-radius: 18px;
+      padding: 30px;
+      margin-top: 25px;
+    }
+    .account-card h2 { color: #C8B5F2; }
+    .account-row {
+      padding: 15px 0;
+      border-bottom: 1px solid #393047;
+      overflow-wrap: anywhere;
+    }
+    .account-row strong {
+      display: block;
+      color: #A855F7;
+      margin-bottom: 6px;
+    }
+    .account-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      background: #7027E8;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="account-page">
+    <h1>My Account</h1>
+    <p>Welcome to your NGX Graphics customer account.</p>
+
+    <section class="account-card">
+      <h2>Account Information</h2>
+
+      <div class="account-row">
+        <strong>Full Name</strong>
+        <span id="account-name">Loading...</span>
+      </div>
+
+      <div class="account-row">
+        <strong>Email Address</strong>
+        <span id="account-email">Loading...</span>
+      </div>
+
+      <a class="account-button" href="index.html">Back to Home</a>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCac6yyUzpFWdOuH_KInfm9T-wZ9imBHS8",
+      authDomain: "ngx-graphics-store.firebaseapp.com",
+      projectId: "ngx-graphics-store",
+      storageBucket: "ngx-graphics-store.firebasestorage.app",
+      messagingSenderId: "513159732469",
+      appId: "1:513159732469:web:11a12152ae6128331239bc",
+      measurementId: "G-61Q9J3P2VL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      document.getElementById("account-name").textContent =
+        user.displayName || "Customer";
+
+      document.getElementById("account-email").textContent =
+        user.email || "Not available";
+    });
+  </script>
+
+</body>
+</html>
